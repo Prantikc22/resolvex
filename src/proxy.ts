@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { isPlatformHost } from "@/lib/help-center/hosts";
 
 export async function proxy(request: NextRequest) {
   if (
@@ -12,7 +13,20 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(callbackUrl);
   }
 
+  // A customer's verified help-center domain serves their help center at "/".
+  if (
+    request.nextUrl.pathname === "/" &&
+    !isPlatformHost(request.headers.get("host") ?? "")
+  ) {
+    const target = request.nextUrl.clone();
+    target.pathname = "/hc-domain";
+    return NextResponse.rewrite(target);
+  }
+
   let response = NextResponse.next({ request });
+  // Visitors without a Supabase session have nothing to refresh.
+  if (!request.cookies.getAll().some(({ name }) => name.startsWith("sb-")))
+    return response;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 

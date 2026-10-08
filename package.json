@@ -11,7 +11,8 @@
     "test:e2e": "playwright test",
     "db:migrate": "tsx --env-file=.env.local scripts/migrate.ts",
     "dodo:setup": "tsx --env-file=.env.local scripts/dodo-setup.ts",
-    "complimentary": "tsx --env-file=.env.local scripts/complimentary.ts"
+    "complimentary": "tsx --env-file=.env.local scripts/complimentary.ts",
+    "seo:indexnow": "tsx scripts/indexnow.ts"
   },
   "dependencies": {
     "@composio/core": "^0.20.0",

@@ -7,6 +7,15 @@ import {
   Users,
 } from "lucide-react";
 import { ResourcePage } from "@/components/marketing/ResourcePage";
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Security — How ResolveX Protects Customer Data",
+  description:
+    "Tenant isolation, encryption, access controls, approvals and audit logs: how ResolveX keeps customer conversations and data secure.",
+  path: "/security",
+});
 
 const controls = [
   [

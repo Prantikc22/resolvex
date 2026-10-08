@@ -10,12 +10,15 @@ import {
 import { Header } from "@/components/marketing/Header";
 import { MarketingFooter } from "@/components/marketing/MarketingFooter";
 import { ResolveWidget } from "@/components/widget/ResolveWidget";
+import { pageMetadata } from "@/lib/seo";
+import { industries } from "@/lib/seo-pages/industries";
 
-export const metadata: Metadata = {
-  title: "Use cases",
+export const metadata: Metadata = pageMetadata({
+  title: "Use Cases — AI Customer Service by Industry",
   description:
-    "How SaaS, ecommerce, marketplaces, and service teams can use ResolveX.",
-};
+    "How ecommerce, SaaS, clinics, real estate, home services, restaurants, agencies and more use ResolveX AI employees for chat, email and phone.",
+  path: "/use-cases",
+});
 
 const cases = [
   [
@@ -76,6 +79,33 @@ export default function UseCasesPage() {
             The inbox stays familiar. Knowledge, confidence, routing, and
             approvals change with the work your customers ask you to do.
           </p>
+        </div>
+      </section>
+      <section className="px-4 pb-16 sm:px-6">
+        <div className="mx-auto max-w-[1180px]">
+          <h2 className="text-3xl font-semibold tracking-[-.04em]">
+            By industry
+          </h2>
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {industries.map((item) => (
+              <Link
+                key={item.slug}
+                href={`/use-cases/${item.slug}`}
+                className="group rounded-[12px] border border-black/10 bg-white p-5 hover:border-[#ff5c35]/50"
+              >
+                <span className="flex items-center gap-1.5 text-[16px] font-semibold">
+                  {item.name}
+                  <ArrowRight
+                    size={14}
+                    className="transition-transform group-hover:translate-x-0.5"
+                  />
+                </span>
+                <span className="mt-1 block text-sm leading-relaxed text-[#6b6e75]">
+                  {item.description}
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
       <section className="px-4 pb-28 sm:px-6">

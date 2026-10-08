@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/legal/LegalPage";
 
-export const metadata: Metadata = { title: "Data processing" };
+export const metadata: Metadata = pageMetadata({
+  title: "Data Processing Overview",
+  description:
+    "How ResolveX processes customer data: roles, sub-processors, retention and security.",
+  path: "/data-processing",
+});
 
 export default function DataProcessingPage() {
   return (

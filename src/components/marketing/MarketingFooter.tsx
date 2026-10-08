@@ -5,19 +5,31 @@ import { ArrowRight, ExternalLink, MessageCircle } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { brand } from "@/lib/brand";
 import { competitors } from "@/lib/competitors";
+import { industries } from "@/lib/seo-pages/industries";
 
 const columns = [
   {
     title: "Product",
     links: [
-      ["AI employees", "/#employees"],
-      ["Chat & website voice", "/#widget"],
-      ["AI phone agents", "/#widget"],
-      ["Knowledge & help center", "/#knowledge"],
-      ["Sales CRM", "/#crm"],
-      ["Attention brief", "/#attention"],
-      ["Integrations", "/#integrations"],
+      ["AI employees", "/features/ai-employees"],
+      ["AI customer service agent", "/features/ai-customer-service-agent"],
+      ["AI chatbot for websites", "/features/ai-chatbot-for-website"],
+      ["AI phone agent", "/features/ai-phone-agent"],
+      ["AI receptionist", "/features/ai-receptionist"],
+      ["Help center", "/features/help-center-software"],
+      ["Sales CRM", "/features/sales-crm"],
+      ["Integrations", "/integrations"],
+      ["All features", "/features"],
       ["Pricing", "/pricing"],
+    ],
+  },
+  {
+    title: "Solutions",
+    links: [
+      ...industries
+        .slice(0, 8)
+        .map((item) => [item.name, `/use-cases/${item.slug}`]),
+      ["All use cases", "/use-cases"],
     ],
   },
   {
@@ -28,6 +40,7 @@ const columns = [
         .slice(0, 7)
         .map((item) => [`vs ${item.name}`, `/compare/${item.slug}`]),
       ["All comparisons", "/compare"],
+      ["Alternatives guides", "/alternatives"],
     ],
   },
   {
@@ -38,7 +51,6 @@ const columns = [
       ["Help center", "/help"],
       ["Resource library", "/resources"],
       ["Field notes", "/blog"],
-      ["Use cases", "/use-cases"],
       ["Bill calculator", "/pricing#calculator"],
       ["FAQ", "/faq"],
     ],
@@ -59,7 +71,7 @@ const columns = [
       ["Terms", "/terms"],
       ["Privacy", "/privacy"],
       ["Cancellation & refunds", "/refund-policy"],
-      ["Shipping & delivery", "/shipping-policy"],
+      ["Shipping & delivery", "/shipping-delivery"],
       ["Cookie policy", "/cookie-policy"],
       ["Acceptable use", "/acceptable-use"],
       ["Data processing", "/data-processing"],
@@ -121,7 +133,7 @@ export function MarketingFooter({ cta = true }: { cta?: boolean }) {
               A ResoluteX product <ExternalLink size={14} />
             </a>
           </div>
-          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 xl:grid-cols-5">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3">
             {columns.map((column) => (
               <div key={column.title}>
                 <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-white/30">

@@ -1,13 +1,7 @@
 import { createAdminClient } from "@/lib/supabase/admin";
+import { normalizeHost, PLATFORM_HOSTS } from "./hosts";
 
-const PLATFORM_HOSTS = new Set([
-  "getresolvex.com",
-  "www.getresolvex.com",
-  "resolvex-azure.vercel.app",
-  "localhost",
-  "127.0.0.1",
-  "::1",
-]);
+export { normalizeHost };
 
 export type HelpCenterDomainStatus =
   "unconfigured" | "pending" | "verified" | "error";
@@ -19,10 +13,6 @@ export type HelpCenterDomainVerification = {
   target?: string;
   vercel?: Record<string, unknown>;
 };
-
-export function normalizeHost(value: string) {
-  return value.trim().toLowerCase().replace(/\.$/, "").split(":")[0];
-}
 
 export function normalizeCustomDomain(value: string) {
   const raw = value.trim();

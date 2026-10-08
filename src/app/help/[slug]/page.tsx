@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock3 } from "lucide-react";
@@ -21,10 +23,13 @@ export async function generateMetadata({
 }: ArticlePageProps): Promise<Metadata> {
   const article = getHelpArticle((await params).slug);
   if (!article) return {};
-  return {
-    title: `${article.title} | ResolveX Help`,
+  return pageMetadata({
+    title: `${article.title} — Help center`,
     description: article.summary,
-  };
+    path: `/help/${article.slug}`,
+    type: "article",
+    keywords: article.keywords,
+  });
 }
 
 export default async function HelpArticlePage({ params }: ArticlePageProps) {
@@ -40,6 +45,22 @@ export default async function HelpArticlePage({ params }: ArticlePageProps) {
 
   return (
     <main className="min-h-screen bg-[#f5f4ef] text-[#151619]">
+      <JsonLd
+        data={[
+          breadcrumbLd([
+            ["Help center", "/help"],
+            [article.title, `/help/${article.slug}`],
+          ]),
+          {
+            "@context": "https://schema.org",
+            "@type": "TechArticle",
+            headline: article.title,
+            description: article.summary,
+            mainEntityOfPage: `https://www.getresolvex.com/help/${article.slug}`,
+            publisher: { "@id": "https://www.getresolvex.com/#organization" },
+          },
+        ]}
+      />
       <Header />
       <article className="px-4 pb-24 pt-32 sm:px-6 md:pt-40">
         <div className="mx-auto max-w-[1120px]">

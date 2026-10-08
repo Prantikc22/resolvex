@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/legal/LegalPage";
 
-export const metadata: Metadata = { title: "Delivery policy" };
+export const metadata: Metadata = pageMetadata({
+  title: "Digital Delivery Policy",
+  description:
+    "ResolveX is delivered digitally — how access is provisioned after purchase.",
+  path: "/shipping-delivery",
+});
 
 export default function ShippingDeliveryPage() {
   return (

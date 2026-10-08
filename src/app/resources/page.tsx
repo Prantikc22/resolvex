@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -14,11 +15,12 @@ import { Header } from "@/components/marketing/Header";
 import { MarketingFooter } from "@/components/marketing/MarketingFooter";
 import { ResolveWidget } from "@/components/widget/ResolveWidget";
 
-export const metadata: Metadata = {
-  title: "Resources",
+export const metadata: Metadata = pageMetadata({
+  title: "Resources — Guides for AI Customer Support",
   description:
-    "Practical guides for planning, buying, launching, and operating AI customer support.",
-};
+    "Practical guides for planning, buying, launching and operating AI customer support, help centers and voice agents.",
+  path: "/resources",
+});
 
 const resources = [
   {

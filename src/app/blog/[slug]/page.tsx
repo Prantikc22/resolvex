@@ -5,7 +5,18 @@ import { notFound } from "next/navigation";
 import { Header } from "@/components/marketing/Header";
 import { MarketingFooter } from "@/components/marketing/MarketingFooter";
 import { ResolveWidget } from "@/components/widget/ResolveWidget";
+import { RelatedLinks } from "@/components/marketing/SeoLanding";
 import { blogPosts, getBlogPost } from "@/lib/blog";
+import { breadcrumbLd, pageMetadata } from "@/lib/seo";
+import { features } from "@/lib/seo-pages/features";
+
+const formatDate = (date: string) =>
+  new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
 
 const siteUrl = "https://www.getresolvex.com";
 
@@ -21,16 +32,18 @@ export async function generateMetadata({
 
   if (!post) return {};
 
-  return {
+  const metadata = pageMetadata({
     title: post.title,
     description: post.description,
+    path: `/blog/${post.slug}`,
+    type: "article",
     keywords: post.keywords,
-    alternates: { canonical: `/blog/${post.slug}` },
+  });
+  return {
+    ...metadata,
     authors: [{ name: "ResolveX Editorial Team" }],
     openGraph: {
-      title: post.title,
-      description: post.description,
-      url: `/blog/${post.slug}`,
+      ...metadata.openGraph,
       type: "article",
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
@@ -55,7 +68,8 @@ export default async function BlogPostPage({
       datePublished: post.publishedAt,
       dateModified: post.updatedAt,
       mainEntityOfPage: `${siteUrl}/blog/${post.slug}`,
-      author: { "@type": "Organization", name: "ResolveX" },
+      image: `${siteUrl}/blog/${post.slug}/opengraph-image`,
+      author: { "@type": "Organization", name: "ResolveX", url: siteUrl },
       publisher: {
         "@type": "Organization",
         name: "ResolveX",
@@ -63,6 +77,10 @@ export default async function BlogPostPage({
       },
       keywords: post.keywords.join(", "),
     },
+    breadcrumbLd([
+      ["Field notes", "/blog"],
+      [post.title, `/blog/${post.slug}`],
+    ]),
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
@@ -98,8 +116,9 @@ export default async function BlogPostPage({
               <span className="flex items-center gap-1.5 text-[#74777e]">
                 <Clock3 size={12} /> {post.readTime}
               </span>
-              <time dateTime={post.publishedAt} className="text-[#74777e]">
-                August 5, 2026
+              <time dateTime={post.updatedAt} className="text-[#74777e]">
+                {post.updatedAt === post.publishedAt ? "" : "Updated "}
+                {formatDate(post.updatedAt)}
               </time>
             </div>
             <h1 className="mt-6 text-balance text-5xl font-semibold leading-[.94] tracking-[-.055em] sm:text-6xl md:text-8xl">
@@ -203,6 +222,11 @@ export default async function BlogPostPage({
         </div>
       </article>
 
+      <RelatedLinks
+        related={features.filter((item) =>
+          (post.related ?? []).includes(item.slug),
+        )}
+      />
       <section className="bg-[#ff5c35] px-4 py-20 text-center text-white sm:px-6">
         <h2 className="mx-auto max-w-4xl text-balance text-5xl font-semibold leading-[.94] tracking-[-.05em] md:text-7xl">
           Put the guide into practice.

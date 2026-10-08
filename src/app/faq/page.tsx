@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { faqLd, pageMetadata } from "@/lib/seo";
 import { Header } from "@/components/marketing/Header";
 import { MarketingFooter } from "@/components/marketing/MarketingFooter";
 import { ResolveWidget } from "@/components/widget/ResolveWidget";
 
-export const metadata: Metadata = {
-  title: "FAQ",
+export const metadata: Metadata = pageMetadata({
+  title: "FAQ — ResolveX Pricing, AI Resolutions, Voice & Billing",
   description:
-    "Answers about ResolveX pricing, AI resolution, migration, data, billing, and support channels.",
-};
+    "Answers about ResolveX pricing, AI resolutions, free trial, migration, voice minutes, data and billing.",
+  path: "/faq",
+});
 
 const faqs = [
   [
@@ -55,6 +58,7 @@ const faqs = [
 export default function FaqPage() {
   return (
     <main className="min-h-screen bg-[#f5f4ef] text-[#151619]">
+      <JsonLd data={faqLd(faqs as Array<[string, string]>)} />
       <Header />
       <section className="px-4 pb-16 pt-40 sm:px-6 md:pt-48">
         <div className="mx-auto max-w-[1180px]">

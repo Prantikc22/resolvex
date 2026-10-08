@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -14,11 +15,13 @@ import { MarketingFooter } from "@/components/marketing/MarketingFooter";
 import { ResolveWidget } from "@/components/widget/ResolveWidget";
 import { brand } from "@/lib/brand";
 
-export const metadata: Metadata = {
-  title: "About",
+export const metadata: Metadata = pageMetadata({
+  title: "About ResolveX — The Team Behind the AI Customer Service Platform",
+  absoluteTitle: true,
   description:
-    "Why ResolveX exists, how Arlo works, and the ResoluteX team accountable for the product.",
-};
+    "Why ResolveX exists, how Arlo the AI agent works, and the ResoluteX team accountable for the product.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

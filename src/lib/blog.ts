@@ -1,3 +1,5 @@
+import { guidePosts } from "./blog-guides";
+
 export type BlogSection = {
   heading: string;
   paragraphs: string[];
@@ -15,9 +17,11 @@ export type BlogPost = {
   keywords: string[];
   sections: BlogSection[];
   faq: Array<{ question: string; answer: string }>;
+  /** Feature page slugs to link from the article. */
+  related?: string[];
 };
 
-export const blogPosts: BlogPost[] = [
+const foundationPosts: BlogPost[] = [
   {
     slug: "ai-customer-support-guide",
     category: "AI support guide",
@@ -229,6 +233,9 @@ export const blogPosts: BlogPost[] = [
     ],
   },
 ];
+
+/** Newest first. */
+export const blogPosts: BlogPost[] = [...guidePosts, ...foundationPosts];
 
 export function getBlogPost(slug: string) {
   return blogPosts.find((post) => post.slug === slug);

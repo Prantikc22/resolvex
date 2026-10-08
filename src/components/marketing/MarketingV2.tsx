@@ -505,13 +505,18 @@ function Hero() {
             <span className="size-2 rounded-full bg-[#69a834]" />
             AI employees for support and sales
           </div>
-          <h1 className="mt-6 text-balance text-[3.25rem] font-semibold leading-[.9] tracking-[-.055em]">
+          {/* The desktop hero owns the page's only <h1>. */}
+          <div
+            role="heading"
+            aria-level={1}
+            className="mt-6 text-balance text-[3.25rem] font-semibold leading-[.9] tracking-[-.055em]"
+          >
             Every customer answered.
             <br />
             <span className="font-display font-normal italic tracking-[-.025em] text-[#ff5c35]">
               Every lead followed up.
             </span>
-          </h1>
+          </div>
           <p className="mx-auto mt-6 max-w-md text-balance text-[15px] leading-relaxed text-[#555961]">
             ResolveX puts AI employees on your chat, email and phone. They
             resolve support requests, qualify leads and keep your CRM current —

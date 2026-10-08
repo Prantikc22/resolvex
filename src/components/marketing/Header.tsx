@@ -37,13 +37,13 @@ const productMenu = [
       {
         label: "AI employees",
         copy: "Support, receptionist, sales and success roles that work 24/7.",
-        href: "/#employees",
+        href: "/features/ai-employees",
         icon: Bot,
       },
       {
         label: "Approvals & guardrails",
         copy: "Spend limits, confidence thresholds and a full audit log.",
-        href: "/#guardrails",
+        href: "/features/customer-service-automation",
         icon: ShieldCheck,
       },
     ],
@@ -54,19 +54,19 @@ const productMenu = [
       {
         label: "Chat & website voice",
         copy: "A branded messenger visitors can type or talk to.",
-        href: "/#widget",
+        href: "/features/ai-chatbot-for-website",
         icon: MessageCircle,
       },
       {
         label: "AI phone agents",
         copy: "Answer calls on the number you already own.",
-        href: "/#widget",
+        href: "/features/ai-phone-agent",
         icon: PhoneCall,
       },
       {
         label: "Knowledge & help center",
         copy: "Learn from your site and docs; publish on your domain.",
-        href: "/#knowledge",
+        href: "/features/help-center-software",
         icon: LifeBuoy,
       },
     ],
@@ -77,7 +77,7 @@ const productMenu = [
       {
         label: "Sales CRM",
         copy: "Pipeline, scoring, sequences and territories.",
-        href: "/#crm",
+        href: "/features/sales-crm",
         icon: Target,
       },
       {
@@ -89,7 +89,7 @@ const productMenu = [
       {
         label: "Integrations",
         copy: "40+ apps with secure OAuth and approvals.",
-        href: "/#integrations",
+        href: "/integrations",
         icon: Blocks,
       },
     ],

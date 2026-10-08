@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/legal/LegalPage";
 
-export const metadata: Metadata = { title: "Acceptable use" };
+export const metadata: Metadata = pageMetadata({
+  title: "Acceptable Use Policy",
+  description:
+    "The rules for using ResolveX lawfully and safely, including messaging, voice and AI employee use.",
+  path: "/acceptable-use",
+});
 
 export default function AcceptableUsePage() {
   return (

@@ -1,5 +1,14 @@
 import { HelpCenter } from "@/components/help/HelpCenter";
 import { ResourcePage } from "@/components/marketing/ResourcePage";
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Help Center — Setup, Billing, AI and Voice Guides",
+  description:
+    "Step-by-step ResolveX guides: install the messenger, train Arlo, set up voice and phone agents, connect integrations and manage billing.",
+  path: "/help",
+});
 
 export default function HelpPage() {
   return (

@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/legal/LegalPage";
 
-export const metadata: Metadata = { title: "Cookie policy" };
+export const metadata: Metadata = pageMetadata({
+  title: "Cookie Policy",
+  description:
+    "How ResolveX uses cookies and browser storage, and how to control them.",
+  path: "/cookie-policy",
+});
 
 export default function CookiePolicyPage() {
   return (

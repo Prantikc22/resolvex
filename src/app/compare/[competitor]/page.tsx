@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { ComparePage, compareFaq } from "@/components/marketing/ComparePage";
 import { competitors, getCompetitor } from "@/lib/competitors";
@@ -18,18 +19,19 @@ export async function generateMetadata({
   if (!competitor) return {};
   const title = `ResolveX vs ${competitor.name}: the best ${competitor.name} alternative (2026)`;
   const description = `Compare ResolveX and ${competitor.name}: pricing model, AI employees, voice, help center, CRM and migration. $15 per seat, 50 AI resolutions included.`;
-  return {
-    title: { absolute: title },
+  return pageMetadata({
+    title,
+    absoluteTitle: true,
     description,
-    alternates: { canonical: `/compare/${competitor.slug}` },
-    openGraph: {
-      title,
-      description,
-      url: `/compare/${competitor.slug}`,
-      type: "article",
-      siteName: "ResolveX",
-    },
-  };
+    path: `/compare/${competitor.slug}`,
+    type: "article",
+    keywords: [
+      `${competitor.name} alternative`,
+      `ResolveX vs ${competitor.name}`,
+      `${competitor.name} vs ResolveX`,
+      `${competitor.name} pricing`,
+    ],
+  });
 }
 
 export default async function Page({

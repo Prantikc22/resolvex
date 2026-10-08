@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/legal/LegalPage";
 
-export const metadata: Metadata = { title: "Terms" };
+export const metadata: Metadata = pageMetadata({
+  title: "Terms of Service",
+  description: "The terms that govern your use of ResolveX.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

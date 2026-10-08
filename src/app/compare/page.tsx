@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Header } from "@/components/marketing/Header";
 import { MarketingFooter } from "@/components/marketing/MarketingFooter";
@@ -10,12 +11,12 @@ import {
   type CompetitorCategory,
 } from "@/lib/competitors";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Compare ResolveX with help desks, chat, CRM and voice AI tools",
   description:
     "Honest comparisons of ResolveX with Intercom, Zendesk, Freshdesk, Gorgias, Tidio, HubSpot, Pipedrive, Retell AI and more.",
-  alternates: { canonical: "/compare" },
-};
+  path: "/compare",
+});
 
 const order: CompetitorCategory[] = [
   "helpdesk",

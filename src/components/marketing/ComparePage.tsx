@@ -230,12 +230,20 @@ export function ComparePage({ competitor }: { competitor: Competitor }) {
                 </Link>
               ))}
             </div>
-            <Link
-              href="/compare"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#ff5c35]"
-            >
-              See all comparisons <ArrowRight size={14} />
-            </Link>
+            <div className="mt-6 flex flex-wrap gap-6">
+              <Link
+                href={`/alternatives/${competitor.slug}`}
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#ff5c35]"
+              >
+                Best {competitor.name} alternatives <ArrowRight size={14} />
+              </Link>
+              <Link
+                href="/compare"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#ff5c35]"
+              >
+                See all comparisons <ArrowRight size={14} />
+              </Link>
+            </div>
           </div>
         </section>
       )}

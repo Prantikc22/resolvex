@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Mail, MapPin, MessageCircle } from "lucide-react";
 import { Header } from "@/components/marketing/Header";
 import { MarketingFooter } from "@/components/marketing/MarketingFooter";
 import { ResolveWidget } from "@/components/widget/ResolveWidget";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = pageMetadata({
+  title: "Contact ResolveX — Sales, Support & Partnerships",
+  description:
+    "Talk to the ResolveX team about AI customer service, pricing, partnerships or support. Offices in India; customers worldwide.",
+  path: "/contact",
+});
 
 const locations = [
   [

@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/legal/LegalPage";
 
-export const metadata: Metadata = { title: "Cancellation and refund policy" };
+export const metadata: Metadata = pageMetadata({
+  title: "Cancellation and Refund Policy",
+  description:
+    "How to cancel ResolveX, how the free trial works, and when refunds apply.",
+  path: "/refund-policy",
+});
 
 export default function RefundPolicyPage() {
   return (

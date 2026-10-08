@@ -1,5 +1,14 @@
 import { Activity, CheckCircle2 } from "lucide-react";
 import { ResourcePage } from "@/components/marketing/ResourcePage";
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "System Status",
+  description:
+    "Current status of the ResolveX app, messenger, email, AI and voice services.",
+  path: "/status",
+});
 
 export default function StatusPage() {
   const systems = [

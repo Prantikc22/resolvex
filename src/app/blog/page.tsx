@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, Clock3 } from "lucide-react";
 import { Header } from "@/components/marketing/Header";
@@ -6,19 +7,12 @@ import { MarketingFooter } from "@/components/marketing/MarketingFooter";
 import { ResolveWidget } from "@/components/widget/ResolveWidget";
 import { blogPosts } from "@/lib/blog";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "AI Customer Support Guides & Helpdesk Insights",
   description:
-    "Practical guides to AI customer support, helpdesk automation, support costs, knowledge management, and safe human handoffs.",
-  alternates: { canonical: "/blog" },
-  openGraph: {
-    title: "ResolveX Field Notes — AI Customer Support Guides",
-    description:
-      "Sourceable, practical answers for modern customer support teams.",
-    url: "/blog",
-    type: "website",
-  },
-};
+    "Practical guides to AI customer support, AI receptionists, chatbots, helpdesk automation, support costs and safe human handoffs.",
+  path: "/blog",
+});
 
 export default function BlogPage() {
   return (

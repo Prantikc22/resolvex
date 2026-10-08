@@ -27,17 +27,19 @@ export const metadata: Metadata = {
     template: "%s | ResolveX",
   },
   description:
-    "One workspace for customer conversations, AI employees, phone calls and business operations.",
+    "AI employees that answer every customer and follow up every lead across chat, email and phone — with a shared inbox, help center and sales CRM.",
   creator: "ResoluteX",
   publisher: "ResoluteX",
   applicationName: "ResolveX",
   category: "Customer support software",
   keywords: [
+    "AI customer service software",
     "AI customer support",
     "AI helpdesk",
-    "customer service software",
-    "support automation",
-    "customer support platform",
+    "AI employees",
+    "AI phone agent",
+    "AI chatbot for website",
+    "customer service automation",
   ],
   robots: {
     index: true,
@@ -54,13 +56,31 @@ export const metadata: Metadata = {
     icon: "/icon.svg",
     shortcut: "/icon.svg",
   },
+  formatDetection: { telephone: false },
+  twitter: {
+    card: "summary_large_image",
+    title: "ResolveX - AI employees for customer support and sales",
+    description:
+      "Answer enquiries, capture leads and resolve requests across chat, email and phone.",
+  },
   openGraph: {
     title: "ResolveX - AI employees for customer support and sales",
     description:
       "Answer enquiries, capture leads and resolve requests across every connected channel.",
     type: "website",
     siteName: "ResolveX",
+    locale: "en_US",
   },
+  ...(process.env.GOOGLE_SITE_VERIFICATION || process.env.BING_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.GOOGLE_SITE_VERIFICATION,
+          other: process.env.BING_SITE_VERIFICATION
+            ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
+            : undefined,
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
