@@ -1,80 +1,76 @@
 # ResolveX
 
-ResolveX is a standalone customer-support platform that combines a shared inbox, AI resolution, workflows, knowledge, reporting, and customer context in one workspace.
+**Speak it. Remember it. Get it done.** — a voice-first AI work assistant by Resolutex.
 
-## Product surfaces
+ResolveX combines four capabilities in one product, on one account and one memory:
 
-- `/` - animated marketing site and pricing
-- `/demo` - public interactive workspace with demo data
-- `/signup` and `/login` - Supabase-backed authentication
-- `/onboarding` - workspace, inbox, and AI-policy setup
-- `/app` - authenticated support workspace
-- `/api/billing/*` - Dodo Payments checkout, usage metering, customer portal, and webhook endpoints, with Razorpay compatibility during migration
+| Capability | What it does | Where |
+| --- | --- | --- |
+| **Dictation** | Hold Right ⌥ (or a shortcut), speak, polished text is inserted at the cursor in any app. Fillers, spoken punctuation, “scratch that”, vocabulary handled on device. Voice edits of selected text (“make this shorter”). | Mac app · web pad |
+| **Memory** | Meetings, voice notes, notes and documents become searchable memory: summaries, decisions, commitments, people, projects, dates — each linked to its source. Grounded Q&A with citations. | Web + Mac |
+| **Contextual assistance** | Ask about selected text or an explicitly shared screenshot, combined with memory. Visible indicators, nothing captured in the background. | Mac panel · web Ask |
+| **Actions** | “Summarise today’s meeting, draft a follow-up and remind me Friday” → a plan of steps (proposed → approved → running → done/failed), executed exactly once through the user’s own Gmail / Calendar / Outlook / Slack / Todoist. | Web + Mac |
+| **Smart Paste** | Reshape the clipboard for the target app (tables → Markdown/Slack/CSV, JSON, lists, case…) locally; reword/email/translate/spoken instructions via one cloud call. | Mac palette · web tool |
+| **Meetings** | Records Zoom / Meet / Teams / Webex calls from the device (mic + system audio as separate channels — no bot). Detects calls and *offers* to record. Live in-call help ("What should I say?"). Imports Zoom and Google Meet cloud transcripts. | Mac · web · iPhone |
+| **MCP** | `/api/mcp` lets the user's own AI (Claude Code, Claude Desktop, Cursor, VS Code) search their memory and add tasks/reminders with a personal token. | Any MCP client |
+| **Private overlay** | Optional: hides ResolveX's own panels from screen sharing (like presenter notes). Never hides recording from the user; consent rules unchanged. | Mac |
 
-## Local setup
+## Repository layout
+
+```
+src/app/(site)        Marketing site (home, features/*, pricing, integrations, download, trust & legal)
+src/app/(auth)        Sign in / sign up / password reset
+src/app/app/*         Signed-in workspace (Today, Ask, Record, Dictate, Memory, Tasks & actions, People, Integrations, Plan & usage, Settings)
+src/app/onboarding    First-run setup incl. a live dictation test
+src/app/link          Desktop device approval
+src/app/api/*         Backend (route handlers) — see docs/ARCHITECTURE.md
+src/lib/text/*        On-device text engine (shared with the desktop app): clean-up, Smart Paste, dates, intent routing, chunking
+src/lib/ai/*          OpenRouter client, voice, assistant
+src/lib/memory/*      Ingestion (chunk + embed + extract) and hybrid search
+src/lib/actions/*     Planner and exactly-once executor
+src/lib/server/*      Auth context (session or device token), metering, analytics, crypto
+supabase/migrations   Schema (multi-tenant, RLS on every table)
+desktop/              Electron app (macOS first, Windows-ready)
+ios/ResolveX/         Native SwiftUI iPhone app (record, memory, Ask, tasks, reminders)
+tests/                Unit + integration tests
+```
+
+## Quick start
 
 ```bash
 npm install
-cp .env.example .env.local
-npm run db:migrate
+cp .env.example .env.local     # fill in values (see docs/SETUP.md)
+npm run db:migrate             # applies supabase/migrations once each
+npm run dev                    # http://localhost:3000
+```
+
+Desktop app (talks to your local server in dev):
+
+```bash
+cd desktop && npm install && node node_modules/electron/install.js
 npm run dev
 ```
 
-The app runs at `http://localhost:3000` unless that port is occupied.
-
-## Environment variables
-
-Populate `.env.local` with:
-
-```text
-NEXT_PUBLIC_APP_URL=
-NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_ANON_KEY=
-SUPABASE_SERVICE_ROLE_KEY=
-DATABASE_URL=
-RAZORPAY_KEY_ID=
-RAZORPAY_KEY_SECRET=
-NEXT_PUBLIC_RAZORPAY_KEY_ID=
-RAZORPAY_WEBHOOK_SECRET=
-```
-
-Never expose the Supabase service-role key, Dodo Payments API key, webhook key, or Razorpay secret to browser code. The `NEXT_PUBLIC_*` values are the only client-readable variables.
-
-## Database
-
-The initial schema lives in `supabase/migrations/001_initial.sql`. It includes organisations, memberships, contacts, inboxes, conversations, messages, knowledge, automations, integrations, subscriptions, usage events, indexes, triggers, and row-level security policies.
-
-Run migrations with:
+iPhone app (simulator, talks to `http://localhost:3000` in Debug):
 
 ```bash
-npm run db:migrate
+open ios/ResolveX/ResolveX.xcodeproj   # or:
+xcodebuild -project ios/ResolveX/ResolveX.xcodeproj -scheme ResolveX -destination 'platform=iOS Simulator,name=iPhone 17' build
 ```
-
-## Razorpay
-
-Add the Razorpay keys to `.env.local`, configure the webhook URL as `/api/billing/webhook`, and set the same webhook secret in Razorpay and `RAZORPAY_WEBHOOK_SECRET`. Checkout can call `/api/billing/create-order`, then submit the returned payment details to `/api/billing/verify`.
-
-## Dodo Payments
-
-Billing defaults to Dodo Payments (set `BILLING_PROVIDER=razorpay` only for the
-legacy flow). Add `DODO_PAYMENTS_API_KEY` and `DODO_PAYMENTS_ENVIRONMENT`
-(`test_mode` or `live_mode`), then run `npm run dodo:setup`. It idempotently
-creates the AI-resolution meter, the monthly and annual "ResolveX One"
-products, and the prepaid voice packs, and prints their environment variables.
-
-Register a webhook in Dodo pointing at `/api/billing/dodo/webhook` and put its
-signing secret in `DODO_PAYMENTS_WEBHOOK_KEY`. Customers are also synced when
-they return from checkout, so test-mode checkouts work before the webhook is
-registered. The minute worker (`/api/jobs/process`) reports completed AI
-resolutions to the meter and deducts finished calls from prepaid voice minutes.
-
-## Welcome email
-
-Set `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `RESEND_REPLY_TO`, and `RESEND_NOTIFY_EMAIL` in the deployment secret store. Completing onboarding sends the new user a welcome email and notifies the internal address once. Verify the sending domain in Resend before public onboarding; `onboarding@resend.dev` is suitable only for restricted testing.
 
 ## Verification
 
 ```bash
-npm run lint
+npm run lint && npx tsc --noEmit
+npm test                       # unit tests (text engine, dates/time zones, plans)
+npm run test:integration       # needs `npm run dev` running; uses the real Supabase project
 npm run build
+cd desktop && npm run smoke    # launches the desktop app headless-ish and prints status
 ```
+
+## Docs
+
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — system design, AI efficiency, tenancy, action lifecycle
+- [docs/SETUP.md](docs/SETUP.md) — every credential and dashboard setting needed for production
+- [docs/LIMITATIONS.md](docs/LIMITATIONS.md) — what is not done yet, honestly
+- [docs/METRICS.md](docs/METRICS.md) — SQL for activation, retention, outcomes and cost per customer

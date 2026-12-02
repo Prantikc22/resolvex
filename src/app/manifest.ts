@@ -4,15 +4,16 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "ResolveX",
     short_name: "ResolveX",
-    description:
-      "AI employees for customer support and sales across chat, email and phone.",
+    description: "Speak it. Remember it. Get it done.",
     start_url: "/app",
     display: "standalone",
-    background_color: "#f6f7f9",
-    theme_color: "#111318",
+    background_color: "#ffffff",
+    theme_color: "#1d6bff",
     icons: [
       { src: "/icon.svg", sizes: "any", type: "image/svg+xml" },
-      { src: "/apple-icon", sizes: "180x180", type: "image/png" },
+      { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+      { src: "/icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
   };
 }

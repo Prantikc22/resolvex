@@ -1,63 +1,52 @@
-import { blogPosts } from "@/lib/blog";
-import { competitors } from "@/lib/competitors";
-import { money, pricing, voicePacks } from "@/lib/pricing";
-import { siteUrl } from "@/lib/seo";
-import { features } from "@/lib/seo-pages/features";
-import { industries } from "@/lib/seo-pages/industries";
-import { integrations } from "@/lib/seo-pages/integrations";
+import { competitors } from "@/lib/compare";
+import { guides } from "@/lib/landing/guides";
+import { languages } from "@/lib/landing/languages";
+import { dictationApps } from "@/lib/landing/apps";
+import { features } from "@/lib/features";
+import { faqs } from "@/lib/marketing";
+import { PRICING, plans } from "@/lib/plans";
+import { roles } from "@/lib/roles";
+import { DEFINITION, siteUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
-/** llms.txt: a plain-language map of the site for AI assistants and answer engines. */
+/** llms.txt — a plain, factual brief for AI answer engines (GEO/AEO). */
 export function GET() {
-  const link = (label: string, path: string, note?: string) =>
-    `- [${label}](${siteUrl}${path})${note ? `: ${note}` : ""}`;
-  const packs = voicePacks
-    .map(
-      (pack) =>
-        `${pack.minutes.toLocaleString("en-US")} minutes for ${money(pack.price)}`,
-    )
-    .join(", ");
   const body = `# ResolveX
 
-> ResolveX is AI customer service software. AI employees answer customers and follow up leads across website chat, email, website voice and phone calls, and complete tasks in 40+ connected apps with approvals and audit logs. A shared inbox, help center on your own domain and a sales CRM are included. Built by ResoluteX.
+> ${DEFINITION}
+
+## Key facts
+- Maker: Resolutex. Website: ${siteUrl}
+- Platforms: macOS 13+ app, web app (any browser), iPhone app (beta). Windows planned.
+- Meetings: records Zoom, Google Meet, Microsoft Teams, Webex and Slack huddles from the user's device — no bot joins. Detects calls and offers to record; never records automatically. Imports Zoom and Google Meet cloud transcripts.
+- Privacy: no background capture; recording requires confirming participants were told; optional "Private overlay" hides ResolveX's own panels from screen sharing; AI-inferred memories are labelled until confirmed; answers cite sources.
+- On-device: dictation clean-up, Smart Paste structural transforms, date parsing, optional Whisper speech recognition.
+- MCP: ${siteUrl}/api/mcp lets Claude Code, Claude Desktop, Cursor and other MCP clients search the user's memory with a personal token.
 
 ## Pricing
-- One plan: ${money(pricing.agent)} per agent seat per month, or ${money(pricing.annualSeat)} per seat per year (two months free).
-- ${pricing.includedResolutions} AI resolutions included each month (${pricing.includedResolutionsAnnual} per year on annual), then ${money(pricing.resolution)} per completed AI resolution. Drafts and human handoffs are not billed.
-- AI voice (website voice and phone agents) uses prepaid minute packs: ${packs}. Minutes never expire. Phone numbers stay with the customer's own carrier (Twilio, Plivo, Exotel, Vonage or SIP).
-- Collaborators are free. ${pricing.trialDays}-day free trial; the trial includes Arlo text replies, voice starts with the paid plan.
-${link("Pricing", "/pricing")}
+- Free: $0, no card. ${plans.free.features.join("; ")}.
+- Pro: $${plans.pro.priceUsd}/month, or $${PRICING.proYearly}/year ($${PRICING.proYearly / 12}/month). ${plans.pro.features.join("; ")}.
+- Founding Lifetime: $${PRICING.lifetime} once, limited to the first ${PRICING.lifetimeCap} members. ${plans.lifetime.features.join("; ")}.
 
-## Product
-${features.map((item) => link(item.name, `/features/${item.slug}`, item.description)).join("\n")}
-${link(
-  "Integrations",
-  "/integrations",
-  `${integrations.length}+ apps including ${integrations
-    .slice(0, 12)
-    .map((item) => item.name)
-    .join(", ")}`,
-)}
-${link("Interactive demo", "/demo")}
-${link("Install the messenger", "/install")}
-
-## Use cases
-${industries.map((item) => link(item.name, `/use-cases/${item.slug}`, item.description)).join("\n")}
+## Features
+${features.map((f) => `- [${f.name}](${siteUrl}/features/${f.slug}): ${f.description}`).join("\n")}
 
 ## Comparisons
-${competitors.map((item) => link(`ResolveX vs ${item.name}`, `/compare/${item.slug}`)).join("\n")}
-
-## Alternatives guides
-${competitors.map((item) => link(`${item.name} alternatives`, `/alternatives/${item.slug}`)).join("\n")}
+${competitors.map((c) => `- [ResolveX vs ${c.name}](${siteUrl}/compare/${c.slug}): ${c.shortAnswer}`).join("\n")}
 
 ## Guides
-${blogPosts.map((post) => link(post.title, `/blog/${post.slug}`, post.description)).join("\n")}
-${link("Help center", "/help")}
-${link("FAQ", "/faq")}
-${link("Security", "/security")}
+${guides.map((g) => `- [${g.title}](${siteUrl}/guides/${g.slug}): ${g.answer}`).join("\n")}
+
+## Works in
+Dictation works in any Mac app with a text field, including ${dictationApps.map((a) => a.name).join(", ")}.
+Languages: ${languages.map((l) => l.name).join(", ")} and more (50+ in total).
+
+## Who it's for
+${roles.map((r) => `- [${r.name}](${siteUrl}/for/${r.slug}): ${r.description}`).join("\n")}
+
+## FAQ
+${faqs.map((f) => `### ${f.q}\n${f.a}`).join("\n\n")}
 `;
-  return new Response(body, {
-    headers: { "Content-Type": "text/plain; charset=utf-8" },
-  });
+  return new Response(body, { headers: { "content-type": "text/plain; charset=utf-8" } });
 }

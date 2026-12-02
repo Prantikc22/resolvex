@@ -40,3 +40,17 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# demo video working files (the finished video lives in public/videos)
+scripts/demo-video/video/
+scripts/demo-video/*.wav
+scripts/demo-video/*.webm
+scripts/demo-video/*.png
+scripts/demo-video/list.txt
+scripts/demo-video/marks.json
+scripts/demo-video/chapters.json
+scripts/demo-video/demo.mp4
+scripts/demo-video/poster.jpg
+
+# store reviewer login (never commit)
+/review-account.local.md

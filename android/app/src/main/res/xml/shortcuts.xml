@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Long-press the ResolveX icon: one tap starts a voice note that's saved to memory. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="voice_note"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_voice_note"
+        android:shortcutLongLabel="@string/shortcut_voice_note_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.resolutex.resolvex"
+            android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity"
+            android:data="@string/voice_note_url" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="ask"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_ask"
+        android:shortcutLongLabel="@string/shortcut_ask">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.resolutex.resolvex"
+            android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity"
+            android:data="@string/ask_url" />
+    </shortcut>
+</shortcuts>

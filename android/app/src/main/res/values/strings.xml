@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ResolveX</string>
+    <string name="shortcut_voice_note">Voice note</string>
+    <string name="shortcut_voice_note_long">Record a voice note</string>
+    <string name="shortcut_ask">Ask memory</string>
+</resources>

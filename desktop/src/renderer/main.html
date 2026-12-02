@@ -1,0 +1,142 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>ResolveX</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  body { background: var(--paper); height: 100vh; display: grid; grid-template-columns: 200px 1fr; }
+  aside { border-right: 1px solid var(--line); padding: 44px 12px 16px; display: flex; flex-direction: column; gap: 2px; -webkit-app-region: drag; }
+  aside button { -webkit-app-region: no-drag; text-align: left; padding: 8px 10px; border-radius: 10px; font-size: 13.5px; color: var(--ink-2); }
+  aside button.on { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+  .brand { display: flex; align-items: center; gap: 8px; padding: 0 10px 18px; font-weight: 600; letter-spacing: -.02em; }
+  .brand { font-size: 20px; letter-spacing: -.05em; gap: 6px; }
+  .brand svg { width: 30px; height: 30px; }
+  main { overflow-y: auto; padding: 40px 40px 32px; }
+  h1 { font-size: 28px; font-weight: 650; letter-spacing: -.035em; }
+  h1 em { font-family: var(--serif); font-weight: 400; }
+  h2 { font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+  .sub { color: var(--muted); font-size: 13.5px; margin-top: 6px; line-height: 1.5; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin-top: 16px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line-2); font-size: 13.5px; }
+  .row:last-child { border-bottom: 0; }
+  .ok { background: var(--moss-wash); color: var(--moss); }
+  .warn { background: var(--amber-wash); color: var(--amber); }
+  .bad { background: var(--brick-wash); color: var(--brick); }
+  .code { font-family: var(--mono); font-size: 30px; letter-spacing: .18em; padding: 14px 0; }
+  .hidden { display: none !important; }
+  select, input[type=text] { height: 32px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); padding: 0 8px; font-size: 13px; min-width: 200px; }
+  .rec { display: flex; align-items: center; gap: 14px; }
+  .timer { font-size: 44px; font-weight: 650; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+  label.check { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; line-height: 1.45; padding: 8px 0; }
+  .err { color: var(--brick); font-size: 13px; margin-top: 8px; }
+  .os-win .mac-only { display: none; }
+</style>
+</head>
+<body>
+  <aside>
+    <div class="brand"><svg viewBox="0 0 48 48"><defs><linearGradient id="gd" x1="9" y1="7" x2="40" y2="42" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#cfe4ff"/><stop offset="0.42" stop-color="#4f93ff"/><stop offset="1" stop-color="#0a4fd8"/></linearGradient><mask id="md"><rect width="48" height="48" fill="white"/><path d="M24 13.2 Q25.5 22.5 34.8 24 Q25.5 25.5 24 34.8 Q22.5 25.5 13.2 24 Q22.5 22.5 24 13.2 Z" fill="black"/></mask><clipPath id="cd"><path d="M32.13 10.21 L37.79 15.87 C42.28 20.36 42.28 27.64 37.79 32.13 L32.13 37.79 C27.64 42.28 20.36 42.28 15.87 37.79 L10.21 32.13 C5.72 27.64 5.72 20.36 10.21 15.87 L15.87 10.21 C20.36 5.72 27.64 5.72 32.13 10.21 Z"/></clipPath></defs><g mask="url(#md)" clip-path="url(#cd)"><path d="M32.13 10.21 L37.79 15.87 C42.28 20.36 42.28 27.64 37.79 32.13 L32.13 37.79 C27.64 42.28 20.36 42.28 15.87 37.79 L10.21 32.13 C5.72 27.64 5.72 20.36 10.21 15.87 L15.87 10.21 C20.36 5.72 27.64 5.72 32.13 10.21 Z" fill="url(#gd)"/><path d="M24 13.2 Q25.5 22.5 34.8 24 L48 24 L48 0 L24 0 Z" fill="#06307f" opacity="0.16"/><path d="M34.8 24 Q25.5 25.5 24 34.8 L24 48 L48 48 L48 24 Z" fill="#ffffff" opacity="0.18"/><path d="M24 34.8 Q22.5 25.5 13.2 24 L0 24 L0 48 L24 48 Z" fill="#06307f" opacity="0.16"/><path d="M13.2 24 Q22.5 22.5 24 13.2 L24 0 L0 0 L0 24 Z" fill="#ffffff" opacity="0.18"/></g></svg>resolve<span style="color:#1d6bff">x</span></div>
+    <button data-tab="home" class="on">Home</button>
+    <button data-tab="meeting">Record meeting</button>
+    <button data-tab="settings">Settings</button>
+    <div style="flex:1"></div>
+    <button id="openWeb">Open web app ↗</button>
+  </aside>
+  <main>
+    <section id="signin" class="hidden">
+      <p class="label">Welcome</p>
+      <h1>Sign in to <em>ResolveX</em></h1>
+      <p class="sub">Your browser opens and you approve this Mac. No password is typed into this app.</p>
+      <div class="card">
+        <button class="btn btn-ink" id="signinBtn">Sign in with your browser</button>
+        <div id="codeBox" class="hidden" style="margin-top:14px">
+          <p class="sub">Check that the browser shows this code, then approve:</p>
+          <p class="code" id="code"></p>
+          <p class="note">Waiting for approval… <span class="spinner" style="display:inline-block;vertical-align:-2px"></span></p>
+        </div>
+        <p class="err" id="signinErr"></p>
+      </div>
+    </section>
+
+    <section id="tab-home" class="hidden">
+      <p class="label" id="who"></p>
+      <h1>Hold <kbd>Right ⌥</kbd> and <em>talk.</em></h1>
+      <p class="sub">Works in any app with a text field. Let go and your words appear at the cursor.</p>
+      <div class="card">
+        <h2>Shortcuts</h2>
+        <div class="row"><span>Dictate (hold)</span><span><kbd>Right ⌥</kbd></span></div>
+        <div class="row"><span>Dictate (toggle)</span><span class="mono" id="kDict"></span></div>
+        <div class="row"><span>Smart Paste — reshape your clipboard</span><span class="mono" id="kPaste"></span></div>
+        <div class="row"><span>Ask about selection or screen</span><span class="mono" id="kAsk"></span></div>
+        <div class="row"><span>Voice note — press to start, again to save to memory</span><span class="mono" id="kNote"></span></div>
+        <div class="row"><span>Edit by voice: select text, hold ⌥, say “make this shorter”</span><span></span></div>
+      </div>
+      <div class="card">
+        <h2>Permissions</h2>
+        <p class="sub">ResolveX asks only for what each feature needs.</p>
+        <div class="row"><span>Microphone <span class="note">— to hear you while you hold the key</span></span><span id="pMic"></span></div>
+        <div class="row mac-only"><span>Accessibility <span class="note">— to paste at your cursor and read a selection when you ask</span></span><span id="pAx"></span></div>
+        <div class="row"><span>Screen & System Audio <span class="note">— optional: screen help and meeting audio</span></span><span id="pScreen"></span></div>
+      </div>
+      <p class="note" id="queueNote"></p>
+    </section>
+
+    <section id="tab-meeting" class="hidden">
+      <p class="label">Meetings</p>
+      <h1>Record a <em>meeting.</em></h1>
+      <p class="sub">Zoom, Meet, Teams or in person. Your voice and the meeting's audio are recorded as separate channels, so “You” vs “Others” is never guessed.</p>
+      <div class="card" id="meetIdle">
+        <input type="text" id="meetTitle" placeholder="Meeting name (optional)" style="width:100%">
+        <label class="check"><input type="checkbox" id="meetSystem" checked> Also record meeting audio from other apps (needs Screen & System Audio Recording)</label>
+        <label class="check"><input type="checkbox" id="meetConsent"> I've told everyone this meeting is being recorded and transcribed, and have their consent where required.</label>
+        <button class="btn btn-signal" id="meetStart"><span class="live-dot" style="background:var(--ink);animation:none"></span> Start recording</button>
+        <p class="err" id="meetErr"></p>
+      </div>
+      <div class="card hidden" id="meetLive">
+        <div class="rec"><span class="live-dot"></span><span class="label" id="meetLabel">Recording</span></div>
+        <p class="timer" id="meetTimer">0:00</p>
+        <p class="note" id="meetChannels"></p>
+        <button class="btn btn-ink" id="meetStop" style="margin-top:12px">■ Stop & save</button>
+        <p class="note">Saved every 90 seconds. If your connection drops, audio waits on this Mac and uploads later.</p>
+      </div>
+    </section>
+
+    <section id="tab-settings" class="hidden">
+      <p class="label">Settings</p>
+      <h1>Make it <em>yours.</em></h1>
+      <div class="card">
+        <h2>Dictation</h2>
+        <div class="row"><span>Writing style</span><select id="sMode"><option value="natural">Natural (on device)</option><option value="polished">Polished</option><option value="concise">Concise</option><option value="professional">Professional</option></select></div>
+        <div class="row"><span>Speech recognition</span><select id="sEngine"><option value="auto">Automatic</option><option value="cloud">Cloud (fastest)</option><option value="local">On this Mac (private)</option></select></div>
+        <div class="row"><span>On-device model</span><span class="note" id="asrInfo"></span></div>
+        <div class="row"><span>Language</span><select id="sLang"><option value="auto">Auto-detect</option><option value="en">English</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="hi">Hindi</option><option value="pt">Portuguese</option><option value="ja">Japanese</option></select></div>
+        <div class="row"><span>Hold-to-talk key</span><select id="sPtt"><option value="RightAlt">Right ⌥ Option</option><option value="RightCmd">Right ⌘ Command</option><option value="RightCtrl">Right ⌃ Control</option></select></div>
+        <div class="row"><span>Restore clipboard after pasting</span><input type="checkbox" id="sRestore"></div>
+      </div>
+      <div class="card">
+        <h2>Shortcuts</h2>
+        <div class="row"><span>Dictate (toggle)</span><input type="text" id="sDict"></div>
+        <div class="row"><span>Smart Paste</span><input type="text" id="sPaste"></div>
+        <div class="row"><span>Ask</span><input type="text" id="sAsk"></div>
+        <div class="row"><span>Voice note</span><input type="text" id="sNote"></div>
+        <p class="note">Use Electron accelerator format, e.g. Control+Alt+V. Changes apply immediately. <span id="conflict" class="err"></span></p>
+      </div>
+      <div class="card">
+        <h2>App</h2>
+        <div class="row"><span>Offer to record when a Zoom, Meet, Teams or Webex call starts</span><input type="checkbox" id="sDetect"></div>
+        <div class="row"><span>Private overlay <span class="note">— hide ResolveX panels from screen sharing and recordings (like presenter notes). Works with most apps; not guaranteed on every macOS version.</span></span><input type="checkbox" id="sPrivate"></div>
+        <div class="row"><span>Live suggestions during recorded calls <span class="note">— when someone asks you a question, a small card suggests what to say</span></span><input type="checkbox" id="sCoach"></div>
+        <div class="row"><span>Sounds</span><input type="checkbox" id="sSounds"></div>
+        <div class="row"><span>Open at login</span><input type="checkbox" id="sLogin"></div>
+        <div class="row"><span>Server</span><span class="mono note" id="sApi"></span></div>
+        <div class="row"><span>Version</span><span class="mono note" id="sVersion"></span></div>
+        <div class="row"><span>Sign out of this Mac</span><button class="btn btn-line" id="signout">Sign out</button></div>
+      </div>
+    </section>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

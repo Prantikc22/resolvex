@@ -1,0 +1,32 @@
+:root {
+  --paper: #ffffff; --paper-2: #f3f6fb; --card: #ffffff; --ink: #0b1220; --ink-2: #334155;
+  --muted: #64748b; --faint: #94a3b8; --line: #e2e8f0; --line-2: #eef2f7;
+  --signal: #1d6bff; --signal-ink: #0a4fd8; --signal-wash: #e8f0ff;
+  --moss: #2e6a4c; --moss-wash: #dfeadf; --amber: #a8701a; --amber-wash: #f4e6c8; --brick: #b23a22; --brick-wash: #f6dcd3;
+  --night: #0a1020; --night-2: #121a2e; --night-line: #1f2a44;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  --serif: "New York", "Iowan Old Style", Georgia, serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+input, textarea, select { font: inherit; color: inherit; }
+.mono { font-variant-numeric: tabular-nums; font-weight: 500; }
+.serif { font-family: var(--serif); }
+.label { font-size: 12.5px; font-weight: 500; color: var(--muted); }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 500; transition: transform .15s var(--ease), background .2s; white-space: nowrap; }
+.btn:active { transform: scale(.97); }
+.btn-ink { background: var(--ink); color: var(--paper); }
+.btn-signal { background: var(--signal); color: #fff; }
+.btn-line { border: 1px solid var(--line); background: var(--card); }
+.btn-line:hover { border-color: var(--ink); }
+.btn-ghost:hover { background: var(--paper-2); }
+.btn[disabled] { opacity: .45; pointer-events: none; }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 500; }
+.live-dot { width: 8px; height: 8px; border-radius: 99px; background: var(--signal); animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner { width: 12px; height: 12px; border-radius: 99px; border: 1.5px solid currentColor; border-top-color: transparent; animation: spin .8s linear infinite; }
+kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 5px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; background: var(--card); font-size: 11.5px; font-weight: 500; color: var(--ink-2); }

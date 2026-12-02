@@ -1,0 +1,276 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { ArrowDown, ArrowRight, Bell, Check, Mail, Search } from "lucide-react";
+import { Waveform } from "@/components/marketing/demos/Waveform";
+import { VoiceField } from "@/components/marketing/VoiceField";
+import { cn } from "@/lib/utils";
+
+const HEADLINE = ["Everything you say at work,", "remembered and done."];
+
+const MOMENTS = [
+  {
+    time: "9:12",
+    verb: "Speak it",
+    title: "Reply to Dana in Gmail",
+    instead: "instead of typing it out",
+  },
+  {
+    time: "10:00",
+    verb: "Remember it",
+    title: "Northwind call on Zoom",
+    instead: "instead of taking notes. No bot joins.",
+  },
+  {
+    time: "14:30",
+    verb: "Ask it",
+    title: "“What did Dana want?”",
+    instead: "instead of digging through notes",
+  },
+  {
+    time: "17:45",
+    verb: "Get it done",
+    title: "Follow-up sent, reminder set",
+    instead: "instead of remembering to do it",
+  },
+];
+
+const STEP_MS = 4200;
+
+export function Hero() {
+  const reduce = useReducedMotion();
+  return (
+    <section className="relative overflow-hidden">
+      <VoiceField className="pointer-events-none absolute inset-x-0 top-0 h-[760px] w-full" />
+      <div className="relative mx-auto max-w-[1240px] px-5 pt-16 md:px-8 md:pt-24">
+        <motion.p initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="inline-flex items-center gap-2.5 rounded-full border border-signal/25 bg-white py-1.5 pr-4 pl-1.5 text-[15px] text-ink-2 shadow-[0_10px_30px_-18px_rgba(29,107,255,0.6)] md:text-[16px]">
+          <span className="rounded-full bg-signal px-3 py-1 text-[13px] font-semibold text-white md:text-[14px]">Your second brain for work</span>
+          <span className="font-medium">Mac · Windows · Web · iPhone &amp; Android soon</span>
+        </motion.p>
+        <h1 className="display mt-7 text-[44px] leading-[1.02] sm:text-[64px] lg:text-[86px] xl:text-[92px]" aria-label={HEADLINE.join(" ")}>
+          {HEADLINE.map((line, i) => (
+            <span key={line} className="block overflow-hidden pb-[0.06em]" aria-hidden="true">
+              <motion.span
+                className={cn("block", i === 1 && "serif font-normal tracking-[-0.035em] italic")}
+                initial={reduce ? false : { y: "110%" }}
+                animate={{ y: "0%" }}
+                transition={{ duration: 1.05, delay: 0.1 + i * 0.14, ease: [0.16, 1, 0.3, 1] }}
+              >
+                {line}
+              </motion.span>
+            </span>
+          ))}
+        </h1>
+        <div className="mt-9 grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-end">
+          <motion.p initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.5, ease: [0.16, 1, 0.3, 1] }} className="max-w-xl text-[18px] leading-relaxed text-ink-2 md:text-[20px]">
+            ResolveX is one app that turns your voice and your meetings into polished writing, a memory you can ask, and follow-ups that finish themselves. <span className="text-ink">You talk. It takes care of the rest.</span>
+          </motion.p>
+          <motion.div initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.62, ease: [0.16, 1, 0.3, 1] }} className="flex flex-col gap-3 sm:flex-row lg:justify-end">
+            <Link href="/signup" className="group inline-flex items-center justify-center gap-2 rounded-full bg-signal px-7 py-4 text-[16px] font-medium text-white transition-transform hover:-translate-y-0.5">
+              Start free <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+            <a href="#how" className="group inline-flex items-center justify-center gap-2 rounded-full border border-ink px-7 py-4 text-center text-[16px] font-medium transition-colors hover:bg-ink hover:text-paper">
+              See how it works <ArrowDown className="size-4 transition-transform group-hover:translate-y-0.5" />
+            </a>
+          </motion.div>
+        </div>
+        <motion.p initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }} className="mt-5 text-[14px] text-muted lg:text-right">
+          Free plan, no card · Nothing records unless you start it · No bot joins your calls · Every device
+        </motion.p>
+      </div>
+      <motion.div initial={reduce ? false : { opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, delay: 0.75, ease: [0.16, 1, 0.3, 1] }} className="relative mx-auto mt-16 max-w-[1240px] px-5 pb-24 md:px-8">
+        <DayWithResolveX />
+      </motion.div>
+    </section>
+  );
+}
+
+function DayWithResolveX() {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { margin: "-15%" });
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [tick, setTick] = useState(0);
+
+  useEffect(() => {
+    if (!inView || paused) return;
+    const id = window.setTimeout(() => {
+      setActive((a) => (a + 1) % MOMENTS.length);
+      setTick((t) => t + 1);
+    }, STEP_MS);
+    return () => window.clearTimeout(id);
+  }, [inView, paused, active, tick]);
+
+  return (
+    <div ref={ref} className="overflow-hidden rounded-[28px] border border-line bg-card shadow-[0_50px_100px_-50px_rgba(11,18,32,0.45)]">
+      <div className="flex items-center justify-between border-b border-line-2 px-6 py-4">
+        <p className="text-[15px] font-medium">A Tuesday with ResolveX</p>
+        <p className="text-[13px] text-muted">One app. Four jobs you no longer do.</p>
+      </div>
+      <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
+        <ol className="border-b border-line-2 lg:border-r lg:border-b-0">
+          {MOMENTS.map((m, i) => (
+            <li key={m.time}>
+              <button
+                onClick={() => {
+                  setActive(i);
+                  setPaused(true);
+                }}
+                className={cn("relative grid w-full grid-cols-[64px_1fr] gap-3 border-b border-line-2 px-6 py-5 text-left transition-colors last:border-b-0", active === i ? "bg-paper" : "hover:bg-paper/60")}
+              >
+                <span className={cn("pt-0.5 text-[14px] tabular-nums transition-colors", active === i ? "text-ink" : "text-faint")}>{m.time}</span>
+                <span>
+                  <span className={cn("serif block text-[22px] leading-none italic transition-colors", active === i ? "text-signal-ink" : "text-muted")}>{m.verb}</span>
+                  <span className={cn("mt-1.5 block text-[16px] font-medium transition-colors", active === i ? "text-ink" : "text-ink-2")}>{m.title}</span>
+                  <span className="mt-0.5 block text-[13.5px] text-muted">{m.instead}</span>
+                </span>
+                {active === i && (
+                  <span className="absolute inset-x-0 bottom-0 h-[2px] bg-line-2">
+                    <motion.span key={`${i}-${tick}-${paused}`} className="block h-full origin-left bg-ink" initial={{ scaleX: 0 }} animate={{ scaleX: paused ? 1 : 1 }} transition={{ duration: paused ? 0 : STEP_MS / 1000, ease: "linear" }} />
+                  </span>
+                )}
+              </button>
+            </li>
+          ))}
+        </ol>
+        <div className="relative min-h-[400px] bg-paper p-6 md:p-8">
+          <AnimatePresence mode="wait">
+            <motion.div key={active} initial={{ opacity: 0, y: 14, filter: "blur(4px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={{ opacity: 0, y: -10, filter: "blur(4px)" }} transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }} className="h-full">
+              {active === 0 && <SpeakScene />}
+              {active === 1 && <RememberScene />}
+              {active === 2 && <AskScene />}
+              {active === 3 && <DoneScene />}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function useSteps(count: number, gap: number) {
+  const [step, setStep] = useState(0);
+  useEffect(() => {
+    const ids = Array.from({ length: count }, (_, i) => window.setTimeout(() => setStep(i + 1), 250 + i * gap));
+    return () => ids.forEach(clearTimeout);
+  }, [count, gap]);
+  return step;
+}
+
+function SpeakScene() {
+  const step = useSteps(3, 1100);
+  const text = "Hi Dana, we're moving the launch to Friday so design gets one more day. Could you confirm the press list by Wednesday?";
+  return (
+    <div className="flex h-full flex-col">
+      <div className="rounded-2xl border border-line bg-card">
+        <div className="flex items-center gap-2 border-b border-line-2 px-4 py-2.5 text-[13px] text-muted">
+          <Image src="/logos/gmail.svg" alt="" width={16} height={16} /> Reply to Dana Ruiz
+        </div>
+        <p className="min-h-[120px] px-4 py-4 text-[15.5px] leading-relaxed">
+          {step >= 2 ? (
+            <motion.span initial={{ backgroundColor: "rgba(29,107,255,0.18)" }} animate={{ backgroundColor: "rgba(29,107,255,0)" }} transition={{ duration: 1.4 }} className="rounded">
+              {text}
+            </motion.span>
+          ) : (
+            <span className="caret" />
+          )}
+        </p>
+      </div>
+      <div className="mt-6 flex justify-center">
+        <div className="flex h-12 items-center gap-3 rounded-full bg-night pr-5 pl-4 text-[13.5px] text-paper">
+          {step < 2 ? <span className="live-dot" /> : <Check className="size-4 text-[#9fd3b4]" />}
+          <Waveform active={step < 2} bars={16} className="h-6 w-20 text-paper" />
+          {step < 2 ? "Listening: “um, so hey Dana…”" : "Inserted · fillers removed on your Mac"}
+        </div>
+      </div>
+      <p className="mt-auto pt-6 text-[13.5px] text-muted">Hold one key in any app and talk. About 3× faster than typing.</p>
+    </div>
+  );
+}
+
+function RememberScene() {
+  const step = useSteps(4, 850);
+  const items = [
+    ["Decision", "Launch moves from Thursday to Friday", "12:04"],
+    ["You promised", "Send revised pricing to Dana by Thursday", "12:05"],
+    ["People", "Dana Ruiz · Arjun Mehta (finance)", "12:07"],
+  ];
+  return (
+    <div className="flex h-full flex-col">
+      <div className="flex items-center justify-between rounded-2xl bg-night px-4 py-3 text-paper">
+        <span className="flex items-center gap-2 text-[13.5px]"><Image src="/logos/zoom.svg" alt="" width={18} height={18} /> Northwind weekly</span>
+        <span className="flex items-center gap-2 text-[12.5px] text-[#9aa7bd]"><span className="live-dot" /> Recording on your Mac · no bot</span>
+      </div>
+      <div className="mt-4 space-y-2">
+        {items.map(([k, v, t], i) => (
+          <motion.div key={k} initial={{ opacity: 0, x: 20 }} animate={step > i ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }} className="flex items-center justify-between rounded-xl border border-line bg-card px-4 py-3">
+            <span>
+              <span className="block text-[12.5px] text-muted">{k}</span>
+              <span className="block text-[15px]">{v}</span>
+            </span>
+            <span className="text-[12px] text-signal-ink tabular-nums">↳ {t}</span>
+          </motion.div>
+        ))}
+      </div>
+      <p className="mt-auto pt-6 text-[13.5px] text-muted">Every decision and promise, kept with the exact moment it was said.</p>
+    </div>
+  );
+}
+
+function AskScene() {
+  const step = useSteps(2, 1300);
+  return (
+    <div className="flex h-full flex-col">
+      <div className="flex items-center gap-3 rounded-2xl border border-ink bg-card px-4 py-3.5 text-[15px]">
+        <Search className="size-4 text-muted" /> What did Dana want from us this week?
+      </div>
+      {step >= 1 && (
+        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-4 rounded-2xl bg-card p-5 text-[15.5px] leading-relaxed">
+          Two things: the launch moved to <span className="serif text-[17px] italic">Friday</span>, and she&apos;s waiting on revised pricing from you by Thursday.{" "}
+          <span className="inline-flex size-5 items-center justify-center rounded bg-ink align-middle text-[11px] text-paper">1</span>
+          {step >= 2 && (
+            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-3 border-t border-line-2 pt-3 text-[13px] text-muted">
+              [1] Northwind weekly · Tue 12:04–12:05 · Dana &amp; you
+            </motion.p>
+          )}
+        </motion.div>
+      )}
+      <p className="mt-auto pt-6 text-[13.5px] text-muted">Answers come from your own meetings and notes, with the source. If it&apos;s not there, it says so.</p>
+    </div>
+  );
+}
+
+function DoneScene() {
+  const step = useSteps(4, 900);
+  const rows = [
+    { icon: Mail, label: "Follow-up email to Dana", done: "Sent from your Gmail" },
+    { icon: Bell, label: "Remind me: call Dana", done: "Friday 9:00 AM" },
+  ];
+  return (
+    <div className="flex h-full flex-col">
+      <p className="serif text-[21px] leading-snug italic">“Send Dana the recap and remind me to call her Friday.”</p>
+      <div className="mt-4 space-y-2">
+        {rows.map((r, i) => {
+          const approved = step >= 2 + i;
+          return (
+            <div key={r.label} className="flex items-center gap-3 rounded-xl border border-line bg-card px-4 py-3.5">
+              <r.icon className="size-4 text-muted" />
+              <span className="flex-1 text-[15px]">{r.label}</span>
+              <motion.span layout className={cn("rounded-full px-2.5 py-1 text-[12px] transition-colors duration-500", approved ? "bg-forest text-paper" : "border border-line bg-white text-ink-2")}>
+                {approved ? (
+                  <span className="flex items-center gap-1"><Check className="size-3" /> {r.done}</span>
+                ) : (
+                  "Waiting for your OK"
+                )}
+              </motion.span>
+            </div>
+          );
+        })}
+      </div>
+      <p className="mt-auto pt-6 text-[13.5px] text-muted">Drafted from what was actually said. Nothing goes out until you approve it.</p>
+    </div>
+  );
+}

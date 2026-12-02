@@ -1,0 +1,41 @@
+import type { Metadata } from "next";
+import { Hero } from "@/components/marketing/Hero";
+import { Extras, Pillars } from "@/components/marketing/Pillars";
+import { Faq, FinalCta, IntegrationsShowcase, Pricing, Trust } from "@/components/marketing/Sections";
+import { Everywhere, InCallHelp } from "@/components/marketing/Everywhere";
+import { ConversationFlow } from "@/components/marketing/ConversationFlow";
+import { DemoVideo } from "@/components/marketing/DemoVideo";
+import { Testimonials } from "@/components/marketing/Testimonials";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { faqs } from "@/lib/marketing";
+import { faqLd, organizationLd, pageMetadata, softwareLd, websiteLd } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "ResolveX — your second brain for work: dictation, meeting memory & follow-ups",
+  absoluteTitle: true,
+  description:
+    "Everything you say at work, remembered and done. ResolveX turns your voice and meetings into polished writing, a memory you can ask, and follow-ups that finish themselves. Mac, Windows and web; iPhone and Android coming soon. Free to start.",
+  path: "/",
+  keywords: ["second brain app", "AI dictation app", "AI meeting notes without bot", "bot-free AI notetaker", "personal AI memory", "AI work assistant", "voice to text Mac", "AI meeting assistant", "Wispr Flow alternative", "Granola alternative", "Otter alternative", "Cluely alternative", "TwinMind alternative", "Fireflies alternative", "Fathom alternative", "tl;dv alternative"],
+});
+
+export default function HomePage() {
+  return (
+    <>
+      <JsonLd data={[organizationLd(), websiteLd(), softwareLd(), faqLd(faqs)]} />
+      <Hero />
+      <ConversationFlow />
+      <Pillars />
+      <DemoVideo />
+      <InCallHelp />
+      <Everywhere />
+      <Extras />
+      <IntegrationsShowcase />
+      <Trust />
+      <Testimonials />
+      <Pricing />
+      <Faq />
+      <FinalCta />
+    </>
+  );
+}

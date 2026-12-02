@@ -1,0 +1,89 @@
+// Durable upload queue for meeting pieces. Each piece is written to disk
+// before upload and deleted only after the server confirms it, so a crash,
+// sleep or network drop never loses audio.
+const fs = require("node:fs");
+const path = require("node:path");
+const { app } = require("electron");
+const { getSettings, getToken } = require("./store");
+
+const dir = () => path.join(app.getPath("userData"), "pending-pieces");
+let running = false;
+let listener = () => {};
+
+function onChange(fn) {
+  listener = fn;
+}
+
+function pending() {
+  try {
+    return fs.readdirSync(dir()).filter((f) => f.endsWith(".json")).sort();
+  } catch {
+    return [];
+  }
+}
+
+function enqueue(piece) {
+  fs.mkdirSync(dir(), { recursive: true });
+  const base = `${Date.now()}-${piece.captureId}-${String(piece.index).padStart(5, "0")}-${piece.channel}`;
+  if (piece.wav) fs.writeFileSync(path.join(dir(), `${base}.wav`), piece.wav);
+  const meta = { ...piece, wav: undefined, wavFile: piece.wav ? `${base}.wav` : null };
+  fs.writeFileSync(path.join(dir(), `${base}.json`), JSON.stringify(meta));
+  void drain();
+}
+
+async function uploadOne(file) {
+  const meta = JSON.parse(fs.readFileSync(path.join(dir(), file), "utf8"));
+  const form = new FormData();
+  form.set("index", String(meta.index));
+  form.set("offsetMs", String(meta.offsetMs));
+  form.set("channel", meta.channel);
+  if (meta.segments) form.set("segments", JSON.stringify(meta.segments));
+  if (meta.wavFile) form.set("audio", new Blob([fs.readFileSync(path.join(dir(), meta.wavFile))], { type: "audio/wav" }), "piece.wav");
+  const response = await fetch(`${getSettings().apiUrl}/api/captures/${meta.captureId}/segments`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${getToken()}` },
+    body: form,
+  });
+  if (response.ok || response.status === 404) {
+    fs.rmSync(path.join(dir(), file), { force: true });
+    if (meta.wavFile) fs.rmSync(path.join(dir(), meta.wavFile), { force: true });
+    return { ok: true };
+  }
+  const body = await response.json().catch(() => ({}));
+  return { ok: false, status: response.status, error: body.error };
+}
+
+async function drain() {
+  if (running) return;
+  running = true;
+  let backoff = 1000;
+  try {
+    for (;;) {
+      const files = pending();
+      listener({ pending: files.length });
+      if (!files.length) break;
+      let result;
+      try {
+        result = await uploadOne(files[0]);
+      } catch {
+        result = { ok: false, status: 0, error: "Offline — saved on this Mac, will upload when you're back online." };
+      }
+      if (result.ok) {
+        backoff = 1000;
+        continue;
+      }
+      listener({ pending: files.length, error: result.error });
+      if (result.status === 402 || result.status === 401) break; // needs user action
+      await new Promise((r) => setTimeout(r, backoff));
+      backoff = Math.min(backoff * 2, 60_000);
+    }
+  } finally {
+    running = false;
+  }
+}
+
+function pendingFor(captureId) {
+  return pending().filter((f) => f.includes(captureId)).length;
+}
+
+module.exports = { enqueue, drain, onChange, pendingFor, pending };

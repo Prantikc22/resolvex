@@ -1,176 +1,62 @@
-import { createHmac, timingSafeEqual } from "node:crypto";
-import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
+import type { Subscription } from "dodopayments/resources/subscriptions";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { getDodo, grantLifetime, syncSubscription } from "@/lib/billing/dodo";
+import { dodoConfiguration } from "@/lib/billing/provider";
 
-type RazorpayEntity = {
-  id?: string;
-  order_id?: string;
-  status?: string;
-  amount?: number;
-  currency?: string;
-  customer_id?: string;
-  current_start?: number;
-  current_end?: number;
-  quantity?: number;
-  notes?: Record<string, string>;
-};
-
-type RazorpayEvent = {
-  event?: string;
-  payload?: {
-    payment?: { entity?: RazorpayEntity };
-    order?: { entity?: RazorpayEntity };
-    subscription?: { entity?: RazorpayEntity };
-  };
-};
-
-function safeSignatureMatch(expected: string, received: string) {
-  if (expected.length !== received.length) return false;
-  return timingSafeEqual(Buffer.from(expected), Buffer.from(received));
-}
-
-function billingStatus(eventName: string | undefined, entityStatus?: string) {
-  if (
-    eventName === "payment.captured" ||
-    eventName === "order.paid" ||
-    eventName === "subscription.activated"
-  ) {
-    return "active";
-  }
-  if (eventName === "payment.failed") return "failed";
-  if (eventName === "subscription.cancelled") return "cancelled";
-  return entityStatus ?? eventName ?? "updated";
-}
-
+/** Verified Dodo Payments webhooks (Standard Webhooks signature). Idempotent. */
 export async function POST(request: Request) {
-  const body = await request.text();
-  const signature = request.headers.get("x-razorpay-signature") ?? "";
-  const eventId = request.headers.get("x-razorpay-event-id") ?? "";
-  const secret = process.env.RAZORPAY_WEBHOOK_SECRET;
+  const rawBody = await request.text();
+  const webhookId = request.headers.get("webhook-id") ?? "";
+  const key = dodoConfiguration().webhookKey;
+  if (!key || !webhookId) return NextResponse.json({ error: "Webhook not configured." }, { status: 400 });
 
-  if (!secret) {
-    return NextResponse.json(
-      { error: "Webhook secret missing" },
-      { status: 503 },
-    );
-  }
-
-  const expected = createHmac("sha256", secret).update(body).digest("hex");
-  if (!safeSignatureMatch(expected, signature)) {
-    return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
-  }
-
-  let event: RazorpayEvent;
+  let event: ReturnType<ReturnType<typeof getDodo>["webhooks"]["unwrap"]>;
   try {
-    event = JSON.parse(body) as RazorpayEvent;
-  } catch {
-    return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
-  }
-
-  const subscription = event.payload?.subscription?.entity;
-  const order = event.payload?.order?.entity;
-  const payment = event.payload?.payment?.entity;
-  const entity = subscription ?? order ?? payment;
-  const notes = subscription?.notes ?? order?.notes ?? payment?.notes ?? {};
-  const organizationId = notes.organization_id;
-
-  if (!organizationId) {
-    return NextResponse.json({ received: true, ignored: "workspace_unknown" });
-  }
-
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!supabaseUrl || !serviceRoleKey) {
-    return NextResponse.json(
-      { error: "Billing store unavailable" },
-      { status: 503 },
-    );
-  }
-
-  const admin = createClient(supabaseUrl, serviceRoleKey);
-  const { data: current } = await admin
-    .from("subscriptions")
-    .select("provider_subscription_id,current_period_end,metadata")
-    .eq("organization_id", organizationId)
-    .maybeSingle();
-  const metadata = (current?.metadata ?? {}) as Record<string, unknown>;
-  const processedEventIds = Array.isArray(metadata.processed_event_ids)
-    ? (metadata.processed_event_ids as string[])
-    : [];
-
-  if (eventId && processedEventIds.includes(eventId)) {
-    return NextResponse.json({ received: true, duplicate: true });
-  }
-
-  const providerId =
-    subscription?.id ??
-    current?.provider_subscription_id ??
-    order?.id ??
-    payment?.order_id ??
-    payment?.id;
-  const currentPeriodEnd = subscription?.current_end
-    ? new Date(subscription.current_end * 1000).toISOString()
-    : current?.current_period_end;
-  const nextEventIds = eventId
-    ? [...processedEventIds.slice(-19), eventId]
-    : processedEventIds;
-  const paymentConfirmed =
-    event.event === "payment.captured" ||
-    event.event === "order.paid" ||
-    event.event === "subscription.charged";
-  const confirmedAgents = paymentConfirmed
-    ? Number(
-        subscription?.quantity ??
-          metadata.pending_agents ??
-          metadata.agents ??
-          1,
-      )
-    : Number(metadata.agents ?? 1);
-
-  const { error } = await admin.from("subscriptions").upsert(
-    {
-      organization_id: organizationId,
-      provider: "razorpay",
-      provider_customer_id: subscription?.customer_id,
-      provider_subscription_id: providerId,
-      status: billingStatus(event.event, entity?.status),
-      plan: notes.plan ?? "one",
-      current_period_end: currentPeriodEnd,
-      metadata: {
-        ...metadata,
-        last_event: event.event,
-        last_event_id: eventId || undefined,
-        processed_event_ids: nextEventIds,
-        razorpay_order_id: order?.id ?? payment?.order_id,
-        razorpay_payment_id: payment?.id,
-        amount: payment?.amount ?? order?.amount,
-        currency: payment?.currency ?? order?.currency,
-        agents: confirmedAgents,
-        period_start: subscription?.current_start
-          ? new Date(subscription.current_start * 1000).toISOString()
-          : metadata.period_start,
-        pending_agents: paymentConfirmed ? null : metadata.pending_agents,
-        seat_payment_pending: paymentConfirmed
-          ? false
-          : metadata.seat_payment_pending,
-        seat_change_scheduled: paymentConfirmed
-          ? false
-          : metadata.seat_change_scheduled,
-        cancel_at_period_end:
-          event.event === "subscription.cancelled"
-            ? false
-            : metadata.cancel_at_period_end,
+    event = getDodo().webhooks.unwrap(rawBody, {
+      headers: {
+        "webhook-id": webhookId,
+        "webhook-signature": request.headers.get("webhook-signature") ?? "",
+        "webhook-timestamp": request.headers.get("webhook-timestamp") ?? "",
       },
-    },
-    { onConflict: "organization_id" },
-  );
-
-  if (error) {
-    return NextResponse.json(
-      { error: "Webhook processing failed" },
-      { status: 500 },
-    );
+      key,
+    });
+  } catch {
+    return NextResponse.json({ error: "Invalid signature." }, { status: 401 });
   }
 
-  return NextResponse.json({ received: true });
+  const admin = createAdminClient();
+  const { error: ledgerError } = await admin
+    .from("billing_events")
+    .insert({ event_id: webhookId, provider: "dodo", event_type: event.type, occurred_at: event.timestamp });
+  if (ledgerError?.code === "23505") return NextResponse.json({ received: true, duplicate: true });
+  if (ledgerError) return NextResponse.json({ error: "Storage failed." }, { status: 500 });
+
+  try {
+    const payment = event.data as { payment_id?: string; total_amount?: number; currency?: string; metadata?: Record<string, string> | null };
+    if (event.type === "payment.succeeded" && payment.metadata?.kind === "lifetime" && payment.payment_id) {
+      await grantLifetime(admin, { payment_id: payment.payment_id, total_amount: payment.total_amount, currency: payment.currency, metadata: payment.metadata });
+    } else if (event.type === "refund.succeeded" && payment.payment_id) {
+      const { data: refunded } = await admin.from("purchases").update({ status: "refunded" }).eq("provider_payment_id", payment.payment_id).select("workspace_id").maybeSingle();
+      if (refunded) {
+        const { data: sub } = await admin.from("subscriptions").select("status").eq("workspace_id", refunded.workspace_id).maybeSingle();
+        await admin.from("workspaces").update({ plan: sub && ["active", "trialing", "past_due"].includes(sub.status) ? "pro" : "free" }).eq("id", refunded.workspace_id);
+      }
+    } else if (event.type.startsWith("subscription.")) {
+      await syncSubscription(admin, event.data as Subscription, { id: webhookId, type: event.type });
+    } else if (
+      (event.type === "payment.succeeded" || event.type === "payment.failed") &&
+      "subscription_id" in event.data &&
+      typeof event.data.subscription_id === "string"
+    ) {
+      const subscription = await getDodo().subscriptions.retrieve(event.data.subscription_id);
+      await syncSubscription(admin, subscription, { id: webhookId, type: event.type });
+    }
+    return NextResponse.json({ received: true });
+  } catch (error) {
+    // Release the ledger entry so the provider's retry is processed.
+    await admin.from("billing_events").delete().eq("event_id", webhookId);
+    console.error("[billing] webhook processing failed", (error as Error).message);
+    return NextResponse.json({ error: "Processing failed." }, { status: 500 });
+  }
 }

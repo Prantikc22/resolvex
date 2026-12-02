@@ -1,35 +1,30 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { isPlatformHost } from "@/lib/help-center/hosts";
 
+/** Refreshes the Supabase session cookie and guards the workspace. */
 export async function proxy(request: NextRequest) {
-  if (
-    request.nextUrl.pathname === "/" &&
-    request.nextUrl.searchParams.has("code")
-  ) {
-    const callbackUrl = request.nextUrl.clone();
-    callbackUrl.pathname = "/auth/callback";
-    callbackUrl.searchParams.set("next", "/app");
-    return NextResponse.redirect(callbackUrl);
-  }
-
-  // A customer's verified help-center domain serves their help center at "/".
-  if (
-    request.nextUrl.pathname === "/" &&
-    !isPlatformHost(request.headers.get("host") ?? "")
-  ) {
-    const target = request.nextUrl.clone();
-    target.pathname = "/hc-domain";
-    return NextResponse.rewrite(target);
+  // OAuth providers sometimes return to the site root with ?code=.
+  if (request.nextUrl.pathname === "/" && request.nextUrl.searchParams.has("code")) {
+    const callback = request.nextUrl.clone();
+    callback.pathname = "/auth/callback";
+    callback.searchParams.set("next", "/app");
+    return NextResponse.redirect(callback);
   }
 
   let response = NextResponse.next({ request });
-  // Visitors without a Supabase session have nothing to refresh.
-  if (!request.cookies.getAll().some(({ name }) => name.startsWith("sb-")))
+  const hasSession = request.cookies.getAll().some(({ name }) => name.startsWith("sb-"));
+  const protectedPath = ["/app", "/onboarding", "/link"].some((p) => request.nextUrl.pathname === p || request.nextUrl.pathname.startsWith(`${p}/`));
+  if (!hasSession) {
+    if (protectedPath) {
+      const login = request.nextUrl.clone();
+      login.pathname = "/login";
+      login.search = `?next=${encodeURIComponent(request.nextUrl.pathname + request.nextUrl.search)}`;
+      return NextResponse.redirect(login);
+    }
     return response;
+  }
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
   if (!url || !anonKey) return response;
 
   const supabase = createServerClient(url, anonKey, {
@@ -38,19 +33,22 @@ export async function proxy(request: NextRequest) {
       setAll(cookies) {
         cookies.forEach(({ name, value }) => request.cookies.set(name, value));
         response = NextResponse.next({ request });
-        cookies.forEach(({ name, value, options }) =>
-          response.cookies.set(name, value, options),
-        );
+        cookies.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
       },
     },
   });
-
-  await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user && protectedPath) {
+    const login = request.nextUrl.clone();
+    login.pathname = "/login";
+    login.search = `?next=${encodeURIComponent(request.nextUrl.pathname + request.nextUrl.search)}`;
+    return NextResponse.redirect(login);
+  }
   return response;
 }
 
 export const config = {
-  matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
-  ],
+  matcher: ["/((?!_next/static|_next/image|api/billing/webhook|api/cron|favicon.ico|logos/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|woff2?)$).*)"],
 };

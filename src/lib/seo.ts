@@ -3,24 +3,11 @@ import type { Metadata } from "next";
 export const siteUrl = "https://www.getresolvex.com";
 export const siteName = "ResolveX";
 
-const defaultShareImage = {
-  url: "/opengraph-image",
-  width: 1200,
-  height: 630,
-  alt: "ResolveX — AI employees for customer support and sales",
-};
-
-/**
- * Page metadata with a canonical URL and matching Open Graph / Twitter tags.
- * Every indexable page should go through this so no page is left without a
- * canonical or with a share card that describes a different page.
- */
 export function pageMetadata({
   title,
   description,
   path,
   absoluteTitle = false,
-  type = "website",
   keywords,
   noIndex = false,
 }: {
@@ -28,7 +15,6 @@ export function pageMetadata({
   description: string;
   path: string;
   absoluteTitle?: boolean;
-  type?: "website" | "article";
   keywords?: string[];
   noIndex?: boolean;
 }): Metadata {
@@ -42,104 +28,109 @@ export function pageMetadata({
       title: shareTitle,
       description,
       url: path,
-      type,
+      type: "website",
       siteName,
       locale: "en_US",
-      // Routes with their own opengraph-image file override this default.
-      images: [defaultShareImage],
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: shareTitle }],
     },
-    twitter: {
-      card: "summary_large_image",
-      title: shareTitle,
-      description,
-    },
-    ...(noIndex ? { robots: { index: false, follow: true } } : {}),
+    twitter: { card: "summary_large_image", title: shareTitle, description },
+    ...(noIndex ? { robots: { index: false, follow: false } } : {}),
   };
 }
 
 export function absoluteUrl(path: string) {
-  return `${siteUrl}${path === "/" ? "" : path}`;
+  return new URL(path, siteUrl).toString();
 }
 
-export function breadcrumbLd(items: Array<[name: string, path: string]>) {
+export function organizationLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [["Home", "/"] as [string, string], ...items].map(
-      ([name, path], index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        name,
-        item: absoluteUrl(path),
-      }),
-    ),
+    "@type": "Organization",
+    name: "Resolutex",
+    url: "https://resolutexhq.com",
+    logo: absoluteUrl("/icon.svg"),
+    brand: { "@type": "Brand", name: "ResolveX" },
   };
 }
 
-export function faqLd(faq: ReadonlyArray<readonly [string, string]>) {
+export function websiteLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "ResolveX",
+    url: siteUrl,
+    publisher: { "@type": "Organization", name: "Resolutex", url: "https://resolutexhq.com" },
+  };
+}
+
+/** Short, quotable definition used by answer engines (AEO/GEO). */
+export const DEFINITION =
+  "ResolveX is a voice-first AI work assistant for Mac, web and iPhone by Resolutex. It combines system-wide AI dictation, meeting recording without a bot (Zoom, Google Meet, Teams), a searchable memory that answers with sources, live in-call help, Smart Paste, and follow-up actions in Gmail, Calendar, Outlook and Slack that run only after the user approves them. Free plan available; Pro costs $19 per month.";
+
+export function softwareLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "ResolveX",
+    applicationCategory: "ProductivityApplication",
+    operatingSystem: "macOS 12+, Windows 10+, Web",
+    url: siteUrl,
+    description: DEFINITION,
+    featureList: [
+      "AI dictation in any Mac app with filler removal and writing styles",
+      "Meeting recording without a bot for Zoom, Google Meet, Microsoft Teams and Webex",
+      "Zoom and Google Meet transcript import",
+      "Searchable personal memory with cited answers",
+      "Live in-meeting help grounded in the transcript",
+      "Smart Paste clipboard transformations",
+      "Approved follow-up emails, reminders, calendar events and Slack posts",
+      "MCP server for Claude, Cursor and other AI assistants",
+      "On-device speech recognition option",
+    ],
+    offers: [
+      { "@type": "Offer", name: "Free", price: "0", priceCurrency: "USD" },
+      { "@type": "Offer", name: "Pro", price: "19", priceCurrency: "USD", priceSpecification: { "@type": "UnitPriceSpecification", price: "19", priceCurrency: "USD", unitText: "MONTH" } },
+      { "@type": "Offer", name: "Pro (yearly)", price: "180", priceCurrency: "USD", priceSpecification: { "@type": "UnitPriceSpecification", price: "180", priceCurrency: "USD", unitText: "YEAR" } },
+      { "@type": "Offer", name: "Founding Lifetime", price: "249", priceCurrency: "USD" },
+    ],
+    publisher: { "@type": "Organization", name: "Resolutex", url: "https://resolutexhq.com" },
+  };
+}
+
+export function faqLd(items: { q: string; a: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faq.map(([question, answer]) => ({
-      "@type": "Question",
-      name: question,
-      acceptedAnswer: { "@type": "Answer", text: answer },
-    })),
+    mainEntity: items.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })),
   };
 }
 
-export const organizationLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": `${siteUrl}/#organization`,
-  name: siteName,
-  url: siteUrl,
-  logo: `${siteUrl}/icon.svg`,
-  description:
-    "ResolveX is AI customer service software: AI employees that answer chat, email and phone, with a shared inbox, help center and sales CRM.",
-  parentOrganization: {
-    "@type": "Organization",
-    name: "ResoluteX",
-    url: "https://resolutexhq.com",
-  },
-  contactPoint: {
-    "@type": "ContactPoint",
-    contactType: "customer support",
-    url: `${siteUrl}/contact`,
-    availableLanguage: ["English"],
-  },
-};
+export function breadcrumbLd(trail: [name: string, path: string][]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map(([name, path], index) => ({ "@type": "ListItem", position: index + 1, name, item: absoluteUrl(path) })),
+  };
+}
 
-export const softwareLd = {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "@id": `${siteUrl}/#software`,
-  name: siteName,
-  applicationCategory: "BusinessApplication",
-  applicationSubCategory: "Customer service software",
-  operatingSystem: "Web",
-  url: siteUrl,
-  description:
-    "AI employees that answer every customer and follow up every lead across chat, email and phone, with a shared inbox, help center and sales CRM.",
-  publisher: { "@id": `${siteUrl}/#organization` },
-  offers: [
-    {
-      "@type": "Offer",
-      name: "ResolveX One — monthly",
-      price: "15",
-      priceCurrency: "USD",
-      url: `${siteUrl}/pricing`,
-      description:
-        "Per agent seat per month. 50 AI resolutions included, then $0.39 each. 7-day free trial.",
-    },
-    {
-      "@type": "Offer",
-      name: "ResolveX One — annual",
-      price: "144",
-      priceCurrency: "USD",
-      url: `${siteUrl}/pricing`,
-      description:
-        "Per agent seat per year (two months free). 600 AI resolutions included.",
-    },
-  ],
-};
+export function articleLd(a: { title: string; description: string; path: string; updated: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: a.title,
+    description: a.description,
+    mainEntityOfPage: absoluteUrl(a.path),
+    dateModified: a.updated,
+    author: { "@type": "Organization", name: "Resolutex", url: "https://resolutexhq.com" },
+    publisher: { "@type": "Organization", name: "Resolutex", url: "https://resolutexhq.com" },
+  };
+}
+
+export function howToLd(name: string, steps: string[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name,
+    step: steps.map((text, i) => ({ "@type": "HowToStep", position: i + 1, text })),
+  };
+}

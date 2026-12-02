@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Desktop app (plain JS, own toolchain), generated/static assets, archived v1 SQL.
+    "desktop/**",
+    "public/**",
+    "supabase/legacy-v1/**",
+    "test-results/**",
   ]),
 ]);
 

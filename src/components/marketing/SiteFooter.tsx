@@ -1,0 +1,43 @@
+import Link from "next/link";
+import { GiantWordmark } from "@/components/brand/Logo";
+
+const columns: [string, [string, string][]][] = [
+  ["Product", [["AI dictation", "/features/ai-dictation"], ["AI memory", "/features/ai-memory"], ["Meeting notes", "/features/meeting-notes"], ["Screen assistant", "/features/ai-work-assistant"], ["Actions & follow-ups", "/features/follow-ups"], ["Smart Paste", "/features/smart-paste"]]],
+  ["For", [["Founders", "/for/founders"], ["Consultants", "/for/consultants"], ["Managers", "/for/managers"], ["Sales", "/for/sales"], ["Engineers", "/for/engineers"], ["Recruiters", "/for/recruiters"]]],
+  ["Compare", [["vs Wispr Flow", "/compare/wispr-flow"], ["vs Otter.ai", "/compare/otter"], ["vs Granola", "/compare/granola"], ["vs Cluely", "/compare/cluely"], ["vs TwinMind", "/compare/twinmind"], ["All comparisons", "/compare"]]],
+  ["Get started", [["Download for Mac", "/download"], ["Pricing", "/pricing"], ["Integrations", "/integrations"], ["Dictation in any app", "/dictation"], ["Guides", "/guides"], ["Free tools", "/tools"], ["Open web app", "/app"]]],
+  ["Trust", [["Privacy & security", "/security"], ["Privacy policy", "/privacy"], ["Terms", "/terms"], ["Refunds", "/refund-policy"], ["Cookies", "/cookie-policy"], ["Acceptable use", "/acceptable-use"], ["Resolutex", "https://resolutexhq.com"]]],
+];
+
+export function SiteFooter() {
+  return (
+    <footer className="overflow-hidden bg-night text-[#d5ddeb]">
+      <div className="mx-auto max-w-[1240px] px-5 pt-24 md:px-8">
+        <p className="serif max-w-3xl text-[40px] leading-[1.05] tracking-[-0.02em] text-paper italic md:text-[64px]">Speak it. Remember it. Get it done.</p>
+        <div className="mt-20 grid grid-cols-2 gap-10 md:grid-cols-5">
+          {columns.map(([title, links]) => (
+            <div key={title}>
+              <p className="label !text-[#8592ab]">{title}</p>
+              <ul className="mt-4 space-y-2.5 text-[14px]">
+                {links.map(([label, href]) => (
+                  <li key={href}>
+                    <Link href={href} className="text-[#d5ddeb] transition-colors hover:text-paper">
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="mx-auto mt-24 max-w-[1400px] px-5 md:px-8">
+        <GiantWordmark />
+      </div>
+      <div className="mx-auto mt-10 flex max-w-[1240px] flex-col justify-between gap-3 border-t border-night-line px-5 py-6 text-[12px] text-[#8592ab] md:flex-row md:px-8">
+        <p>© {new Date().getFullYear()} Resolutex. ResolveX is a product of <a href="https://resolutexhq.com" className="underline decoration-night-line underline-offset-4 hover:text-paper">Resolutex</a>.</p>
+        <p>Mac · Windows · Web · iPhone &amp; Android soon</p>
+      </div>
+    </footer>
+  );
+}

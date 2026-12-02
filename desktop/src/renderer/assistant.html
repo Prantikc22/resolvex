@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<link rel="stylesheet" href="styles.css">
+<style>
+  html, body { background: transparent; height: 100%; }
+  .panel { margin: 10px; height: calc(100% - 20px); display: flex; flex-direction: column; border-radius: 18px; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 30px 70px -20px rgba(11,18,32,.45); overflow: hidden; animation: in .35s var(--ease); }
+  @keyframes in { from { opacity: 0; transform: translateY(-8px) scale(.98); } }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--line-2); }
+  .ctx { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 16px 0; }
+  .ctx .chip { background: var(--paper-2); color: var(--ink-2); }
+  .ctx .chip.screen { background: var(--signal-wash); color: var(--signal-ink); }
+  .ctx .chip.live { background: var(--ink); color: var(--paper); }
+  #quick button { height: 26px; padding: 0 10px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); font-size: 12px; }
+  #quick button:hover { border-color: var(--ink); }
+  .ctx .chip button { font-size: 12px; opacity: .7; }
+  .thread { flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+  .q { align-self: flex-end; max-width: 85%; background: var(--ink); color: var(--paper); padding: 8px 12px; border-radius: 14px 14px 4px 14px; font-size: 13.5px; }
+  .a { font-size: 14px; line-height: 1.6; white-space: pre-wrap; }
+  .a .cite { display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 3px; border-radius: 4px; background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 10px; vertical-align: 1px; }
+  .sources { margin-top: 8px; font-size: 11.5px; color: var(--muted); }
+  .row { display: flex; gap: 6px; margin-top: 8px; }
+  .empty { margin: auto; text-align: center; color: var(--muted); font-size: 13px; max-width: 360px; line-height: 1.5; }
+  .empty .serif { font-size: 22px; font-style: italic; color: var(--ink); display: block; margin-bottom: 6px; }
+  footer { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line-2); background: var(--card); }
+  footer textarea { flex: 1; resize: none; height: 40px; max-height: 120px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--paper); outline: none; font-size: 13.5px; }
+  footer textarea:focus { border-color: var(--ink); }
+  .err { color: var(--brick); font-size: 12.5px; }
+</style>
+</head>
+<body>
+  <div class="panel">
+    <header>
+      <span class="label">Ask ResolveX · <span id="app">—</span></span>
+      <span style="display:flex;gap:6px">
+        <button class="btn btn-line" id="share" title="Share one snapshot of your screen with your next question">Share screen</button>
+        <button class="btn btn-ghost" id="close">Esc</button>
+      </span>
+    </header>
+    <div class="ctx" id="ctx"></div>
+    <div class="ctx" id="quick"></div>
+    <div class="thread" id="thread">
+      <div class="empty" id="empty"><span class="serif">What do you need?</span>Ask about the selected text, share your screen, or ask your memory. Nothing is captured until you choose.</div>
+    </div>
+    <footer>
+      <textarea id="input" placeholder="Explain this… · Reply to this using last week's notes… · Summarise…"></textarea>
+      <button class="btn btn-ink" id="send">Ask</button>
+    </footer>
+  </div>
+  <script src="assistant.js"></script>
+</body>
+</html>
