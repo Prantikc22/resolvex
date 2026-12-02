@@ -26,8 +26,7 @@ const legacyCompetitors = ["intercom", "zendesk", "freshdesk", "gorgias", "help-
 const legacy: [string, string, boolean][] = [
   ...legacyCompetitors.map((slug): [string, string, boolean] => [`/compare/${slug}`, "/compare", true]),
   ["/integrations/:app", "/integrations", true],
-  ["/alternatives", "/compare", true],
-  ["/alternatives/:path*", "/compare", true],
+  ...legacyCompetitors.map((slug): [string, string, boolean] => [`/alternatives/${slug}`, "/alternatives", true]),
   ["/use-cases", "/features", true],
   ["/use-cases/:path*", "/features", true],
   ["/blog", "/", true],

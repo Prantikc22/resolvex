@@ -8,7 +8,7 @@ import { guides } from "@/lib/landing/guides";
 import { languages } from "@/lib/landing/languages";
 import { siteUrl } from "@/lib/seo";
 
-const lastModified = new Date("2026-12-01");
+const lastModified = new Date("2026-12-02");
 type Freq = MetadataRoute.Sitemap[number]["changeFrequency"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -19,7 +19,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/features", "monthly", 0.85],
     ...features.map((f): [string, Freq, number] => [`/features/${f.slug}`, "monthly", 0.85]),
     ["/compare", "monthly", 0.8],
-    ...competitors.map((c): [string, Freq, number] => [`/compare/${c.slug}`, "monthly", 0.75]),
+    ...competitors.map((c): [string, Freq, number] => [`/compare/${c.slug}`, "monthly", 0.8]),
+    ["/alternatives", "monthly", 0.8],
+    ...competitors.map((c): [string, Freq, number] => [`/alternatives/${c.slug}`, "monthly", 0.8]),
     ...roles.map((r): [string, Freq, number] => [`/for/${r.slug}`, "monthly", 0.7]),
     ["/tools", "monthly", 0.8],
     ...tools.map((t): [string, Freq, number] => [`/tools/${t.slug}`, "monthly", 0.7]),

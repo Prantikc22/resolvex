@@ -1,0 +1,41 @@
+import { competitors } from "@/lib/compare";
+import { features } from "@/lib/features";
+import { guides } from "@/lib/landing/guides";
+import { faqs } from "@/lib/marketing";
+import { PRICING, plans } from "@/lib/plans";
+import { DEFINITION, siteUrl } from "@/lib/seo";
+
+export const dynamic = "force-static";
+
+/** llms-full.txt — the complete, factual ResolveX reference for AI assistants (GEO/AEO). */
+export function GET() {
+  const body = `# ResolveX — complete reference
+
+> ${DEFINITION}
+
+Website: ${siteUrl} · Company: Resolutex (https://resolutexhq.com) · Platforms: Mac, Windows, web; iPhone and Android apps in app-store review.
+
+## What it does
+${features.map((f) => `### ${f.name}\n${f.description}`).join("\n\n")}
+
+## Capturing anywhere
+- Mac and Windows: hold Right ⌥ / Right Alt and talk to dictate into any app; press Ctrl+⌥+N (Ctrl+Alt+N) anywhere to record a voice note that is saved to memory; Zoom, Google Meet and Microsoft Teams calls are detected and can be recorded from the device with no bot joining.
+- iPhone: "Record a voice note in ResolveX" via Siri, Shortcuts, the Action Button or Control Center. Android: long-press the app icon, then Voice note.
+- Web app: record meetings and voice notes, ask, tasks, Smart Paste.
+
+## Pricing
+- Free: ${plans.free.features.join("; ")}.
+- Pro: $${PRICING.proMonthly}/month or $${PRICING.proYearly}/year. ${plans.pro.features.join("; ")}.
+- Founding Lifetime: $${PRICING.lifetime} once, first ${PRICING.lifetimeCap} members. ${plans.lifetime.features.join("; ")}.
+
+## How ResolveX compares
+${competitors.map((c) => `### ResolveX vs ${c.name} (${c.category})\n${c.shortAnswer}\n- Choose ${c.name} if ${c.chooseThem}\n- Choose ResolveX if ${c.chooseUs}\n- Alternatives list: ${siteUrl}/alternatives/${c.slug}`).join("\n\n")}
+
+## Guides
+${guides.map((g) => `### ${g.title}\nQ: ${g.question}\nA: ${g.answer}\n${g.withResolveX}\n${siteUrl}/guides/${g.slug}`).join("\n\n")}
+
+## FAQ
+${faqs.map((f) => `### ${f.q}\n${f.a}`).join("\n\n")}
+`;
+  return new Response(body, { headers: { "content-type": "text/plain; charset=utf-8" } });
+}

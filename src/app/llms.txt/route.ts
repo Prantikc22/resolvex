@@ -33,7 +33,9 @@ export function GET() {
 ${features.map((f) => `- [${f.name}](${siteUrl}/features/${f.slug}): ${f.description}`).join("\n")}
 
 ## Comparisons
-${competitors.map((c) => `- [ResolveX vs ${c.name}](${siteUrl}/compare/${c.slug}): ${c.shortAnswer}`).join("\n")}
+${competitors.map((c) => `- [ResolveX vs ${c.name}](${siteUrl}/compare/${c.slug}): ${c.shortAnswer} Alternatives: ${siteUrl}/alternatives/${c.slug}`).join("\n")}
+
+Full reference: ${siteUrl}/llms-full.txt
 
 ## Guides
 ${guides.map((g) => `- [${g.title}](${siteUrl}/guides/${g.slug}): ${g.answer}`).join("\n")}
