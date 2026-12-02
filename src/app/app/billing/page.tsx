@@ -8,6 +8,7 @@ import { useMe } from "@/components/app/AppShell";
 import { formatWhen } from "@/components/app/bits";
 import { Badge, Button, Card, ErrorNote, Skeleton } from "@/components/ui";
 import { api, useApi } from "@/lib/client/api";
+import { useStoreApp } from "@/lib/client/useStoreApp";
 import { metricLabels, plans, PRICING, type Metric } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 
@@ -44,6 +45,7 @@ function BillingInner() {
     : "";
   const { data, error, loading, reload } = useApi<Status>(`/api/billing/status${query}`);
   const [busy, setBusy] = useState<string | null>(null);
+  const storeApp = useStoreApp();
 
   useEffect(() => {
     if (!returning || !data) return;
@@ -97,19 +99,22 @@ function BillingInner() {
             <p className="text-[20px] font-medium">{plans[data.usage.plan].name}</p>
             {sub && <Badge tone={sub.status === "active" ? "moss" : sub.status === "past_due" ? "amber" : "neutral"}>{STATUS_TEXT[sub.status] ?? sub.status}</Badge>}
           </div>
-          <p className="mt-4 flex items-baseline gap-2">
+          {!storeApp && <p className="mt-4 flex items-baseline gap-2">
             <span className="display text-[56px]">${plans[data.usage.plan].priceUsd}</span>
             <span className={pro ? "text-[#9aa7bd]" : "text-muted"}>{lifetime ? "paid once" : pro ? "/ month" : "forever"}</span>
-          </p>
+          </p>}
           {sub?.periodEnd && pro && (
             <p className="mt-2 text-[14px] text-[#d5ddeb]">{sub.cancelAtPeriodEnd ? `Ends on ${formatWhen(sub.periodEnd, undefined, false)}` : `Renews ${formatWhen(sub.periodEnd, undefined, false)}`}</p>
           )}
           {sub?.status === "past_due" && <p className="mt-3 text-[13.5px] text-amber">Your last payment failed. Update your payment method to keep Pro.</p>}
           <ul className={cn("mt-6 space-y-2 text-[14px]", pro ? "text-[#d5ddeb]" : "text-ink-2")}>
-            {plans[lifetime ? "lifetime" : "pro"].features.map((f) => (
+            {plans[storeApp ? data.usage.plan : lifetime ? "lifetime" : "pro"].features.map((f) => (
               <li key={f} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0" />{f}</li>
             ))}
           </ul>
+          {storeApp ? (
+            <p className={cn("mt-8 text-[13.5px]", pro ? "text-[#d5ddeb]" : "text-muted")}>Plans can&apos;t be bought or changed in the Android app.</p>
+          ) : (
           <div className="mt-8">
             {!data.canManage ? (
               <p className="text-[13px] text-muted">Only workspace admins can change the plan.</p>
@@ -150,6 +155,7 @@ function BillingInner() {
             )}
             {!pro && <p className="mt-3 text-[12px] text-muted">Secure checkout by Dodo Payments. Cancel any time. Taxes may apply by location.</p>}
           </div>
+          )}
         </Card>
 
         <div className="space-y-6">
@@ -180,7 +186,7 @@ function BillingInner() {
             <p className="mt-5 text-[12px] leading-relaxed text-muted">On-device transcription and local Smart Paste transforms don&apos;t count toward any limit. When a limit is reached, cloud features pause until the next period — nothing is charged automatically.</p>
           </Card>
 
-          {data.payments.length > 0 && (
+          {data.payments.length > 0 && !storeApp && (
             <Card className="p-6">
               <p className="text-[15px] font-medium">Billing history</p>
               <ul className="mt-3 divide-y divide-line-2">

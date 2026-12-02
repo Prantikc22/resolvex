@@ -106,7 +106,7 @@ struct PillButtonStyle: ButtonStyle {
             .frame(height: 46)
             .frame(maxWidth: .infinity)
             .background(kind == .ink ? RX.ink : kind == .signal ? RX.signal : RX.card)
-            .foregroundStyle(kind == .ink ? RX.paper : RX.ink)
+            .foregroundStyle(kind == .line ? RX.ink : Color.white)
             .clipShape(Capsule())
             .overlay(Capsule().stroke(kind == .line ? RX.line : Color.clear, lineWidth: 1))
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
@@ -146,5 +146,14 @@ enum ISO8601 {
         let b = ISO8601DateFormatter()
         b.formatOptions = [.withInternetDateTime]
         return b.date(from: value)
+    }
+}
+
+/// Renders the assistant's markdown (bold, italics, links, lists) while keeping line breaks.
+enum Markdown {
+    static func render(_ s: String) -> AttributedString {
+        let opts = AttributedString.MarkdownParsingOptions(interpretedSyntax: .inlineOnlyPreservingWhitespace)
+        let bulleted = s.replacingOccurrences(of: "(?m)^\\s*[-*] ", with: "• ", options: .regularExpression)
+        return (try? AttributedString(markdown: bulleted, options: opts)) ?? AttributedString(s)
     }
 }

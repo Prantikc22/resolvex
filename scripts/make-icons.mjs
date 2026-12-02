@@ -32,7 +32,7 @@ const page = (plate, markFrac) => `<!doctype html><html><body style="margin:0;ba
 const tmp = fs.mkdtempSync(path.join(fs.realpathSync("/tmp"), "rx-icons-"));
 const browser = await chromium.launch();
 const tab = await browser.newPage({ viewport: { width: 1024, height: 1024 } });
-const shots = { mac: ["mac", 0.62, true], full: ["full", 0.68, false], maskable: ["full", 0.52, false], transparent: ["none", 0.92, true] };
+const shots = { mac: ["mac", 0.8, true], full: ["full", 0.9, false], maskable: ["full", 0.66, false], transparent: ["none", 0.96, true] };
 for (const [name, [plate, frac, alpha]] of Object.entries(shots)) {
   await tab.setContent(page(plate, frac));
   await tab.screenshot({ path: path.join(tmp, `${name}.png`), omitBackground: alpha });

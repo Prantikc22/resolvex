@@ -26,6 +26,7 @@ import { createClient } from "@/lib/supabase/client";
 import { metricLabels, type Metric } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 import { drain, onQueueChange } from "@/lib/client/upload-queue";
+import { useStoreApp } from "@/lib/client/useStoreApp";
 
 export type Me = {
   user: { id: string; email: string | null; name: string | null; timezone: string };
@@ -98,13 +99,14 @@ function UploadIndicator() {
 }
 
 function UsageMini({ me }: { me: Me }) {
+  const storeApp = useStoreApp();
   const voice = me.usage.metrics.find((m) => m.metric === "voice_seconds");
   const ai = me.usage.metrics.find((m) => m.metric === "ai_requests");
   return (
     <Link href="/app/billing" className="mx-3 mb-3 block rounded-xl border border-line px-3 py-3 transition-colors hover:border-ink">
       <div className="flex items-center justify-between">
         <span className="text-[12.5px] font-medium">{me.workspace.plan === "pro" ? "Pro" : me.workspace.plan === "lifetime" ? "Founding Lifetime" : "Free plan"}</span>
-        {me.workspace.plan === "free" && <span className="mono text-[11px] text-signal-ink">Upgrade</span>}
+        {me.workspace.plan === "free" && !storeApp && <span className="mono text-[11px] text-signal-ink">Upgrade</span>}
       </div>
       {[voice, ai].filter(Boolean).map((m) => {
         const pct = Math.min(100, (m!.used / Math.max(1, m!.limit)) * 100);

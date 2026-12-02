@@ -38,7 +38,7 @@ struct AskView: View {
                                         .frame(maxWidth: .infinity, alignment: .trailing)
                                 } else {
                                     VStack(alignment: .leading, spacing: 10) {
-                                        Text(m.content).font(.system(size: 15.5)).textSelection(.enabled)
+                                        Text(Markdown.render(m.content)).font(.system(size: 15.5)).textSelection(.enabled)
                                         if let cites = m.citations, !cites.isEmpty {
                                             VStack(alignment: .leading, spacing: 4) {
                                                 ForEach(cites, id: \.self) { c in

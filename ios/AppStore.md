@@ -3,8 +3,8 @@
 Paste these into App Store Connect → your app → App Store tab. Character limits noted.
 
 ## App information
-- **Name** (30): ResolveX: Notes, Memory, Tasks
-- **Subtitle** (30): Speak it. Remember it. Done.
+- **Name** (30): ResolveX: AI Second Brain
+- **Subtitle** (30): Voice Notes, Memory & Tasks
 - **Bundle ID**: com.resolutex.resolvex
 - **Primary category**: Productivity · **Secondary**: Business
 - **Age rating**: 4+ (no objectionable content; answer "No" to all questionnaire items)

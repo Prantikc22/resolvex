@@ -10,6 +10,7 @@ import { PlanCard } from "@/components/app/PlanCard";
 import { Button, Dialog, Textarea } from "@/components/ui";
 import { api, ApiError, useApi } from "@/lib/client/api";
 import { cn, relativeTime } from "@/lib/utils";
+import { isStoreApp } from "@/lib/storeApp";
 
 type Message = { id: string; role: "user" | "assistant"; content: string; citations: Citation[]; plan_id: string | null; created_at: string; pending?: boolean };
 
@@ -90,7 +91,7 @@ function AskInner() {
         const e = err as ApiError;
         setMessages((m) => m.filter((x) => x.id !== "pending"));
         setInput(message);
-        toast.error(e.message, e.code === "limit_reached" ? { action: { label: "See plans", onClick: () => router.push("/app/billing") } } : undefined);
+        toast.error(e.message, e.code === "limit_reached" && !isStoreApp() ? { action: { label: "See plans", onClick: () => router.push("/app/billing") } } : undefined);
       } finally {
         setBusy(false);
       }

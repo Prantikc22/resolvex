@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { ArrowDown, ArrowRight, Bell, Check, Mail, Search } from "lucide-react";
+import { AppleLogo, WindowsLogo } from "@/components/brand/PlatformLogos";
 import { Waveform } from "@/components/marketing/demos/Waveform";
 import { VoiceField } from "@/components/marketing/VoiceField";
 import { cn } from "@/lib/utils";
@@ -72,19 +73,43 @@ export function Hero() {
             <Link href="/signup" className="group inline-flex items-center justify-center gap-2 rounded-full bg-signal px-7 py-4 text-[16px] font-medium text-white transition-transform hover:-translate-y-0.5">
               Start free <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
-            <a href="#how" className="group inline-flex items-center justify-center gap-2 rounded-full border border-ink px-7 py-4 text-center text-[16px] font-medium transition-colors hover:bg-ink hover:text-paper">
-              See how it works <ArrowDown className="size-4 transition-transform group-hover:translate-y-0.5" />
-            </a>
+            <DownloadButton />
           </motion.div>
         </div>
-        <motion.p initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }} className="mt-5 text-[14px] text-muted lg:text-right">
-          Free plan, no card · Nothing records unless you start it · No bot joins your calls · Every device
-        </motion.p>
+        <motion.div initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }} className="mt-5 flex flex-col gap-2 text-[14px] text-muted lg:items-end">
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <Link href="/download#mac" className="inline-flex items-center gap-1.5 text-ink-2 hover:text-ink"><AppleLogo className="size-3.5" /> Mac</Link>
+            <Link href="/download#windows" className="inline-flex items-center gap-1.5 text-ink-2 hover:text-ink"><WindowsLogo className="size-3" /> Windows</Link>
+            <Link href="/signup" className="text-ink-2 hover:text-ink">Web</Link>
+            <a href="#how" className="inline-flex items-center gap-1 text-ink-2 hover:text-ink">See how it works <ArrowDown className="size-3.5" /></a>
+          </p>
+          <p>Free plan, no card · Nothing records unless you start it · No bot joins your calls · Every device</p>
+        </motion.div>
       </div>
       <motion.div initial={reduce ? false : { opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, delay: 0.75, ease: [0.16, 1, 0.3, 1] }} className="relative mx-auto mt-16 max-w-[1240px] px-5 pb-24 md:px-8">
         <DayWithResolveX />
       </motion.div>
     </section>
+  );
+}
+
+/** Points straight at the build for the visitor's computer; phones and unknown devices get the downloads page. */
+function DownloadButton() {
+  const [os, setOs] = useState<"mac" | "windows" | null>(null);
+  useEffect(() => {
+    const ua = navigator.userAgent;
+    if (/iPhone|iPad|Android/i.test(ua)) return;
+    if (/Macintosh|Mac OS X/i.test(ua)) setOs("mac");
+    else if (/Windows/i.test(ua)) setOs("windows");
+  }, []);
+  const win = process.env.NEXT_PUBLIC_WINDOWS_DOWNLOAD_URL;
+  const href = os === "windows" && win ? win : os ? `/download#${os}` : "/download";
+  const Logo = os === "windows" ? WindowsLogo : os === "mac" ? AppleLogo : null;
+  return (
+    <a href={href} className="inline-flex items-center justify-center gap-2.5 rounded-full border border-ink px-7 py-4 text-center text-[16px] font-medium transition-colors hover:bg-ink hover:text-paper">
+      {Logo && <Logo className={os === "windows" ? "size-4" : "size-[18px]"} />}
+      {os === "windows" ? "Download for Windows" : os === "mac" ? "Download for Mac" : "Download the app"}
+    </a>
   );
 }
 

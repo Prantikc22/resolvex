@@ -56,7 +56,7 @@ struct RecordView: View {
             Button {
                 Task { await recorder.start(kind: kind, title: title, consent: consent) }
             } label: {
-                HStack(spacing: 10) { Circle().fill(RX.ink).frame(width: 10, height: 10); Text(kind == "meeting" ? "Start recording meeting" : "Start voice note") }
+                HStack(spacing: 10) { Circle().fill(Color.white).frame(width: 10, height: 10); Text(kind == "meeting" ? "Start recording meeting" : "Start voice note") }
             }
             .buttonStyle(PillButtonStyle(kind: .signal))
             .disabled((kind == "meeting" && !consent) || recorder.state == .starting)

@@ -1,14 +1,37 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { isAndroidAppReferrer, STORE_APP_COOKIE } from "@/lib/storeApp";
+
+// Inside the Google Play app, purchases must go through Play Billing, so web checkout is unavailable there.
+const STORE_BLOCKED_API = ["/api/billing/checkout", "/api/billing/create-order", "/api/billing/lifetime", "/api/billing/portal"];
 
 /** Refreshes the Supabase session cookie and guards the workspace. */
 export async function proxy(request: NextRequest) {
+  const fromAndroidApp = isAndroidAppReferrer(request.headers.get("referer"));
+  const storeApp = fromAndroidApp || request.cookies.get(STORE_APP_COOKIE)?.value === "android";
+  const finish = (res: NextResponse) => {
+    if (fromAndroidApp) res.cookies.set(STORE_APP_COOKIE, "android", { path: "/", maxAge: 31536000, sameSite: "lax", secure: true });
+    return res;
+  };
+  if (storeApp) {
+    const path = request.nextUrl.pathname;
+    if (STORE_BLOCKED_API.some((p) => path === p || path.startsWith(`${p}/`))) {
+      return NextResponse.json({ error: "Plans can't be bought or changed in the Android app." }, { status: 403 });
+    }
+    if (path === "/pricing" || path.startsWith("/pricing/")) {
+      const plan = request.nextUrl.clone();
+      plan.pathname = "/app/billing";
+      plan.search = "";
+      return finish(NextResponse.redirect(plan));
+    }
+  }
+
   // OAuth providers sometimes return to the site root with ?code=.
   if (request.nextUrl.pathname === "/" && request.nextUrl.searchParams.has("code")) {
     const callback = request.nextUrl.clone();
     callback.pathname = "/auth/callback";
     callback.searchParams.set("next", "/app");
-    return NextResponse.redirect(callback);
+    return finish(NextResponse.redirect(callback));
   }
 
   let response = NextResponse.next({ request });
@@ -19,13 +42,13 @@ export async function proxy(request: NextRequest) {
       const login = request.nextUrl.clone();
       login.pathname = "/login";
       login.search = `?next=${encodeURIComponent(request.nextUrl.pathname + request.nextUrl.search)}`;
-      return NextResponse.redirect(login);
+      return finish(NextResponse.redirect(login));
     }
-    return response;
+    return finish(response);
   }
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !anonKey) return response;
+  if (!url || !anonKey) return finish(response);
 
   const supabase = createServerClient(url, anonKey, {
     cookies: {
@@ -44,9 +67,9 @@ export async function proxy(request: NextRequest) {
     const login = request.nextUrl.clone();
     login.pathname = "/login";
     login.search = `?next=${encodeURIComponent(request.nextUrl.pathname + request.nextUrl.search)}`;
-    return NextResponse.redirect(login);
+    return finish(NextResponse.redirect(login));
   }
-  return response;
+  return finish(response);
 }
 
 export const config = {

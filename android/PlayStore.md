@@ -1,6 +1,6 @@
 # ResolveX — Google Play listing
 
-- **App name** (30): ResolveX: Notes, Memory, Tasks
+- **App name** (30): ResolveX: AI Second Brain
 - **Short description** (80): Record meetings, ask your memory, and get follow-ups done — one memory everywhere.
 - **Package**: com.resolutex.resolvex · **Category**: Productivity · **Contact**: hello@resolutex.com
 - **Privacy policy**: https://www.getresolvex.com/privacy
