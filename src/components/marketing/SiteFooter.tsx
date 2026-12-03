@@ -5,7 +5,7 @@ const columns: [string, [string, string][]][] = [
   ["Product", [["AI dictation", "/features/ai-dictation"], ["AI memory", "/features/ai-memory"], ["Meeting notes", "/features/meeting-notes"], ["Screen assistant", "/features/ai-work-assistant"], ["Actions & follow-ups", "/features/follow-ups"], ["Smart Paste", "/features/smart-paste"]]],
   ["For", [["Founders", "/for/founders"], ["Consultants", "/for/consultants"], ["Managers", "/for/managers"], ["Sales", "/for/sales"], ["Engineers", "/for/engineers"], ["Recruiters", "/for/recruiters"]]],
   ["Compare", [["vs Wispr Flow", "/compare/wispr-flow"], ["vs Otter.ai", "/compare/otter"], ["vs Granola", "/compare/granola"], ["vs Cluely", "/compare/cluely"], ["vs TwinMind", "/compare/twinmind"], ["All comparisons", "/compare"], ["Alternatives", "/alternatives"]]],
-  ["Get started", [["Download for Mac", "/download"], ["Pricing", "/pricing"], ["Integrations", "/integrations"], ["Dictation in any app", "/dictation"], ["Guides", "/guides"], ["Free tools", "/tools"], ["Open web app", "/app"]]],
+  ["Get started", [["Download the apps", "/download"], ["Pricing", "/pricing"], ["Integrations", "/integrations"], ["Dictation in any app", "/dictation"], ["Guides", "/guides"], ["Free tools", "/tools"], ["Open web app", "/app"]]],
   ["Trust", [["Privacy & security", "/security"], ["Privacy policy", "/privacy"], ["Terms", "/terms"], ["Refunds", "/refund-policy"], ["Cookies", "/cookie-policy"], ["Acceptable use", "/acceptable-use"], ["Resolutex", "https://resolutexhq.com"]]],
 ];
 
@@ -32,11 +32,11 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="mx-auto mt-24 max-w-[1400px] px-5 md:px-8">
-        <GiantWordmark />
+        <GiantWordmark className="justify-center" />
       </div>
       <div className="mx-auto mt-10 flex max-w-[1240px] flex-col justify-between gap-3 border-t border-night-line px-5 py-6 text-[12px] text-[#8592ab] md:flex-row md:px-8">
         <p>© {new Date().getFullYear()} Resolutex. ResolveX is a product of <a href="https://resolutexhq.com" className="underline decoration-night-line underline-offset-4 hover:text-paper">Resolutex</a>.</p>
-        <p>Mac · Windows · Web · iPhone &amp; Android soon</p>
+        <p>Mac · Windows · Web · iPhone · Android</p>
       </div>
     </footer>
   );

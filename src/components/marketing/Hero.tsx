@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { ArrowDown, ArrowRight, Bell, Check, Mail, Search } from "lucide-react";
-import { AppleLogo, WindowsLogo } from "@/components/brand/PlatformLogos";
+import { AndroidLogo, AppleLogo, WindowsLogo } from "@/components/brand/PlatformLogos";
+import { ANDROID_APP_URL, IOS_APP_URL } from "@/lib/storeLinks";
 import { Waveform } from "@/components/marketing/demos/Waveform";
 import { VoiceField } from "@/components/marketing/VoiceField";
 import { cn } from "@/lib/utils";
@@ -47,9 +48,9 @@ export function Hero() {
     <section className="relative overflow-hidden">
       <VoiceField className="pointer-events-none absolute inset-x-0 top-0 h-[760px] w-full" />
       <div className="relative mx-auto max-w-[1240px] px-5 pt-16 md:px-8 md:pt-24">
-        <motion.p initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="inline-flex items-center gap-2.5 rounded-full border border-signal/25 bg-white py-1.5 pr-4 pl-1.5 text-[15px] text-ink-2 shadow-[0_10px_30px_-18px_rgba(29,107,255,0.6)] md:text-[16px]">
-          <span className="rounded-full bg-signal px-3 py-1 text-[13px] font-semibold text-white md:text-[14px]">Your second brain for work</span>
-          <span className="font-medium">Mac · Windows · Web · iPhone &amp; Android soon</span>
+        <motion.p initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-signal/25 bg-white py-1 pr-1 pl-1 text-[15px] text-ink-2 shadow-[0_10px_30px_-18px_rgba(29,107,255,0.6)] sm:py-1.5 sm:pr-4 sm:pl-1.5 md:text-[16px]">
+          <span className="rounded-full bg-signal px-3 py-1 text-[13px] font-semibold whitespace-nowrap text-white md:text-[14px]">Your second brain for work</span>
+          <span className="hidden font-medium sm:inline">Mac · Windows · iPhone · Android · Web</span>
         </motion.p>
         <h1 className="display mt-7 text-[44px] leading-[1.02] sm:text-[64px] lg:text-[86px] xl:text-[92px]" aria-label={HEADLINE.join(" ")}>
           {HEADLINE.map((line, i) => (
@@ -80,6 +81,8 @@ export function Hero() {
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <Link href="/download#mac" className="inline-flex items-center gap-1.5 text-ink-2 hover:text-ink"><AppleLogo className="size-3.5" /> Mac</Link>
             <Link href="/download#windows" className="inline-flex items-center gap-1.5 text-ink-2 hover:text-ink"><WindowsLogo className="size-3" /> Windows</Link>
+            <a href={IOS_APP_URL} className="inline-flex items-center gap-1.5 text-ink-2 hover:text-ink"><AppleLogo className="size-3.5" /> iPhone</a>
+            <a href={ANDROID_APP_URL} className="inline-flex items-center gap-1.5 text-ink-2 hover:text-ink"><AndroidLogo className="size-3.5" /> Android</a>
             <Link href="/signup" className="text-ink-2 hover:text-ink">Web</Link>
             <a href="#how" className="inline-flex items-center gap-1 text-ink-2 hover:text-ink">See how it works <ArrowDown className="size-3.5" /></a>
           </p>
@@ -93,22 +96,36 @@ export function Hero() {
   );
 }
 
-/** Points straight at the build for the visitor's computer; phones and unknown devices get the downloads page. */
+type Platform = "mac" | "windows" | "ios" | "android" | "phone";
+
+const noSubscribe = () => () => {};
+function detectPlatform(): Platform | null {
+  const ua = navigator.userAgent;
+  const touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1; // iPadOS reports itself as a Mac
+  if (/iPhone|iPad|iPod/.test(ua) || touchMac) return "ios";
+  if (/Android/i.test(ua)) return "android";
+  if (window.matchMedia("(max-width: 767px)").matches) return "phone";
+  if (/Macintosh|Mac OS X/.test(ua)) return "mac";
+  if (/Windows/.test(ua)) return "windows";
+  return null;
+}
+
+/** Points straight at the right app for the visitor's device; unknown devices get the downloads page. */
 function DownloadButton() {
-  const [os, setOs] = useState<"mac" | "windows" | null>(null);
-  useEffect(() => {
-    const ua = navigator.userAgent;
-    if (/iPhone|iPad|Android/i.test(ua)) return;
-    if (/Macintosh|Mac OS X/i.test(ua)) setOs("mac");
-    else if (/Windows/i.test(ua)) setOs("windows");
-  }, []);
+  const os = useSyncExternalStore(noSubscribe, detectPlatform, () => null);
   const win = process.env.NEXT_PUBLIC_WINDOWS_DOWNLOAD_URL;
-  const href = os === "windows" && win ? win : os ? `/download#${os}` : "/download";
-  const Logo = os === "windows" ? WindowsLogo : os === "mac" ? AppleLogo : null;
+  const btn: Record<Platform, { href: string; label: string; Logo: typeof AppleLogo | null; size: string }> = {
+    ios: { href: IOS_APP_URL, label: "Get it on the App Store", Logo: AppleLogo, size: "size-[18px]" },
+    android: { href: ANDROID_APP_URL, label: "Get it on Google Play", Logo: AndroidLogo, size: "size-[18px]" },
+    phone: { href: "/download#iphone", label: "Get the phone app", Logo: null, size: "" },
+    mac: { href: "/download#mac", label: "Download for Mac", Logo: AppleLogo, size: "size-[18px]" },
+    windows: { href: win ?? "/download#windows", label: "Download for Windows", Logo: WindowsLogo, size: "size-4" },
+  };
+  const b = os ? btn[os] : { href: "/download", label: "Download the app", Logo: null, size: "" };
   return (
-    <a href={href} className="inline-flex items-center justify-center gap-2.5 rounded-full border border-ink px-7 py-4 text-center text-[16px] font-medium transition-colors hover:bg-ink hover:text-paper">
-      {Logo && <Logo className={os === "windows" ? "size-4" : "size-[18px]"} />}
-      {os === "windows" ? "Download for Windows" : os === "mac" ? "Download for Mac" : "Download the app"}
+    <a href={b.href} className="inline-flex items-center justify-center gap-2.5 rounded-full border border-ink px-7 py-4 text-center text-[16px] font-medium transition-colors hover:bg-ink hover:text-paper">
+      {b.Logo && <b.Logo className={b.size} />}
+      {b.label}
     </a>
   );
 }
@@ -136,7 +153,33 @@ function DayWithResolveX() {
         <p className="text-[13px] text-muted">One app. Four jobs you no longer do.</p>
       </div>
       <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
-        <ol className="border-b border-line-2 lg:border-r lg:border-b-0">
+        {/* Phones: a compact row of the four moments, right above the scene they play */}
+        <ol className="grid grid-cols-4 border-b border-line-2 lg:hidden">
+          {MOMENTS.map((m, i) => (
+            <li key={m.time}>
+              <button
+                onClick={() => {
+                  setActive(i);
+                  setPaused(true);
+                }}
+                aria-current={active === i}
+                className={cn("relative w-full px-1.5 pt-3 pb-3.5 text-center transition-opacity duration-500", active === i ? "bg-paper opacity-100" : i < active ? "opacity-35" : "opacity-75")}
+              >
+                <span className={cn("block text-[12px] tabular-nums", active === i ? "text-ink" : "text-faint")}>{m.time}</span>
+                <span className={cn("serif mt-0.5 block text-[13.5px] leading-tight whitespace-nowrap italic sm:text-[15px]", active === i ? "text-signal-ink" : "text-muted")}>{m.verb}</span>
+                {active === i && (
+                  <span className="absolute inset-x-0 bottom-0 h-[2px] bg-line-2">
+                    <motion.span key={`m-${i}-${tick}-${paused}`} className="block h-full origin-left bg-ink" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: paused ? 0 : STEP_MS / 1000, ease: "linear" }} />
+                  </span>
+                )}
+              </button>
+            </li>
+          ))}
+        </ol>
+        <p className="border-b border-line-2 px-5 py-3 text-[14.5px] font-medium lg:hidden">
+          {MOMENTS[active].title} <span className="font-normal text-muted">· {MOMENTS[active].instead}</span>
+        </p>
+        <ol className="hidden border-r border-line-2 lg:block">
           {MOMENTS.map((m, i) => (
             <li key={m.time}>
               <button
@@ -281,7 +324,7 @@ function DoneScene() {
         {rows.map((r, i) => {
           const approved = step >= 2 + i;
           return (
-            <div key={r.label} className="flex items-center gap-3 rounded-xl border border-line bg-card px-4 py-3.5">
+            <div key={r.label} className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-line bg-card px-4 py-3.5">
               <r.icon className="size-4 text-muted" />
               <span className="flex-1 text-[15px]">{r.label}</span>
               <motion.span layout className={cn("rounded-full px-2.5 py-1 text-[12px] transition-colors duration-500", approved ? "bg-forest text-paper" : "border border-line bg-white text-ink-2")}>

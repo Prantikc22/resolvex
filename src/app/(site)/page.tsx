@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata({
   title: "ResolveX — your second brain for work: dictation, meeting memory & follow-ups",
   absoluteTitle: true,
   description:
-    "Everything you say at work, remembered and done. ResolveX turns your voice and meetings into polished writing, a memory you can ask, and follow-ups that finish themselves. Mac, Windows and web; iPhone and Android coming soon. Free to start.",
+    "Everything you say at work, remembered and done. ResolveX turns your voice and meetings into polished writing, a memory you can ask, and follow-ups that finish themselves. On Mac, Windows, iPhone, Android and the web. Free to start.",
   path: "/",
   keywords: ["second brain app", "AI dictation app", "AI meeting notes without bot", "bot-free AI notetaker", "personal AI memory", "AI work assistant", "voice to text Mac", "AI meeting assistant", "Wispr Flow alternative", "Granola alternative", "Otter alternative", "Cluely alternative", "TwinMind alternative", "Fireflies alternative", "Fathom alternative", "tl;dv alternative"],
 });

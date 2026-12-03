@@ -84,7 +84,31 @@ export function IntegrationsShowcase() {
             All integrations <ArrowUpRight className="size-4" />
           </Link>
         </div>
-        <div className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Phones: one moving row instead of a long list */}
+        <div className="-mx-5 mt-12 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] sm:hidden" aria-label="Integrations">
+          <div className="flex w-max gap-3 pr-3 [animation:rx-marquee_38s_linear_infinite] active:[animation-play-state:paused]">
+            {[...available, ...available].map((app, i) => (
+              <div key={`${app.slug}-${i}`} aria-hidden={i >= available.length} className="flex w-[240px] shrink-0 items-start gap-3 rounded-2xl border border-line bg-card p-4">
+                <Image src={app.logo} alt={i < available.length ? `${app.name} logo` : ""} width={30} height={30} className="shrink-0" />
+                <div className="min-w-0">
+                  <p className="font-medium">{app.name}</p>
+                  <p className="mt-0.5 text-[13px] leading-snug text-muted">{app.actions[0]}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <Link href="/#mcp" className="mt-3 flex items-start gap-4 rounded-2xl border border-ink bg-ink p-5 text-paper sm:hidden">
+          <span className="flex shrink-0 -space-x-2">
+            <Image src="/logos/claude.svg" alt="" width={30} height={30} className="rounded-full bg-paper p-0.5" />
+            <Image src="/logos/cursor.svg" alt="" width={30} height={30} className="rounded-full bg-paper p-0.5" />
+          </span>
+          <div>
+            <p className="font-medium">Your AI, via MCP</p>
+            <p className="mt-1 text-[13.5px] leading-snug text-[#9aa7bd]">Claude and Cursor can search your memory</p>
+          </div>
+        </Link>
+        <div className="mt-14 hidden gap-3 sm:grid sm:grid-cols-2 lg:grid-cols-4">
           {available.map((app, i) => (
             <Reveal key={app.slug} delay={i * 0.05}>
               <div className="group flex h-full items-start gap-4 rounded-2xl border border-line bg-card p-5 transition-all duration-300 hover:-translate-y-1 hover:border-ink">
@@ -272,7 +296,7 @@ export function FinalCta() {
               Download for Mac
             </Link>
           </div>
-          <p className="mt-4 text-[13px] text-muted">Mac · Windows · Web · iPhone and Android apps coming soon</p>
+          <p className="mt-4 text-[13px] text-muted">Mac · Windows · iPhone · Android · Web</p>
         </Reveal>
       </div>
       <Reveal delay={0.15} className="relative mt-6 w-full">

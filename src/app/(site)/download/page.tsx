@@ -5,6 +5,7 @@ import { AndroidLogo, AppleLogo, WindowsLogo } from "@/components/brand/Platform
 import { SetType } from "@/components/marketing/Reveal";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
+import { ANDROID_APP_URL, IOS_APP_URL } from "@/lib/storeLinks";
 
 export const metadata: Metadata = pageMetadata({
   title: "Download ResolveX for Mac, Windows, iPhone and Android",
@@ -38,15 +39,15 @@ export default function DownloadPage() {
   const mac = process.env.NEXT_PUBLIC_MAC_DOWNLOAD_URL;
   const macIntel = process.env.NEXT_PUBLIC_MAC_INTEL_DOWNLOAD_URL;
   const win = process.env.NEXT_PUBLIC_WINDOWS_DOWNLOAD_URL;
-  const ios = process.env.NEXT_PUBLIC_IOS_APP_URL;
-  const android = process.env.NEXT_PUBLIC_ANDROID_APP_URL;
+  const ios = IOS_APP_URL;
+  const android = ANDROID_APP_URL;
   return (
     <>
       <JsonLd data={[breadcrumbLd([["Download", "/download"]])]} />
       <section className="mx-auto max-w-[1240px] px-5 pt-20 pb-28 md:px-8">
         <p className="label">Download</p>
         <h1 className="display mt-5 max-w-4xl text-[52px] md:text-[96px]"><SetType text="One memory. Every device." italic={["Every", "device."]} /></h1>
-        <p className="mt-6 max-w-2xl text-[18px] leading-relaxed text-ink-2">Your Mac, Windows PC and the web share the same memory today; the iPhone and Android apps are coming soon.</p>
+        <p className="mt-6 max-w-2xl text-[18px] leading-relaxed text-ink-2">Your Mac, Windows PC, iPhone, Android phone and the web all share the same memory.</p>
 
         <div className="mt-14 grid gap-4 [&>*]:min-w-0 lg:grid-cols-2">
           <div id="mac" className="surface-night flex scroll-mt-28 flex-col rounded-[24px] p-8 text-paper">
@@ -92,13 +93,13 @@ export default function DownloadPage() {
             <AppleLogo className="size-6" />
             <p className="mt-5 text-[21px] font-semibold tracking-[-0.02em]">iPhone</p>
             <p className="mt-2 text-[14.5px] text-ink-2">Record meetings and voice notes, ask your memory, approve follow-ups and get reminders. iOS 17+.</p>
-            <Cta href={ios} label="Download on the App Store" icon={<AppleLogo className="size-[18px]" />} soon="Coming soon · in App Store review" />
+            <Cta href={ios} label="Download on the App Store" icon={<AppleLogo className="size-[18px]" />} />
           </div>
           <div id="android" className="card-lift flex scroll-mt-28 flex-col rounded-[24px] p-7">
             <AndroidLogo className="size-7 text-[#34a853]" />
             <p className="mt-5 text-[21px] font-semibold tracking-[-0.02em]">Android</p>
             <p className="mt-2 text-[14.5px] text-ink-2">The full ResolveX app — record, ask, memory, tasks and approvals — on Android 7 and later.</p>
-            <Cta href={android} label="Get it on Google Play" icon={<AndroidLogo className="size-[18px]" />} soon="Coming soon · in Google Play review" />
+            <Cta href={android} label="Get it on Google Play" icon={<AndroidLogo className="size-[18px]" />} />
           </div>
           <div className="card-lift flex flex-col rounded-[24px] p-7">
             <Globe className="size-6" />

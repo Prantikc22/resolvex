@@ -73,7 +73,7 @@ export function softwareLd() {
     "@type": "SoftwareApplication",
     name: "ResolveX",
     applicationCategory: "ProductivityApplication",
-    operatingSystem: "macOS 12+, Windows 10+, Web",
+    operatingSystem: "macOS 12+, Windows 10+, iOS 17+, Android 7+, Web",
     url: siteUrl,
     description: DEFINITION,
     featureList: [

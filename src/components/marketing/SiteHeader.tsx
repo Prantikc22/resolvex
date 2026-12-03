@@ -25,7 +25,7 @@ const PRODUCT = [
 const APPS = [
   { href: "/download#mac", icon: Laptop, title: "Mac app" },
   { href: "/download#windows", icon: Laptop, title: "Windows app" },
-  { href: "/download#iphone", icon: Smartphone, title: "iPhone & Android · soon" },
+  { href: "/download#iphone", icon: Smartphone, title: "iPhone & Android apps" },
   { href: "/integrations", icon: Plug, title: "Integrations" },
   { href: "/features/ai-memory#mcp", icon: Sparkles, title: "Use with Claude & Cursor" },
   { href: "/dictation", icon: AudioLines, title: "Works in every app" },
@@ -141,25 +141,56 @@ export function SiteHeader() {
       <AnimatePresence>
         {mobile && (
           <motion.nav initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }} className="overflow-hidden border-t border-line lg:hidden">
-            <div className="max-h-[75dvh] overflow-y-auto px-5 py-4">
-              <p className="label mb-2">Product</p>
-              {PRODUCT.map((p) => (
-                <Link key={p.href} href={p.href} className="flex items-center gap-3 border-b border-line-2 py-3 text-[16px]">
-                  <p.icon className="size-4 text-muted" /> {p.title}
-                </Link>
-              ))}
-              {[["/compare", "Compare"], ["/pricing", "Pricing"], ["/security", "Security"], ["/tools", "Free tools"], ["/guides", "Guides"], ["/download", "Download"], ["https://resolutexhq.com", "Resolutex"]].map(([href, label]) => (
-                <Link key={href} href={href} className="block border-b border-line-2 py-3 text-[16px]">{label}</Link>
-              ))}
-              <div className="mt-4 grid grid-cols-2 gap-2">
-                <Link href="/login" className="rounded-full border border-line py-3 text-center">Sign in</Link>
-                <Link href="/signup" className="rounded-full bg-ink py-3 text-center text-paper">Start free</Link>
-              </div>
-            </div>
+            <MobileMenu />
           </motion.nav>
         )}
       </AnimatePresence>
     </header>
+  );
+}
+
+function MobileMenu() {
+  const [section, setSection] = useState<MenuId | null>(null);
+  const groups: { id: MenuId; label: string; links: { href: string; title: string; icon?: typeof AudioLines }[] }[] = [
+    { id: "product", label: "Product", links: [...PRODUCT, ...APPS.filter((a) => !a.href.startsWith("/download"))] },
+    { id: "compare", label: "Compare", links: [...competitors.map((c) => ({ href: `/compare/${c.slug}`, title: `vs ${c.name}` })), { href: "/compare", title: "All comparisons" }, { href: "/alternatives", title: "Alternatives" }] },
+    { id: "company", label: "Company", links: COMPANY },
+  ];
+  const row = "flex w-full items-center justify-between border-b border-line-2 py-3.5 text-[16px]";
+  const group = (g: (typeof groups)[number]) => (
+    <div key={g.id}>
+      <button className={row} onClick={() => setSection(section === g.id ? null : g.id)} aria-expanded={section === g.id}>
+        {g.label}
+        <ChevronDown className={cn("size-4 text-muted transition-transform duration-300", section === g.id && "rotate-180")} />
+      </button>
+      <AnimatePresence initial={false}>
+        {section === g.id && (
+          <motion.ul initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }} className="overflow-hidden">
+            {g.links.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})} className="flex items-center gap-3 py-2.5 pl-1 text-[15px] text-ink-2">
+                  {l.icon ? <l.icon className="size-4 text-muted" /> : <span className="size-4" />} {l.title}
+                </Link>
+              </li>
+            ))}
+          </motion.ul>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+  return (
+    <div className="max-h-[calc(100dvh-76px)] overflow-y-auto px-5 pt-1 pb-5">
+      {group(groups[0])}
+      {group(groups[1])}
+      <Link href="/pricing" className={row}>Pricing</Link>
+      <Link href="/security" className={row}>Security</Link>
+      <Link href="/download" className={row}>Download</Link>
+      {group(groups[2])}
+      <div className="mt-5 grid grid-cols-2 gap-2">
+        <Link href="/login" className="rounded-full border border-line py-3 text-center">Sign in</Link>
+        <Link href="/signup" className="rounded-full bg-ink py-3 text-center text-paper">Start free</Link>
+      </div>
+    </div>
   );
 }
 

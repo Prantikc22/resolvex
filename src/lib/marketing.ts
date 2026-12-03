@@ -49,7 +49,7 @@ export const faqs = [
   },
   {
     q: "Is there a Windows, iPhone or Android app?",
-    a: "ResolveX has apps for Mac and Windows (.exe) plus the web app, all sharing one memory. The Mac and Windows apps add dictation in any app (hold a key, talk, and text is pasted at your cursor), Smart Paste and bot-free meeting recording. The iPhone and Android apps are in app-store review and coming soon; until then the web app works in any phone browser.",
+    a: "ResolveX has apps for Mac and Windows (.exe) plus the web app, all sharing one memory. The Mac and Windows apps add dictation in any app (hold a key, talk, and text is pasted at your cursor), Smart Paste and bot-free meeting recording. The iPhone app (App Store) and Android app (Google Play) record meetings and voice notes, answer from your memory and handle follow-ups on the go.",
   },
   {
     q: "Does it work in languages other than English?",

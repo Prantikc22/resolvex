@@ -95,7 +95,7 @@ export function Everywhere() {
           </Device>
         </div>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
-          {["Mac app", "Windows app", "Web app", "Claude & Cursor (MCP)", "iPhone · soon", "Android · soon"].map((d, i) => (
+          {["Mac app", "Windows app", "Web app", "Claude & Cursor (MCP)", "iPhone app", "Android app"].map((d, i) => (
             <motion.span key={d} initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.07 }} className={cn("rounded-full border px-3.5 py-1.5 text-[13.5px]", d.includes("soon") ? "border-dashed border-ink/25 text-muted" : "border-ink/15 bg-white text-ink")}>
               {d}
             </motion.span>

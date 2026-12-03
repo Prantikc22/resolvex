@@ -13,7 +13,7 @@ export function GET() {
 
 > ${DEFINITION}
 
-Website: ${siteUrl} · Company: Resolutex (https://resolutexhq.com) · Platforms: Mac, Windows, web; iPhone and Android apps in app-store review.
+Website: ${siteUrl} · Company: Resolutex (https://resolutexhq.com) · Platforms: Mac, Windows, web, iPhone (App Store) and Android (Google Play).
 
 ## What it does
 ${features.map((f) => `### ${f.name}\n${f.description}`).join("\n\n")}
