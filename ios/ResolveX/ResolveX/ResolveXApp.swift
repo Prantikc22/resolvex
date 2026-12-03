@@ -67,7 +67,7 @@ final class SessionStore {
             content.title = "ResolveX reminder"
             content.body = r.title
             content.sound = .default
-            let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: date)
+            let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute, .second], from: date)
             try? await center.add(UNNotificationRequest(identifier: r.id, content: content, trigger: UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)))
         }
     }
