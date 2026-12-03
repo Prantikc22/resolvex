@@ -20,7 +20,7 @@ android {
         minSdk = 24
         targetSdk = 36
         versionCode = 4
-        versionName = "2.0.0"
+        versionName = "2.1.0"
         manifestPlaceholders["hostName"] = host
         manifestPlaceholders["launchUrl"] = "https://$host/app"
         resValue("string", "voice_note_url", "https://$host/app/record?mode=voice_note&start=1")

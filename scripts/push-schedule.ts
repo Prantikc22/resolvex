@@ -8,6 +8,7 @@ import pg from "pg";
  *
  *   npm run push:schedule                         # https://www.getresolvex.com
  *   npm run push:schedule -- https://staging.example.com
+ *   npm run push:schedule -- --every 5            # every 5 minutes (1–30)
  *   npm run push:schedule -- --off
  */
 const JOB = "resolvex-reminder-push";
@@ -18,6 +19,10 @@ async function main() {
   if (!connectionString || !secret) throw new Error("DATABASE_URL and CRON_SECRET are required");
   const off = process.argv.includes("--off");
   const origin = (process.argv.slice(2).find((a) => a.startsWith("https://")) ?? "https://www.getresolvex.com").replace(/\/$/, "");
+  const everyArg = process.argv.indexOf("--every");
+  const every = everyArg > 0 ? Number(process.argv[everyArg + 1]) : 1;
+  if (!Number.isInteger(every) || every < 1 || every > 30) throw new Error("--every takes whole minutes from 1 to 30");
+  const schedule = every === 1 ? "* * * * *" : `*/${every} * * * *`;
 
   const client = new pg.Client({ connectionString, ssl: { rejectUnauthorized: false } });
   await client.connect();
@@ -37,8 +42,8 @@ async function main() {
       headers := jsonb_build_object('Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'resolvex_cron_secret')),
       timeout_milliseconds := 55000
     )`;
-    await client.query("select cron.schedule($1, '* * * * *', $2)", [JOB, command]);
-    console.log(`scheduled ${JOB}: every minute → ${url}`);
+    await client.query("select cron.schedule($1, $2, $3)", [JOB, schedule, command]);
+    console.log(`scheduled ${JOB}: every ${every === 1 ? "minute" : `${every} minutes`} → ${url}`);
   } finally {
     await client.end();
   }
