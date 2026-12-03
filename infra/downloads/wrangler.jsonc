@@ -1,0 +1,9 @@
+{
+  "name": "resolvex-downloads",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-03",
+  "workers_dev": true,
+  "r2_buckets": [
+    { "binding": "DOWNLOADS", "bucket_name": "resolvex-downloads" }
+  ]
+}

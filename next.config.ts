@@ -55,6 +55,19 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   async redirects() {
     return [
+      // Keep DNS at Namecheap. Vercel redirects; Cloudflare transfers the installers.
+      ...["ResolveX-AppleSilicon.dmg", "ResolveX-Intel.dmg", "ResolveX-Setup.exe"].map((file) => ({
+        source: `/${file}`,
+        has: [{ type: "host" as const, value: "downloads.getresolvex.com" }],
+        destination: `https://resolvex-downloads.getresolvex.workers.dev/${file}`,
+        permanent: false,
+      })),
+      {
+        source: "/",
+        has: [{ type: "host" as const, value: "downloads.getresolvex.com" }],
+        destination: "https://getresolvex.com/download",
+        permanent: false,
+      },
       ...legacyFeatureSlugs.map((slug) => ({ source: `/features/${slug}`, destination: "/features", permanent: true })),
       ...legacy.map(([source, destination, permanent]) => ({ source, destination, permanent })),
     ];
