@@ -7,7 +7,7 @@ export const metadata: Metadata = pageMetadata({ title: "Privacy policy", descri
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy policy" updated="November 30, 2026">
+    <LegalPage title="Privacy policy" updated="December 3, 2026">
       <p>This policy explains how Resolutex (“we”) processes personal data when you use ResolveX — the website, web app and desktop apps. For a plain-language overview see <Link href="/security">Privacy & security</Link>.</p>
       <h2>Data we process</h2>
       <ul>
@@ -15,10 +15,13 @@ export default function PrivacyPage() {
         <li><strong>Content you capture</strong>: audio you choose to transcribe, transcripts, notes, documents, screen snapshots or selected text you share, and the summaries, memories and tasks derived from them.</li>
         <li><strong>Connected-app data</strong>: only what an approved action needs (for example the email you approve sending).</li>
         <li><strong>Usage and billing</strong>: usage counts per feature, provider costs, subscription status. Payment details are handled by Dodo Payments.</li>
-        <li><strong>Product analytics</strong>: first-party events such as “dictation completed”, without the content itself.</li>
+        <li><strong>Product analytics</strong>: first-party events such as “dictation completed”, without the content itself. Optional browser product analytics run only when you allow them through Privacy settings.</li>
+        <li><strong>Website measurement</strong>: Google Analytics (through Google Tag Manager) and Microsoft Clarity measure visits to public pages, including page, browser, device and interaction information. Both load from the start with analytics storage denied unless you allow analytics cookies. Clarity may provide public-page heatmaps and session replays. Sign-in and private workspace pages are excluded.</li>
       </ul>
       <h2>Why</h2>
       <p>To provide the service you asked for (contract), keep it secure and reliable and improve it (legitimate interests), and meet legal obligations such as tax records. We do not sell personal data or use your content to train AI models.</p>
+      <p>Optional browser product analytics are based on your choice. You can turn them off at any time using Privacy settings in the footer. This does not turn off the essential usage, billing or security records needed to provide the service.</p>
+      <p>Basic cookieless website measurement continues with Essential only. Allowing analytics cookies enables more detailed insights across visits. Advertising storage remains denied.</p>
       <h2>Processors</h2>
       <ul>
         <li>Supabase — database, authentication and file storage.</li>
@@ -27,6 +30,9 @@ export default function PrivacyPage() {
         <li>Dodo Payments — checkout, billing and tax as merchant of record.</li>
         <li>Resend — transactional email such as reminders.</li>
         <li>Vercel — hosting.</li>
+        <li>Cloudflare — delivery of desktop app installers.</li>
+        <li>Google — Google Analytics and Tag Manager for public website measurement.</li>
+        <li>Microsoft — Clarity for public website measurement, heatmaps and session replays.</li>
       </ul>
       <h2>Retention</h2>
       <p>Content is kept until you delete it or your account. Meeting audio is deleted after transcription unless you choose a retention period. Billing records are kept as long as tax law requires.</p>

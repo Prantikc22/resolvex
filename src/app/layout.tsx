@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Newsreader, Outfit } from "next/font/google";
 import { Toaster } from "sonner";
+import { PrivacyPreferences } from "@/components/privacy/PrivacyPreferences";
+import { WebsiteAnalytics } from "@/components/privacy/WebsiteAnalytics";
+import Script from "next/script";
+import { WEBSITE_ANALYTICS_BOOTSTRAP } from "@/lib/website-analytics";
 import { siteUrl } from "@/lib/seo";
 import "./globals.css";
 
@@ -41,8 +45,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} ${outfit.variable}`}>
+      <head><Script id="website-analytics" strategy="beforeInteractive">{WEBSITE_ANALYTICS_BOOTSTRAP}</Script></head>
       <body className="min-h-dvh bg-paper text-ink">
         {children}
+        <WebsiteAnalytics />
+        <PrivacyPreferences />
         <Toaster
           position="bottom-right"
           toastOptions={{

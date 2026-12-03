@@ -28,7 +28,7 @@ function LinkInner() {
   };
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-md flex-col px-6 py-8">
+    <div data-clarity-mask="true" className="mx-auto flex min-h-dvh max-w-md flex-col px-6 py-8">
       <Logo />
       <div className="flex flex-1 flex-col justify-center">
         {state === "done" ? (

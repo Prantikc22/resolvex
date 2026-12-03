@@ -48,7 +48,7 @@ export default function OnboardingPage() {
   };
 
   return (
-    <div className="min-h-dvh">
+    <div data-clarity-mask="true" className="min-h-dvh">
       <header className="mx-auto flex max-w-3xl items-center justify-between px-6 py-6">
         <Logo />
         <div className="flex gap-1.5">

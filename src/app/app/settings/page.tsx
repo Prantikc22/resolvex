@@ -10,6 +10,7 @@ import { localCapabilityCached } from "@/lib/client/local-asr";
 import { disablePush, enablePush, pushEnabled, pushSupported } from "@/lib/client/push";
 import { useClientValue } from "@/lib/client/use-client-value";
 import { cn, relativeTime } from "@/lib/utils";
+import { PrivacySettingsButton } from "@/components/privacy/PrivacyPreferences";
 
 type Tab = "general" | "dictation" | "privacy" | "devices" | "account";
 
@@ -248,6 +249,13 @@ function PrivacySettings({ prefs, setPref }: { prefs: Record<string, unknown>; s
           <li>· <strong>AI providers via OpenRouter:</strong> audio or text you send for transcription, rewriting, summaries and answers. Requests are made without your name or email.</li>
           <li>· <strong>Composio:</strong> holds connection tokens for apps you connect and runs approved actions.</li>
         </ul>
+      </Card>
+      <Card className="flex flex-col justify-between gap-4 p-6 md:flex-row md:items-center">
+        <div>
+          <p className="text-[15px] font-medium">Browser privacy</p>
+          <p className="text-[13.5px] text-muted">Manage analytics cookies and optional product analytics in this browser.</p>
+        </div>
+        <PrivacySettingsButton className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-full border border-line px-4 text-[14px] hover:border-ink" />
       </Card>
       <Card className="flex flex-col justify-between gap-4 p-6 md:flex-row md:items-center">
         <div>

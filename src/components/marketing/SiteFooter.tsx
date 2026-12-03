@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { GiantWordmark } from "@/components/brand/Logo";
+import { PrivacySettingsButton } from "@/components/privacy/PrivacyPreferences";
 
 const columns: [string, [string, string][]][] = [
   ["Product", [["AI dictation", "/features/ai-dictation"], ["AI memory", "/features/ai-memory"], ["Meeting notes", "/features/meeting-notes"], ["Screen assistant", "/features/ai-work-assistant"], ["Actions & follow-ups", "/features/follow-ups"], ["Smart Paste", "/features/smart-paste"]]],
@@ -26,6 +27,7 @@ export function SiteFooter() {
                     </Link>
                   </li>
                 ))}
+                {title === "Trust" && <li><PrivacySettingsButton className="text-[#d5ddeb] transition-colors hover:text-paper" /></li>}
               </ul>
             </div>
           ))}

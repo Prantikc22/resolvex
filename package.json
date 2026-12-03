@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test tests/cleanup.test.ts tests/smart-paste.test.ts tests/dates-intent.test.ts tests/chunk-plans.test.ts",
+    "test": "node --import tsx --test tests/cleanup.test.ts tests/smart-paste.test.ts tests/dates-intent.test.ts tests/chunk-plans.test.ts tests/privacy.test.ts",
     "test:e2e": "playwright test",
     "db:migrate": "tsx --env-file=.env.local scripts/migrate.ts",
     "dodo:setup": "tsx --env-file=.env.local scripts/dodo-setup.ts",

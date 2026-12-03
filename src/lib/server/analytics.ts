@@ -1,5 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { headers } from "next/headers";
+import { productAnalyticsAllowed } from "@/lib/privacy";
 
 /**
  * First-party product analytics for the activation and outcome metrics.
@@ -39,6 +41,9 @@ export async function track(
     properties?: Record<string, string | number | boolean | null>;
   },
 ) {
+  const requestHeaders = await headers();
+  if (!productAnalyticsAllowed(requestHeaders.get("cookie"), requestHeaders.get("authorization"))) return;
+
   const { error } = await db.from("analytics_events").insert({
     name: event.name,
     user_id: event.userId ?? null,
