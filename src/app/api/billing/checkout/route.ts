@@ -34,6 +34,10 @@ export const POST = route(async (request, ctx) => {
     metadata: { workspace_id: ctx.workspaceId, user_id: ctx.userId, plan, kind: plan === "lifetime" ? "lifetime" : "subscription" },
     return_url: `${publicAppUrl(request)}/app/billing?checkout=return&plan=${plan}`,
     customization: { theme: "light" },
+  }).catch((err: { status?: number }) => {
+    // Dodo answers 403 until the merchant account is approved for live payments.
+    if (err?.status === 403) throw new HttpError(503, "Upgrades open very soon. You can keep using the free plan in the meantime.", "billing_pending");
+    throw err;
   });
   if (!session.checkout_url) throw new HttpError(502, "The payment provider didn't return a checkout page.", "checkout_failed");
   await track(ctx.db, { name: "checkout_started", userId: ctx.userId, workspaceId: ctx.workspaceId, properties: { plan } });

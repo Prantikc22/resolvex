@@ -98,7 +98,7 @@ ${cards}
 
 const SIZES = platform === "ios"
   ? [{ dir: "6.9", W: 440, H: 956 }, { dir: "6.3", W: 402, H: 874 }]
-  : [{ dir: "phone", W: 360, H: 720 }];
+  : [{ dir: "phone", W: 360, H: 720, clipH: 640 }];
 
 const browser = await chromium.launch();
 for (const size of SIZES) {
@@ -110,7 +110,8 @@ for (const size of SIZES) {
     if (!fs.existsSync(src)) { console.warn("missing", src); continue; }
     await page.setContent(html(s, size.W, size.H, fs.readFileSync(src).toString("base64")), { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
-    await page.screenshot({ path: path.join(out, `${i + 1}-${s.file.replace(/^\d-/, "")}.png`) });
+    // Play wants 9:16: lay out tall, then trim the bottom (the phone already runs off the edge).
+    await page.screenshot({ path: path.join(out, `${i + 1}-${s.file.replace(/^\d-/, "")}.png`), clip: { x: 0, y: 0, width: size.W, height: size.clipH ?? size.H } });
   }
   await page.close();
 }
