@@ -18,7 +18,7 @@ struct TasksView: View {
                 }
                 let open = tasks.filter { $0.status == "open" }
                 let suggested = tasks.filter { $0.status == "suggested" }
-                Section("Open") {
+                Section {
                     if open.isEmpty { Text("All clear.").foregroundStyle(RX.muted) }
                     ForEach(open) { t in
                         HStack(alignment: .top, spacing: 12) {
@@ -26,42 +26,62 @@ struct TasksView: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(t.title)
                                 HStack(spacing: 6) {
-                                    if t.is_commitment { Text("you promised").font(RX.mono(10.5)).foregroundStyle(RX.signal) }
+                                    if t.is_commitment { Text("you promised").font(.system(size: 11, weight: .semibold)).foregroundStyle(RX.signalInk).padding(.horizontal, 7).padding(.vertical, 2).background(RX.signalWash, in: Capsule()) }
                                     if let due = t.due_at { Text(relative(due)).font(RX.mono(11)).foregroundStyle(RX.muted) }
                                 }
                             }
                         }
                         .swipeActions { Button("Remove", role: .destructive) { Task { await set(t, "dismissed") } } }
                     }
-                }
+                } header: { header("Open", "tray.full.fill", RX.signal, count: open.count) }
                 if !suggested.isEmpty {
-                    Section("Suggested from your meetings") {
+                    Section {
                         ForEach(suggested) { t in
-                            VStack(alignment: .leading, spacing: 6) {
-                                Text(t.title)
-                                if let q = t.source_quote { Text("“\(q)”").font(RX.serif(13.5)).foregroundStyle(RX.muted) }
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text(t.title).font(.system(size: 16, weight: .medium))
+                                if let q = t.source_quote {
+                                    Text("“\(q)”").font(RX.serif(14)).foregroundStyle(RX.ink2)
+                                        .padding(.leading, 10)
+                                        .overlay(alignment: .leading) { Capsule().fill(RX.amber).frame(width: 3) }
+                                }
                                 HStack {
-                                    Button("Accept") { Task { await set(t, "open") } }.buttonStyle(.borderedProminent).tint(RX.ink)
-                                    Button("Dismiss") { Task { await set(t, "dismissed") } }.buttonStyle(.bordered)
-                                }.font(.system(size: 13))
+                                    Button { Task { await set(t, "open") } } label: { Label("Accept", systemImage: "checkmark").foregroundStyle(.white) }
+                                        .buttonStyle(.borderedProminent).tint(RX.moss)
+                                    Button("Dismiss") { Task { await set(t, "dismissed") } }.buttonStyle(.bordered).tint(RX.muted)
+                                }.font(.system(size: 13, weight: .semibold))
                             }.padding(.vertical, 4)
                         }
-                    }
+                    } header: { header("Suggested from your meetings", "sparkles", RX.amber, count: suggested.count) }
                 }
-                Section("Reminders") {
+                Section {
                     if reminders.isEmpty { Text("No reminders. Ask: “remind me to… tomorrow 9am”.").foregroundStyle(RX.muted) }
                     ForEach(reminders) { r in
-                        HStack { Image(systemName: "bell").foregroundStyle(RX.muted); Text(r.title); Spacer(); Text(relative(r.remind_at)).font(RX.mono(11)).foregroundStyle(RX.muted) }
+                        HStack(spacing: 10) {
+                            Image(systemName: "bell.fill").font(.system(size: 13)).foregroundStyle(RX.signalInk).frame(width: 30, height: 30).background(RX.signalWash, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+                            Text(r.title); Spacer(); Text(relative(r.remind_at)).font(RX.mono(11)).foregroundStyle(RX.muted)
+                        }
                     }
-                }
+                } header: { header("Reminders", "bell.fill", RX.moss, count: nil) }
                 if let error { Text(error).foregroundStyle(RX.brick) }
             }
             .scrollContentBackground(.hidden)
-            .background(RX.paper)
+            .background(RX.paper2)
             .navigationTitle("Tasks")
             .refreshable { await load() }
             .task { await load() }
         }
+    }
+
+    private func header(_ title: String, _ icon: String, _ color: Color, count: Int?) -> some View {
+        HStack(spacing: 7) {
+            Image(systemName: icon).foregroundStyle(color)
+            Text(title).foregroundStyle(RX.ink)
+            if let count, count > 0 {
+                Text("\(count)").font(.system(size: 11, weight: .bold)).foregroundStyle(.white).padding(.horizontal, 6).padding(.vertical, 1).background(color, in: Capsule())
+            }
+        }
+        .font(.system(size: 14, weight: .semibold))
+        .textCase(nil)
     }
 
     private func load() async {

@@ -11,23 +11,23 @@ struct TodayView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        RXLabel(text: Date().formatted(.dateTime.weekday(.wide).month(.wide).day()))
-                        HStack(alignment: .firstTextBaseline, spacing: 0) {
-                            Text(greeting).font(RX.display(34)).tracking(-1.4)
-                            if let name = session.me?.user.name?.split(separator: " ").first {
-                                Text(", \(name)").font(RX.serif(34))
-                            }
-                        }
-                    }
+                    hero
                     if let error { Text(error).font(.system(size: 14)).foregroundStyle(RX.brick) }
 
                     if let o = overview {
                         if !o.pendingActions.isEmpty {
-                            section("Needs your approval") {
+                            section("Needs your approval", count: o.pendingActions.count) {
                                 ForEach(o.pendingActions) { a in
                                     NavigationLink(value: a.plan_id ?? "") {
-                                        HStack { Text(a.title).font(.system(size: 15)).lineLimit(1); Spacer(); StatusChip(status: a.status) }.rxCard()
+                                        HStack(spacing: 10) {
+                                            Circle().fill(RX.amber).frame(width: 8, height: 8)
+                                            Text(a.title).font(.system(size: 15, weight: .medium)).lineLimit(1)
+                                            Spacer()
+                                            StatusChip(status: a.status)
+                                        }
+                                        .padding(14)
+                                        .background(RX.amberWash.opacity(0.7), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                                        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(RX.amber.opacity(0.25), lineWidth: 1))
                                     }.buttonStyle(.plain)
                                 }
                             }
@@ -47,16 +47,19 @@ struct TodayView: View {
                             }
                         }
                         HStack(spacing: 10) {
-                            stat("\(o.stats.wordsDictatedThisWeek)", "words dictated")
-                            stat("\(max(0, o.stats.minutesSavedEstimate))", "min saved (est.)")
+                            stat("\(o.stats.wordsDictatedThisWeek)", "words dictated", RX.signalInk, RX.signalWash)
+                            stat("\(max(0, o.stats.minutesSavedEstimate))", "min saved (est.)", RX.moss, RX.mossWash)
                         }
                         section("Recently captured") {
                             ForEach(o.captures) { c in
                                 NavigationLink(value: CaptureSummary(id: c.id, kind: c.kind, title: c.title, summary: c.summary, status: c.status, occurred_at: c.occurred_at, duration_seconds: nil, preview: nil)) {
-                                    VStack(alignment: .leading, spacing: 4) {
-                                        Text("\(c.kind.replacingOccurrences(of: "_", with: " ").capitalized) · \(relative(c.occurred_at))").font(RX.mono(11)).foregroundStyle(RX.muted)
-                                        Text(c.title).font(.system(size: 16, weight: .medium))
-                                        if let s = c.summary { Text(s).font(.system(size: 14)).foregroundStyle(RX.ink2).lineLimit(2) }
+                                    HStack(alignment: .top, spacing: 12) {
+                                        KindChip(kind: c.kind)
+                                        VStack(alignment: .leading, spacing: 4) {
+                                            Text("\(kindLabel(c.kind)) · \(relative(c.occurred_at))").font(RX.mono(11)).foregroundStyle(RX.muted)
+                                            Text(c.title).font(.system(size: 16, weight: .medium))
+                                            if let s = c.summary { Text(s).font(.system(size: 14)).foregroundStyle(RX.ink2).lineLimit(2) }
+                                        }
                                     }.rxCard()
                                 }.buttonStyle(.plain)
                             }
@@ -122,18 +125,64 @@ struct TodayView: View {
         await load()
     }
 
-    @ViewBuilder private func section<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
+    /// The blue greeting block: date, name and what's waiting, at a glance.
+    private var hero: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(Date().formatted(.dateTime.weekday(.wide).month(.wide).day())).font(.system(size: 13, weight: .medium)).foregroundStyle(.white.opacity(0.75))
+            HStack(alignment: .firstTextBaseline, spacing: 0) {
+                Text(greeting).font(RX.display(32)).tracking(-1.3)
+                if let name = session.me?.user.name?.split(separator: " ").first {
+                    Text(", \(name)").font(RX.serif(32))
+                }
+            }
+            .minimumScaleFactor(0.8).lineLimit(1)
+            if let o = overview {
+                HStack(spacing: 8) {
+                    heroPill("\(o.pendingActions.count)", "to approve", "checkmark.seal.fill")
+                    heroPill("\(o.tasks.count)", "on your plate", "tray.full.fill")
+                }
+                .padding(.top, 10)
+            }
+        }
+        .foregroundStyle(.white)
+        .padding(20)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RX.signal, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+        .shadow(color: RX.signal.opacity(0.35), radius: 18, y: 10)
+    }
+
+    private func heroPill(_ value: String, _ label: String, _ icon: String) -> some View {
+        HStack(spacing: 6) {
+            Image(systemName: icon).font(.system(size: 12, weight: .semibold))
+            Text(value).font(.system(size: 14, weight: .bold)).monospacedDigit()
+            Text(label).font(.system(size: 13, weight: .medium)).opacity(0.85)
+        }
+        .padding(.horizontal, 11).padding(.vertical, 7)
+        .background(.white.opacity(0.18), in: Capsule())
+        .contentTransition(.numericText())
+    }
+
+    @ViewBuilder private func section<Content: View>(_ title: String, count: Int? = nil, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(title).font(.system(size: 17, weight: .semibold)).tracking(-0.4)
+            HStack(spacing: 8) {
+                Text(title).font(.system(size: 17, weight: .semibold)).tracking(-0.4)
+                if let count {
+                    Text("\(count)").font(.system(size: 12, weight: .bold)).foregroundStyle(.white)
+                        .padding(.horizontal, 7).padding(.vertical, 2).background(RX.amber, in: Capsule())
+                }
+            }
             content()
         }
     }
 
-    private func stat(_ value: String, _ label: String) -> some View {
+    private func stat(_ value: String, _ label: String, _ fg: Color, _ bg: Color) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(value).font(RX.display(34)).tracking(-1.5)
-            Text(label).font(.system(size: 12)).foregroundStyle(RX.muted)
-        }.rxCard()
+            Text(value).font(RX.display(34)).tracking(-1.5).foregroundStyle(fg).contentTransition(.numericText())
+            Text(label).font(.system(size: 12, weight: .medium)).foregroundStyle(fg.opacity(0.8))
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(bg, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 }
 
@@ -141,18 +190,29 @@ struct TodayView: View {
 struct CheckCircle: View {
     let action: () async -> Void
     @State private var done = false
+    @State private var burst = false
+    private static let colors: [Color] = [RX.signal, RX.moss, Color(red: 0.96, green: 0.65, blue: 0.14), RX.brick]
     var body: some View {
         Button {
             guard !done else { return }
-            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
             withAnimation(.spring(response: 0.3, dampingFraction: 0.5)) { done = true }
+            withAnimation(.easeOut(duration: 0.55)) { burst = true }
             Task {
-                try? await Task.sleep(for: .milliseconds(450))
+                try? await Task.sleep(for: .milliseconds(650))
                 await action()
             }
         } label: {
             ZStack {
-                Circle().stroke(done ? RX.moss : RX.ink2, lineWidth: 1.5).background(Circle().fill(done ? RX.moss : .clear))
+                if done {
+                    ForEach(0..<8, id: \.self) { i in
+                        let a = Double(i) / 8 * 2 * .pi
+                        Circle().fill(Self.colors[i % 4]).frame(width: 5, height: 5)
+                            .offset(x: burst ? cos(a) * 20 : 0, y: burst ? sin(a) * 20 : 0)
+                            .opacity(burst ? 0 : 1)
+                    }
+                }
+                Circle().stroke(done ? RX.moss : RX.muted.opacity(0.6), lineWidth: 2).background(Circle().fill(done ? RX.moss : .clear))
                 Image(systemName: "checkmark").font(.system(size: 11, weight: .bold)).foregroundStyle(RX.paper).scaleEffect(done ? 1 : 0.2).opacity(done ? 1 : 0)
             }
             .frame(width: 22, height: 22)

@@ -219,3 +219,12 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.8);
 }
+
+/* Record button: a soft ring that breathes, inviting the tap. */
+@keyframes rx-rec-ring {
+  0% { box-shadow: 0 0 0 0 rgb(178 58 34 / 0.45); }
+  70% { box-shadow: 0 0 0 14px rgb(178 58 34 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(178 58 34 / 0); }
+}
+.rx-rec-ring { animation: rx-rec-ring 2.2s var(--ease-out-quart) infinite; }
+@media (prefers-reduced-motion: reduce) { .rx-rec-ring { animation: none; } }

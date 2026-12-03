@@ -3,16 +3,27 @@
 import { AudioLines, FileText, Mic, MonitorUp, NotebookPen, Upload, Users } from "lucide-react";
 import { Badge } from "@/components/ui";
 
-export const KIND_META: Record<string, { label: string; icon: typeof Mic }> = {
-  meeting: { label: "Meeting", icon: Users },
-  voice_note: { label: "Voice note", icon: Mic },
-  note: { label: "Note", icon: NotebookPen },
-  recording: { label: "Recording", icon: Upload },
-  document: { label: "Document", icon: FileText },
-  screen: { label: "Screen", icon: MonitorUp },
-  import: { label: "Import", icon: FileText },
-  dictation: { label: "Dictation", icon: AudioLines },
+export const KIND_META: Record<string, { label: string; icon: typeof Mic; tone: string }> = {
+  meeting: { label: "Meeting", icon: Users, tone: "bg-signal-wash text-signal-ink" },
+  voice_note: { label: "Voice note", icon: Mic, tone: "bg-brick-wash text-brick" },
+  note: { label: "Note", icon: NotebookPen, tone: "bg-amber-wash text-amber" },
+  recording: { label: "Recording", icon: Upload, tone: "bg-signal-wash text-signal-ink" },
+  document: { label: "Document", icon: FileText, tone: "bg-moss-wash text-moss" },
+  screen: { label: "Screen", icon: MonitorUp, tone: "bg-paper-2 text-ink-2" },
+  import: { label: "Import", icon: FileText, tone: "bg-moss-wash text-moss" },
+  dictation: { label: "Dictation", icon: AudioLines, tone: "bg-signal-wash text-signal-ink" },
 };
+
+/** A coloured square with the capture type's icon, so kinds read at a glance. */
+export function KindChip({ kind, size = "md" }: { kind: string; size?: "sm" | "md" }) {
+  const meta = KIND_META[kind] ?? { icon: FileText, tone: "bg-paper-2 text-ink-2" };
+  const Icon = meta.icon;
+  return (
+    <span className={`grid shrink-0 place-items-center ${meta.tone} ${size === "sm" ? "size-7 rounded-lg" : "size-10 rounded-xl"}`}>
+      <Icon className={size === "sm" ? "size-3.5" : "size-[18px]"} strokeWidth={2} />
+    </span>
+  );
+}
 
 export function KindIcon({ kind, className = "size-4" }: { kind: string; className?: string }) {
   const Icon = KIND_META[kind]?.icon ?? FileText;

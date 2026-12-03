@@ -6,7 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { motion } from "motion/react";
 import { BookOpen, Check, FileUp, NotebookPen, Plus, Search, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
-import { CaptureStatus, KIND_META, KindIcon, formatWhen } from "@/components/app/bits";
+import { CaptureStatus, KIND_META, KindChip, KindIcon, formatWhen } from "@/components/app/bits";
 import { Badge, Button, Dialog, Empty, ErrorNote, Input, Skeleton, Tabs, Textarea } from "@/components/ui";
 import { api, useApi } from "@/lib/client/api";
 import { formatTimestamp } from "@/lib/text/chunk";
@@ -141,7 +141,7 @@ function MemoryInner() {
                   <motion.div key={c.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 10) * 0.03 }}>
                     <Link href={`/app/memory/${c.id}`} className="flex h-full flex-col rounded-2xl border border-line bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-ink">
                       <div className="flex items-center gap-2 text-[12px] text-muted">
-                        <KindIcon kind={c.kind} className="size-3.5" />
+                        <KindChip kind={c.kind} size="sm" />
                         {KIND_META[c.kind]?.label} · {relativeTime(c.occurred_at)}
                         {c.duration_seconds ? ` · ${formatDuration(c.duration_seconds)}` : ""}
                         <span className="ml-auto"><CaptureStatus status={c.status} /></span>

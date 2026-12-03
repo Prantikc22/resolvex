@@ -7,7 +7,7 @@ import { motion } from "motion/react";
 import { ArrowRight, ArrowUpRight, Bell, CircleDot, Download, FileUp, Mic, NotebookPen } from "lucide-react";
 import { toast } from "sonner";
 import { useMe } from "@/components/app/AppShell";
-import { CaptureStatus, KindIcon, formatWhen, greeting } from "@/components/app/bits";
+import { CaptureStatus, KIND_META, KindChip, formatWhen, greeting } from "@/components/app/bits";
 import { StatusPill } from "@/components/marketing/demos/StatusPill";
 import { CheckButton } from "@/components/app/CheckButton";
 import { Card, ErrorNote, Skeleton } from "@/components/ui";
@@ -53,50 +53,63 @@ export default function TodayPage() {
 
   return (
     <div>
-      <p className="label">{new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "long", month: "long", day: "numeric" }).format(new Date())}</p>
-      <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.04em] md:text-[44px]">
-        {greeting(tz)}
-        {me?.user.name ? <span className="serif font-normal italic">, {me.user.name.split(" ")[0]}</span> : ""}.
-      </h1>
+      <section className="-mx-4 -mt-6 bg-signal px-4 pt-7 pb-6 text-white md:mx-0 md:mt-0 md:rounded-[28px] md:p-8">
+        <p className="text-[13px] font-medium text-white/75">{new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "long", month: "long", day: "numeric" }).format(new Date())}</p>
+        <h1 className="mt-1.5 text-[34px] font-semibold tracking-[-0.04em] md:text-[44px]">
+          {greeting(tz)}
+          {me?.user.name ? <span className="serif font-normal italic">, {me.user.name.split(" ")[0]}</span> : ""}.
+        </h1>
+        {data && (
+          <p className="mt-1 text-[14.5px] text-white/85">
+            {[
+              data.pendingActions.length ? `${data.pendingActions.length} to approve` : null,
+              data.tasks.length ? `${data.tasks.length} on your plate` : null,
+              data.reminders.length ? `${data.reminders.length} reminder${data.reminders.length > 1 ? "s" : ""}` : null,
+            ].filter(Boolean).join(" · ") || "All clear. Nice work."}
+          </p>
+        )}
 
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          submit(ask);
-        }}
-        className="mt-8 rounded-2xl border border-ink bg-card p-2 shadow-[0_20px_50px_-30px_rgba(11,18,32,0.35)]"
-      >
-        <div className="flex items-center gap-2">
-          <input
-            value={ask}
-            onChange={(e) => setAsk(e.target.value)}
-            placeholder="Ask your memory, or tell ResolveX what to get done…"
-            className="h-12 flex-1 bg-transparent px-3 text-[16px] outline-none placeholder:text-faint"
-            aria-label="Ask ResolveX"
-          />
-          <button type="submit" className="grid size-11 place-items-center rounded-xl bg-ink text-paper transition-transform hover:-translate-y-px" aria-label="Ask">
-            <ArrowRight className="size-5" />
-          </button>
-        </div>
-        <div className="flex flex-wrap gap-1.5 px-2 pt-1 pb-1.5">
-          {SUGGESTIONS.map((s) => (
-            <button type="button" key={s} onClick={() => submit(s)} className="rounded-full border border-line px-3 py-1 text-[12.5px] text-ink-2 transition-colors hover:border-ink hover:text-ink">
-              {s}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            submit(ask);
+          }}
+          className="mt-5 rounded-2xl bg-card p-2 text-ink shadow-[0_24px_50px_-24px_rgba(5,20,60,0.6)]"
+        >
+          <div className="flex items-center gap-2">
+            <input
+              value={ask}
+              onChange={(e) => setAsk(e.target.value)}
+              placeholder="Ask your memory, or tell ResolveX what to get done…"
+              className="h-12 flex-1 bg-transparent px-3 text-[16px] outline-none placeholder:text-faint"
+              aria-label="Ask ResolveX"
+            />
+            <button type="submit" className="grid size-11 place-items-center rounded-xl bg-signal text-white transition-transform hover:-translate-y-px active:scale-95" aria-label="Ask">
+              <ArrowRight className="size-5" />
             </button>
-          ))}
-        </div>
-      </form>
+          </div>
+          <div className="flex flex-wrap gap-1.5 px-2 pt-1 pb-1.5">
+            {SUGGESTIONS.map((s) => (
+              <button type="button" key={s} onClick={() => submit(s)} className="rounded-full bg-signal-wash px-3 py-1 text-[12.5px] text-signal-ink transition-colors hover:bg-signal hover:text-white">
+                {s}
+              </button>
+            ))}
+          </div>
+        </form>
+      </section>
 
       <div className="mt-6 grid grid-cols-2 gap-2 md:grid-cols-4">
         {[
-          { href: "/app/record?mode=meeting", label: "Record meeting", icon: CircleDot, signal: true },
-          { href: "/app/record?mode=voice_note", label: "Voice note", icon: Mic },
-          { href: "/app/memory?new=note", label: "Write a note", icon: NotebookPen },
-          { href: "/app/memory?new=import", label: "Import file", icon: FileUp },
+          { href: "/app/record?mode=meeting", label: "Record meeting", icon: CircleDot, tone: "bg-brick text-white" },
+          { href: "/app/record?mode=voice_note", label: "Voice note", icon: Mic, tone: "bg-signal-wash text-signal-ink" },
+          { href: "/app/memory?new=note", label: "Write a note", icon: NotebookPen, tone: "bg-amber-wash text-amber" },
+          { href: "/app/memory?new=import", label: "Import file", icon: FileUp, tone: "bg-moss-wash text-moss" },
         ].map((item, i) => (
           <motion.div key={item.href} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 * i }}>
-            <Link href={item.href} className="group flex items-center gap-3 rounded-xl border border-line bg-card px-4 py-3.5 text-[14px] transition-all hover:-translate-y-0.5 hover:border-ink">
-              <item.icon className={cn("size-[18px]", item.signal && "text-signal")} strokeWidth={1.8} />
+            <Link href={item.href} className="group flex items-center gap-3 rounded-2xl border border-line bg-card px-3 py-3 text-[14px] font-medium transition-all hover:-translate-y-0.5 hover:border-ink active:scale-[0.98]">
+              <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl", item.tone)}>
+                <item.icon className="size-[18px]" strokeWidth={2} />
+              </span>
               {item.label}
             </Link>
           </motion.div>
@@ -124,15 +137,21 @@ export default function TodayPage() {
       <div className="mt-10 grid gap-8 [&>*]:min-w-0 lg:grid-cols-[1.25fr_1fr]">
         <section>
           <div className="flex items-baseline justify-between">
-            <h2 className="text-[17px] font-semibold tracking-[-0.02em]">Needs your approval</h2>
+            <h2 className="flex items-center gap-2 text-[17px] font-semibold tracking-[-0.02em]">
+              Needs your approval
+              {!!data?.pendingActions.length && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-amber px-1.5 text-[11.5px] text-white">{data.pendingActions.length}</span>}
+            </h2>
             <Link href="/app/tasks?tab=actions" className="text-[13px] text-muted hover:text-ink">All actions</Link>
           </div>
           <div className="mt-3 space-y-2">
             {loading && !data && <Skeleton className="h-16" />}
             {data?.pendingActions.length === 0 && <p className="rounded-xl border border-dashed border-line px-4 py-5 text-[14px] text-muted">Nothing waiting. Ask ResolveX to follow up on a meeting and the steps will appear here for approval.</p>}
             {data?.pendingActions.map((a) => (
-              <Link key={a.id} href={`/app/tasks?tab=actions&plan=${a.plan_id}`} className="flex items-center justify-between gap-3 rounded-xl border border-line bg-card px-4 py-3 transition-colors hover:border-ink">
-                <span className="min-w-0 truncate text-[14px]">{a.title}</span>
+              <Link key={a.id} href={`/app/tasks?tab=actions&plan=${a.plan_id}`} className="flex items-center justify-between gap-3 rounded-xl border border-amber/25 bg-amber-wash/60 px-4 py-3 transition-colors hover:border-amber">
+                <span className="flex min-w-0 items-center gap-2.5">
+                  <span className="size-2 shrink-0 rounded-full bg-amber" />
+                  <span className="truncate text-[14px] font-medium">{a.title}</span>
+                </span>
                 <StatusPill state={a.status as "proposed"} />
               </Link>
             ))}
@@ -168,7 +187,7 @@ export default function TodayPage() {
               <ul className="mt-3 space-y-1.5">
                 {data.reminders.map((r) => (
                   <li key={r.id} className="flex items-center gap-3 text-[14px]">
-                    <Bell className="size-4 text-muted" />
+                    <span className="grid size-7 place-items-center rounded-lg bg-signal-wash text-signal-ink"><Bell className="size-3.5" /></span>
                     <span className="flex-1">{r.title}</span>
                     <span className="mono text-[11.5px] text-muted">{formatWhen(r.remind_at, tz)}</span>
                   </li>
@@ -180,14 +199,14 @@ export default function TodayPage() {
 
         <section>
           <div className="grid grid-cols-2 gap-2">
-            <Card className="p-4">
-              <p className="label">Dictated this week</p>
-              <p className="display mt-3 text-[40px]">{data ? data.stats.wordsDictatedThisWeek.toLocaleString() : "—"}</p>
+            <Card className="border-transparent bg-signal-wash p-4">
+              <p className="label !text-signal-ink">Dictated this week</p>
+              <p className="display mt-3 text-[40px] text-signal-ink">{data ? data.stats.wordsDictatedThisWeek.toLocaleString() : "—"}</p>
               <p className="text-[12.5px] text-muted">words</p>
             </Card>
-            <Card className="p-4">
-              <p className="label">Typing time saved</p>
-              <p className="display mt-3 text-[40px]">{data ? Math.max(0, data.stats.minutesSavedEstimate) : "—"}</p>
+            <Card className="border-transparent bg-moss-wash p-4">
+              <p className="label !text-moss">Typing time saved</p>
+              <p className="display mt-3 text-[40px] text-moss">{data ? Math.max(0, data.stats.minutesSavedEstimate) : "—"}</p>
               <p className="text-[12.5px] text-muted">min · estimate vs 40 wpm typing</p>
             </Card>
           </div>
@@ -200,15 +219,17 @@ export default function TodayPage() {
             {data?.captures.length === 0 && <p className="rounded-xl border border-dashed border-line px-4 py-5 text-[14px] text-muted">Your meetings, voice notes and documents will show up here.</p>}
             {data?.captures.map((c) => (
               <li key={c.id}>
-                <Link href={`/app/memory/${c.id}`} className="group block rounded-xl border border-line bg-card px-4 py-3 transition-colors hover:border-ink">
+                <Link href={`/app/memory/${c.id}`} className="group flex gap-3 rounded-xl border border-line bg-card px-3 py-3 transition-colors hover:border-ink">
+                  <KindChip kind={c.kind} />
+                  <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 text-[12px] text-muted">
-                    <KindIcon kind={c.kind} className="size-3.5" />
-                    {relativeTime(c.occurred_at)}
+                    {KIND_META[c.kind]?.label ?? "Capture"} · {relativeTime(c.occurred_at)}
                     <CaptureStatus status={c.status} />
                     <ArrowUpRight className="ml-auto size-3.5 opacity-0 transition-opacity group-hover:opacity-100" />
                   </div>
-                  <p className="mt-1 text-[14.5px] font-medium">{c.title}</p>
+                  <p className="mt-0.5 text-[14.5px] font-medium">{c.title}</p>
                   {c.summary && <p className="mt-1 line-clamp-2 text-[13px] text-ink-2">{c.summary}</p>}
+                  </div>
                 </Link>
               </li>
             ))}

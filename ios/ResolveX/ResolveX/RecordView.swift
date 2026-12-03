@@ -48,7 +48,7 @@ struct RecordView: View {
                 Toggle(isOn: $consent) {
                     Text("Everyone in this meeting knows it's being recorded, and has consented where required.").font(.system(size: 14))
                 }
-                .tint(RX.ink)
+                .tint(RX.moss)
                 .rxCard()
                 Text("Tip: on a Zoom, Meet or Teams call from your phone, use speaker mode so both sides are captured.")
                     .font(.system(size: 12.5)).foregroundStyle(RX.muted)
@@ -58,7 +58,8 @@ struct RecordView: View {
             } label: {
                 HStack(spacing: 10) { Circle().fill(Color.white).frame(width: 10, height: 10); Text(kind == "meeting" ? "Start recording meeting" : "Start voice note") }
             }
-            .buttonStyle(PillButtonStyle(kind: .signal))
+            .buttonStyle(PillButtonStyle(kind: .record))
+            .background(PulseRing(active: !(kind == "meeting" && !consent)))
             .disabled((kind == "meeting" && !consent) || recorder.state == .starting)
             .opacity((kind == "meeting" && !consent) ? 0.5 : 1)
         }

@@ -291,8 +291,8 @@ function RecordInner() {
                   <input type="file" accept="audio/*,video/*" className="sr-only" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
                 </label>
               ) : (
-                <Button variant="signal" size="lg" className="w-full" loading={state === "starting"} onClick={start}>
-                  <span className="size-2.5 rounded-full bg-ink" /> Start {mode === "meeting" ? "recording meeting" : "voice note"}
+                <Button variant="signal" size="lg" className="rx-rec-ring w-full !bg-brick hover:!bg-brick" loading={state === "starting"} onClick={start}>
+                  <span className="size-2.5 rounded-full bg-white" /> Start {mode === "meeting" ? "recording meeting" : "voice note"}
                 </Button>
               )}
               {modelProgress !== null && state === "starting" && <p className="text-[12.5px] text-muted">Downloading on-device model… {modelProgress}% (one time)</p>}

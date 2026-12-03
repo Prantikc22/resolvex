@@ -208,8 +208,17 @@ export function AppShell({ children }: { children: ReactNode }) {
             const Icon = item.icon;
             const active = isActive(item.href, item.exact);
             return (
-              <Link key={item.href} href={item.href} className={cn("flex flex-col items-center gap-1 py-2.5 text-[10.5px]", active ? "text-ink" : "text-muted")}>
-                <Icon className={cn("size-5", item.href === "/app/record" && "text-signal")} />
+              <Link key={item.href} href={item.href} className={cn("flex flex-col items-center gap-0.5 py-2 text-[10.5px] font-medium", active ? "text-signal-ink" : "text-muted")}>
+                {item.href === "/app/record" ? (
+                  <span className={cn("-mt-5 grid size-12 place-items-center rounded-full bg-brick text-white shadow-[0_10px_24px_-8px_rgba(178,58,34,0.7)] ring-4 ring-paper transition-transform active:scale-90", active && "scale-105")}>
+                    <span className="size-4 rounded-full bg-white" />
+                  </span>
+                ) : (
+                  <span className="relative grid h-7 w-12 place-items-center">
+                    {active && <motion.span layoutId="tab-active" className="absolute inset-0 rounded-full bg-signal-wash" transition={{ type: "spring", stiffness: 500, damping: 36 }} />}
+                    <Icon className="relative size-5" strokeWidth={active ? 2.2 : 1.8} />
+                  </span>
+                )}
                 {item.label.split(" ")[0]}
               </Link>
             );
@@ -223,8 +232,8 @@ export function AppShell({ children }: { children: ReactNode }) {
 
 function NavLink({ href, label, icon: Icon, active }: { href: string; label: string; icon: typeof Home; active: boolean }) {
   return (
-    <Link href={href} className={cn("relative flex items-center gap-3 rounded-xl px-3 py-2 text-[14px] transition-colors", active ? "text-ink" : "text-ink-2 hover:bg-paper-2 hover:text-ink")}>
-      {active && <motion.span layoutId="nav-active" className="absolute inset-0 rounded-xl bg-card shadow-[inset_0_0_0_1px_var(--color-line)]" transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
+    <Link href={href} className={cn("relative flex items-center gap-3 rounded-xl px-3 py-2 text-[14px] transition-colors", active ? "font-medium text-signal-ink" : "text-ink-2 hover:bg-paper-2 hover:text-ink")}>
+      {active && <motion.span layoutId="nav-active" className="absolute inset-0 rounded-xl bg-signal-wash" transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
       <Icon className={cn("relative size-[18px]", href === "/app/record" && "text-signal")} strokeWidth={1.8} />
       <span className="relative">{label}</span>
     </Link>

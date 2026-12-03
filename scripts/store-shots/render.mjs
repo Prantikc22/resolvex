@@ -11,7 +11,7 @@ const shotDir = platform === "ios" ? path.join(root, "ios/screenshots") : path.j
 const outRoot = platform === "ios" ? path.join(root, "ios/screenshots/store") : path.join(root, "android/screenshots/store");
 
 const SLIDES = [
-  { file: "2-today", bg: "#1d6bff", fg: "#fff", brand: true,
+  { file: "2-today", bg: "#0b1220", fg: "#fff", brand: true,
     title: "Your second brain", accent: "for work.",
     sub: "Records your meetings, remembers everything and does the follow-ups.",
     chips: ["🎙 Record", "🧠 Remember", "✅ Follow up"],
@@ -19,7 +19,7 @@ const SLIDES = [
       { t: "Follow-up sent to Dana", s: "From your Gmail · just now", icon: "check", x: -18, y: platform === "ios" ? 69 : 63, r: -4 },
       { t: "Call Dana", s: "Reminder · Friday 9:00 AM", icon: "bell", x: 52, y: platform === "ios" ? 83 : 79, r: 3 },
     ] },
-  { file: "4-record", bg: "#0b1220", fg: "#fff",
+  { file: "4-record", bg: "#b23a22", fg: "#fff",
     title: "Record any meeting.", accent: "No bot joins.",
     sub: "Zoom, Meet, Teams or in person. Notes in seconds.",
     cards: [ { t: "Recording · 12:04", s: "Northwind weekly", icon: "dot", x: 48, y: 48, r: 3 } ] },

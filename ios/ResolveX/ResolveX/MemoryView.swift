@@ -23,10 +23,13 @@ struct MemoryView: View {
                 } else {
                     ForEach(captures) { c in
                         NavigationLink(value: c.id) {
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text("\(c.kind.replacingOccurrences(of: "_", with: " ").capitalized) · \(relative(c.occurred_at))").font(RX.mono(11)).foregroundStyle(RX.muted)
-                                Text(c.title).font(.system(size: 16, weight: .medium))
-                                if let p = c.preview, !p.isEmpty { Text(p).font(.system(size: 13.5)).foregroundStyle(RX.ink2).lineLimit(2) }
+                            HStack(alignment: .top, spacing: 12) {
+                                KindChip(kind: c.kind, size: 36)
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text("\(kindLabel(c.kind)) · \(relative(c.occurred_at))").font(RX.mono(11)).foregroundStyle(RX.muted)
+                                    Text(c.title).font(.system(size: 16, weight: .medium))
+                                    if let p = c.preview, !p.isEmpty { Text(p).font(.system(size: 13.5)).foregroundStyle(RX.ink2).lineLimit(2) }
+                                }
                             }.padding(.vertical, 4)
                         }
                     }

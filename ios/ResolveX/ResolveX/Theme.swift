@@ -14,7 +14,10 @@ enum RX {
     static let moss = Color(red: 0.180, green: 0.416, blue: 0.298)
     static let mossWash = Color(red: 0.875, green: 0.918, blue: 0.875)
     static let amber = Color(red: 0.659, green: 0.439, blue: 0.102)
+    static let amberWash = Color(red: 0.957, green: 0.902, blue: 0.784)
     static let brick = Color(red: 0.698, green: 0.227, blue: 0.133)
+    static let brickWash = Color(red: 0.965, green: 0.863, blue: 0.827)
+    static let signalInk = Color(red: 0.039, green: 0.31, blue: 0.847)
     static let night = Color(red: 0.071, green: 0.071, blue: 0.067)
 
     static func display(_ size: CGFloat) -> Font { .system(size: size, weight: .semibold, design: .default) }
@@ -98,19 +101,33 @@ extension View {
 
 struct PillButtonStyle: ButtonStyle {
     var kind: Kind = .ink
-    enum Kind { case ink, signal, line }
+    enum Kind { case ink, signal, line, record }
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.system(size: 15, weight: .medium))
             .padding(.horizontal, 18)
             .frame(height: 46)
             .frame(maxWidth: .infinity)
-            .background(kind == .ink ? RX.ink : kind == .signal ? RX.signal : RX.card)
+            .background(kind == .ink ? RX.ink : kind == .signal ? RX.signal : kind == .record ? RX.brick : RX.card)
             .foregroundStyle(kind == .line ? RX.ink : Color.white)
             .clipShape(Capsule())
             .overlay(Capsule().stroke(kind == .line ? RX.line : Color.clear, lineWidth: 1))
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
             .animation(.spring(response: 0.25, dampingFraction: 0.7), value: configuration.isPressed)
+    }
+}
+
+/// A soft ring that breathes behind the record button, inviting the tap.
+struct PulseRing: View {
+    var active = true
+    @State private var on = false
+    var body: some View {
+        Capsule()
+            .stroke(RX.brick.opacity(active ? 0.45 : 0), lineWidth: 2)
+            .scaleEffect(x: on ? 1.06 : 1, y: on ? 1.35 : 1)
+            .opacity(on ? 0 : 1)
+            .onAppear { withAnimation(.easeOut(duration: 1.8).repeatForever(autoreverses: false)) { on = true } }
+            .allowsHitTesting(false)
     }
 }
 
@@ -120,16 +137,41 @@ struct StatusChip: View {
         let (label, fg, bg): (String, Color, Color) = {
             switch status {
             case "completed": return ("Done", RX.moss, RX.mossWash)
-            case "failed": return ("Failed", RX.brick, RX.signalWash)
-            case "executing": return ("Running", RX.amber, RX.paper2)
-            case "approved": return ("Approved", RX.paper, RX.ink)
+            case "failed": return ("Failed", RX.brick, RX.brickWash)
+            case "executing": return ("Running", RX.signalInk, RX.signalWash)
+            case "approved": return ("Approved", RX.paper, RX.signal)
             case "cancelled": return ("Cancelled", RX.muted, RX.paper2)
-            default: return ("Needs approval", RX.ink2, RX.paper2)
+            default: return ("Needs approval", RX.amber, RX.paper)
             }
         }()
         Text(label).font(RX.mono(10.5)).padding(.horizontal, 8).padding(.vertical, 4).background(bg).foregroundStyle(fg).clipShape(Capsule())
     }
 }
+
+/// A coloured square with the capture type's icon, so kinds read at a glance.
+struct KindChip: View {
+    let kind: String
+    var size: CGFloat = 40
+    var body: some View {
+        let (icon, fg, bg): (String, Color, Color) = {
+            switch kind {
+            case "meeting", "recording": return ("person.2.fill", RX.signalInk, RX.signalWash)
+            case "voice_note": return ("mic.fill", RX.brick, RX.brickWash)
+            case "note": return ("square.and.pencil", RX.amber, RX.amberWash)
+            case "document", "import": return ("doc.text.fill", RX.moss, RX.mossWash)
+            case "dictation": return ("waveform", RX.signalInk, RX.signalWash)
+            default: return ("sparkles", RX.ink2, RX.paper2)
+            }
+        }()
+        Image(systemName: icon)
+            .font(.system(size: size * 0.42, weight: .semibold))
+            .foregroundStyle(fg)
+            .frame(width: size, height: size)
+            .background(bg, in: RoundedRectangle(cornerRadius: size * 0.3, style: .continuous))
+    }
+}
+
+func kindLabel(_ kind: String) -> String { kind.replacingOccurrences(of: "_", with: " ").capitalized }
 
 func relative(_ iso: String?) -> String {
     guard let iso, let date = ISO8601.parse(iso) else { return "" }

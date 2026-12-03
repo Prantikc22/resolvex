@@ -76,6 +76,8 @@ struct RootTabs: View {
             MemoryView().tabItem { Image(systemName: "books.vertical"); Text("Memory") }.tag(3)
             TasksView().tabItem { Image(systemName: "checklist"); Text("Tasks") }.tag(4)
         }
+        .tint(RX.signal)
+        .sensoryFeedback(.selection, trigger: tab)
         .task { await session.syncReminders() }
         // Siri / Shortcuts / Action Button: jump to Record and start a voice note.
         .onChange(of: quick.requests) { _, _ in startQuickNote() }
