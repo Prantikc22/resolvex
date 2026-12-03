@@ -14,7 +14,8 @@
     "dodo:setup": "tsx --env-file=.env.local scripts/dodo-setup.ts",
     "logos:sync": "tsx scripts/sync-logos.ts",
     "desktop:dev": "npm --prefix desktop run dev",
-    "test:integration": "RX_INTEGRATION=1 node --env-file=.env.local --import tsx --test tests/integration.test.ts"
+    "test:integration": "RX_INTEGRATION=1 node --env-file=.env.local --import tsx --test tests/integration.test.ts",
+    "push:schedule": "tsx --env-file=.env.local scripts/push-schedule.ts"
   },
   "dependencies": {
     "@composio/core": "^0.20.0",
@@ -34,6 +35,7 @@
     "standardwebhooks": "^1.1.1",
     "tailwind-merge": "^3.6.0",
     "unpdf": "^1.8.0",
+    "web-push": "^3.6.7",
     "zod": "^4.4.3"
   },
   "devDependencies": {
@@ -43,6 +45,7 @@
     "@types/pg": "^8.20.3",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/web-push": "^3.6.4",
     "eslint": "^9",
     "eslint-config-next": "^16.3.6",
     "prettier": "^3.9.6",

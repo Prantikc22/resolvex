@@ -1,0 +1,50 @@
+import pg from "pg";
+
+/**
+ * Schedules the minute-by-minute reminder push job in Supabase (pg_cron →
+ * pg_net → /api/cron/reminders). Vercel Hobby cron runs only once a day, so
+ * the database is the clock. CRON_SECRET is stored in Supabase Vault, never
+ * in a migration or in git. Safe to re-run; `--off` removes the job.
+ *
+ *   npm run push:schedule                         # https://www.getresolvex.com
+ *   npm run push:schedule -- https://staging.example.com
+ *   npm run push:schedule -- --off
+ */
+const JOB = "resolvex-reminder-push";
+
+async function main() {
+  const connectionString = process.env.DATABASE_URL;
+  const secret = process.env.CRON_SECRET;
+  if (!connectionString || !secret) throw new Error("DATABASE_URL and CRON_SECRET are required");
+  const off = process.argv.includes("--off");
+  const origin = (process.argv.slice(2).find((a) => a.startsWith("https://")) ?? "https://www.getresolvex.com").replace(/\/$/, "");
+
+  const client = new pg.Client({ connectionString, ssl: { rejectUnauthorized: false } });
+  await client.connect();
+  try {
+    await client.query("select cron.unschedule(jobid) from cron.job where jobname = $1", [JOB]);
+    if (off) {
+      console.log(`removed ${JOB}`);
+      return;
+    }
+    const { rows } = await client.query("select id from vault.secrets where name = 'resolvex_cron_secret'");
+    if (rows.length) await client.query("select vault.update_secret($1, $2)", [rows[0].id, secret]);
+    else await client.query("select vault.create_secret($1, 'resolvex_cron_secret')", [secret]);
+
+    const url = `${origin}/api/cron/reminders`;
+    const command = `select net.http_get(
+      url := ${pg.escapeLiteral(url)},
+      headers := jsonb_build_object('Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'resolvex_cron_secret')),
+      timeout_milliseconds := 55000
+    )`;
+    await client.query("select cron.schedule($1, '* * * * *', $2)", [JOB, command]);
+    console.log(`scheduled ${JOB}: every minute → ${url}`);
+  } finally {
+    await client.end();
+  }
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

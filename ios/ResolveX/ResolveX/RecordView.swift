@@ -78,7 +78,11 @@ struct RecordView: View {
             Button {
                 Task {
                     UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
-                    if let id = await recorder.stop() { openedCapture = id }
+                    if let id = await recorder.stop() {
+                        openedCapture = id
+                        // Reminders found in the recording are added once it's processed.
+                        session.remindersChanged(alsoAfter: .seconds(45))
+                    }
                 }
             } label: { HStack { Image(systemName: "stop.fill"); Text("Stop & save") } }
             .buttonStyle(PillButtonStyle(kind: .ink))

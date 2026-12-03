@@ -81,6 +81,7 @@ function AskInner() {
         });
         setConversationId(result.conversationId);
         setMessages((m) => [...m.filter((x) => x.id !== "pending"), result.message]);
+        window.dispatchEvent(new Event("rx:reminders-changed"));
         setScreenshot(null);
         setSelection("");
         if (!conversationId) {

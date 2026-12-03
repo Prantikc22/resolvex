@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct AskView: View {
+    @Environment(SessionStore.self) private var session
     @State private var messages: [ChatMessage] = []
     @State private var input = ""
     @State private var conversationId: String?
@@ -94,6 +95,7 @@ struct AskView: View {
             conversationId = reply.conversationId
             messages.append(reply.message)
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            session.remindersChanged()
         } catch {
             messages.append(ChatMessage(id: UUID().uuidString, role: "assistant", content: error.localizedDescription, citations: nil, plan_id: nil))
         }
@@ -103,6 +105,7 @@ struct AskView: View {
 
 /// Plan review: approve each step; nothing runs until you do.
 struct PlanView: View {
+    @Environment(SessionStore.self) private var session
     let planId: String
     @State private var plan: Plan?
     @State private var busy: String?
@@ -150,5 +153,6 @@ struct PlanView: View {
         } catch { self.error = error.localizedDescription }
         busy = nil
         await load()
+        session.remindersChanged()
     }
 }

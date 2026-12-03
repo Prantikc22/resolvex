@@ -96,5 +96,5 @@ Desktop setting `privateOverlay` calls `BrowserWindow.setContentProtection(true)
 
 - Recording pieces persist (IndexedDB on web, files on desktop) until acknowledged; uploads retry with backoff, stop on 402/401 and tell the user.
 - `finish` refuses to summarise until all expected pieces arrived.
-- Cron (`/api/cron/maintenance`, daily 08:00 UTC) sends one digest email of reminders no device delivered, purges audio past retention, expires link codes and flags stalled uploads. On-time reminders come from the clients: iPhone local notifications, the Mac app and open web tabs (`/api/reminders/due`).
+- Cron (`/api/cron/maintenance`, daily 08:00 UTC) sends one digest email of reminders no device delivered, purges audio past retention, expires link codes and flags stalled uploads. On-time reminders: Web Push from `/api/cron/reminders` (every minute via Supabase pg_cron → pg_net) to every browser / Android install that turned it on; iPhone local notifications re-synced on launch, foreground and after changes; the Mac app and open web tabs (`/api/reminders/due`, which leaves a 90 s head start to push for people who have it).
 - Reminders are delivered once (atomic claim), as desktop/web notifications or email.

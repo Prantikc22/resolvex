@@ -1,11 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { isStoreApp } from "@/lib/storeApp";
+import { useClientValue } from "@/lib/client/use-client-value";
 
 /** True when the site is running inside the Google Play app (see lib/storeApp). */
 export function useStoreApp() {
-  const [storeApp, setStoreApp] = useState(false);
-  useEffect(() => setStoreApp(isStoreApp()), []);
-  return storeApp;
+  return useClientValue(isStoreApp, false);
 }

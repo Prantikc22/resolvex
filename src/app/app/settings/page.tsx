@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Download, Laptop, Plus, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import { useMe } from "@/components/app/AppShell";
 import { Badge, Button, Card, Dialog, Field, Input, Tabs, Toggle } from "@/components/ui";
 import { api, useApi } from "@/lib/client/api";
 import { localCapabilityCached } from "@/lib/client/local-asr";
+import { disablePush, enablePush, pushEnabled, pushSupported } from "@/lib/client/push";
 import { useClientValue } from "@/lib/client/use-client-value";
 import { cn, relativeTime } from "@/lib/utils";
 
@@ -59,16 +60,7 @@ export default function SettingsPage() {
             </div>
           </Field>
           <div className="border-t border-line-2 pt-2">
-            <Toggle
-              checked={typeof Notification !== "undefined" && Notification.permission === "granted"}
-              onChange={async () => {
-                if (typeof Notification === "undefined") return toast("This browser doesn't support notifications.");
-                const result = await Notification.requestPermission();
-                toast(result === "granted" ? "Browser notifications on" : "Notifications are blocked in your browser settings");
-              }}
-              label="Browser notifications for reminders"
-              description="The Mac app shows native notifications. Missed reminders are emailed."
-            />
+            <ReminderNotifications />
           </div>
         </Card>
       )}
@@ -78,6 +70,53 @@ export default function SettingsPage() {
       {tab === "devices" && <Devices />}
       {tab === "account" && <Account />}
     </div>
+  );
+}
+
+function ReminderNotifications() {
+  const [state, setState] = useState<"loading" | "on" | "off" | "unsupported">("loading");
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    let live = true;
+    void (async () => {
+      const on = pushSupported() ? await pushEnabled() : null;
+      if (live) setState(on === null ? "unsupported" : on ? "on" : "off");
+    })();
+    return () => {
+      live = false;
+    };
+  }, []);
+  if (state === "unsupported")
+    return <p className="py-4 text-[13.5px] text-muted">This browser can&apos;t show reminder notifications. Use the ResolveX iPhone, Android or Mac app — missed reminders are emailed.</p>;
+  return (
+    <Toggle
+      checked={state === "on"}
+      onChange={async (next) => {
+        if (busy || state === "loading") return;
+        setBusy(true);
+        try {
+          if (!next) {
+            await disablePush();
+            setState("off");
+            toast("Reminder notifications off on this device");
+            return;
+          }
+          const result = await enablePush();
+          if (result === "enabled") {
+            setState("on");
+            toast("Reminder notifications on — a test notification is on its way");
+          } else if (result === "denied") toast("Notifications are blocked. Allow them for ResolveX in your browser or phone settings.");
+          else if (result === "unavailable") toast("Notifications aren't available right now. Try again later.");
+          else setState("unsupported");
+        } catch (err) {
+          toast.error((err as Error).message || "Couldn't turn on notifications.");
+        } finally {
+          setBusy(false);
+        }
+      }}
+      label="Reminder notifications on this device"
+      description="Get a notification when a reminder is due, even when ResolveX is closed. Missed reminders are emailed."
+    />
   );
 }
 

@@ -41,6 +41,13 @@ Until the product id is set, the app shows “Paid plans aren’t open yet” in
 
 `RESEND_API_KEY`, `RESEND_FROM_EMAIL` (verified domain). Without it, reminders still appear as desktop/web notifications; emailed fallbacks are skipped.
 
+## 5b. Reminder push (Android app and browsers)
+
+- `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (generate once with `npx web-push generate-vapid-keys`; rotating them silently breaks every existing subscription). Set them in Vercel for Production.
+- Migration `006_push_subscriptions.sql` adds the table and enables `pg_cron` + `pg_net`.
+- After the deploy that ships `/api/cron/reminders`, run `npm run push:schedule` once. It stores `CRON_SECRET` in Supabase Vault and schedules a per-minute pg_cron job that calls the route (Vercel Hobby cron is daily only). `npm run push:schedule -- --off` removes it. Check runs with `select * from cron.job_run_details order by start_time desc limit 5;`.
+- People turn it on in Settings → General (or from the one-time prompt after their first reminder). In the Android app, Chrome's notification delegation shows the push as a ResolveX notification with `drawable/ic_notification`.
+
 ## 6. Vercel
 
 - Add every variable from `.env.example` to the project (Production + Preview).

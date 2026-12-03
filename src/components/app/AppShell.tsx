@@ -27,6 +27,7 @@ import { metricLabels, type Metric } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 import { drain, onQueueChange } from "@/lib/client/upload-queue";
 import { useStoreApp } from "@/lib/client/useStoreApp";
+import { enablePush, markPushPrompted, registerServiceWorker, shouldPromptForPush, showLocalNotification } from "@/lib/client/push";
 
 export type Me = {
   user: { id: string; email: string | null; name: string | null; timezone: string };
@@ -66,7 +67,7 @@ function useReminderPolling(enabled: boolean) {
         const { due } = await api<{ due: { id: string; title: string }[] }>("/api/reminders/due", { method: "POST" });
         for (const reminder of due) {
           toast(reminder.title, { description: "Reminder", icon: <Bell className="size-4" />, duration: 15_000 });
-          if ("Notification" in window && Notification.permission === "granted") new Notification("ResolveX reminder", { body: reminder.title, tag: reminder.id });
+          void showLocalNotification("ResolveX reminder", reminder.title, `reminder-${reminder.id}`);
         }
       } catch {
         /* offline; next tick */
@@ -77,6 +78,57 @@ function useReminderPolling(enabled: boolean) {
     return () => {
       stopped = true;
       window.clearInterval(id);
+    };
+  }, [enabled]);
+}
+
+/**
+ * Registers the service worker that receives reminder pushes, shows an in-app
+ * toast when a push arrives while ResolveX is open, and — once — offers to
+ * turn push on after the person's first reminder exists.
+ */
+function usePushReminders(enabled: boolean) {
+  useEffect(() => {
+    if (!enabled) return;
+    void registerServiceWorker();
+    const onMessage = (event: MessageEvent) => {
+      const data = event.data as { type?: string; body?: string } | null;
+      if (data?.type === "resolvex:push" && data.body) toast(data.body, { description: "Reminder", icon: <Bell className="size-4" />, duration: 15_000 });
+    };
+    navigator.serviceWorker?.addEventListener("message", onMessage);
+
+    let busy = false;
+    const maybePrompt = async () => {
+      if (busy || !shouldPromptForPush()) return;
+      busy = true;
+      try {
+        const { reminders } = await api<{ reminders: unknown[] }>("/api/reminders?status=scheduled");
+        if (!reminders.length || !shouldPromptForPush()) return;
+        markPushPrompted();
+        toast("Get reminders on this device?", {
+          description: "ResolveX can notify you when a reminder is due, even when the app is closed.",
+          icon: <Bell className="size-4" />,
+          duration: 30_000,
+          action: {
+            label: "Turn on",
+            onClick: async () => {
+              const result = await enablePush();
+              if (result === "enabled") toast("Reminder notifications are on");
+              else if (result === "denied") toast("Notifications are blocked. You can allow them in your browser or phone settings.");
+            },
+          },
+        });
+      } catch {
+        /* try again on the next change */
+      } finally {
+        busy = false;
+      }
+    };
+    void maybePrompt();
+    window.addEventListener("rx:reminders-changed", maybePrompt);
+    return () => {
+      navigator.serviceWorker?.removeEventListener("message", onMessage);
+      window.removeEventListener("rx:reminders-changed", maybePrompt);
     };
   }, [enabled]);
 }
@@ -133,6 +185,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const { data: me, reload } = useApi<Me>("/api/me");
   useReminderPolling(Boolean(me));
+  usePushReminders(Boolean(me));
 
   useEffect(() => {
     if (me && !me.onboarding?.completed && !pathname.startsWith("/app/settings")) router.replace("/onboarding");

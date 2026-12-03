@@ -53,6 +53,7 @@ function TasksInner() {
       if (tab === "reminders") {
         await api("/api/reminders", { method: "POST", json: { title } });
         void reminders.reload();
+        window.dispatchEvent(new Event("rx:reminders-changed"));
       } else {
         await api("/api/tasks", { method: "POST", json: { title, parseDates: true } });
         void tasks.reload();
