@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -19,6 +20,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
+  const [googleBusy, setGoogleBusy] = useState(false);
   const [sent, setSent] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(params.get("error") ? "That sign-in link didn't work. Please try again." : null);
 
@@ -62,8 +64,14 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   };
 
   const google = async () => {
-    const { error: err } = await createClient().auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(mode === "signup" ? "/onboarding" : next)}` } });
-    if (err) toast.error(err.message.includes("not enabled") ? "Google sign-in isn't enabled yet. Use email instead." : err.message);
+    setGoogleBusy(true);
+    // New Google users land in onboarding; onboarding sends anyone already set up straight on to the app.
+    const after = next === "/app" ? "/onboarding" : next;
+    const { error: err } = await createClient().auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(after)}` } });
+    if (err) {
+      setGoogleBusy(false);
+      toast.error(err.message.includes("not enabled") ? "Google sign-in isn't enabled yet. Use email instead." : err.message);
+    }
   };
 
   if (sent) {
@@ -82,13 +90,20 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
       <p className="mt-2 text-[15px] text-muted">{mode === "signup" ? "No card. Everything works on the free plan." : "Sign in to your ResolveX workspace."}</p>
       {process.env.NEXT_PUBLIC_GOOGLE_AUTH === "1" && (
         <>
-          <Button variant="secondary" size="lg" className="mt-8 w-full" onClick={google} type="button">
-            Continue with Google
-          </Button>
-          <div className="my-6 flex items-center gap-3 text-[12px] text-muted"><span className="h-px flex-1 bg-line" />or<span className="h-px flex-1 bg-line" /></div>
+          {/* Google's sign-in button guidelines: white fill, #747775 border, full-colour G, "Continue with Google" */}
+          <button
+            type="button"
+            onClick={google}
+            disabled={googleBusy}
+            className="mt-8 flex h-12 w-full items-center justify-center gap-3 rounded-full border border-[#747775] bg-white px-4 text-[15px] font-medium text-[#1f1f1f] transition-colors hover:bg-[#f8f9fa] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal disabled:opacity-60"
+          >
+            <Image src="/google-g.svg" alt="" width={20} height={20} />
+            {googleBusy ? "Opening Google…" : "Continue with Google"}
+          </button>
+          <div className="my-6 flex items-center gap-3 text-[12px] text-muted"><span className="h-px flex-1 bg-line" />or use your email<span className="h-px flex-1 bg-line" /></div>
         </>
       )}
-      <form onSubmit={submit} className="mt-8 space-y-4">
+      <form onSubmit={submit} className={process.env.NEXT_PUBLIC_GOOGLE_AUTH === "1" ? "space-y-4" : "mt-8 space-y-4"}>
         {mode === "signup" && (
           <Field label="Your name">
             <Input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" required />
