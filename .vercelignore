@@ -7,3 +7,5 @@ e2e/
 *.local
 .env*
 !.env.example
+launch/
+videos/
