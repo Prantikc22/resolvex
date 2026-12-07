@@ -8,7 +8,7 @@ import { publishedTestimonials, type Testimonial } from "@/lib/testimonials";
 import { cn } from "@/lib/utils";
 
 const TONES: Record<NonNullable<Testimonial["tone"]>, string> = {
-  paper: "bg-[#ffffff] text-ink border-transparent",
+  paper: "bg-[#ffffff] text-ink border-line shadow-[0_18px_40px_-28px_rgba(11,18,32,0.35)]",
   ink: "bg-night text-paper border-white/10",
   forest: "bg-forest-2 text-paper border-forest-line",
 };
@@ -53,10 +53,10 @@ export function Testimonials() {
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <section className="surface-forest overflow-hidden py-24 text-paper md:py-28">
+    <section className="overflow-hidden border-t border-line bg-paper-2 py-24 text-ink md:py-28">
       <div className="mx-auto max-w-[1240px] px-5 md:px-8">
-        <p className="label !text-forest-ink">In their words</p>
-        <h2 className="display mt-4 text-[40px] md:text-[60px]">People who stopped <span className="serif font-normal italic">typing it twice.</span></h2>
+        <p className="label">In their words</p>
+        <h2 className="display mt-4 text-[40px] md:text-[60px]">People who stopped <span className="serif font-normal italic">losing what was said.</span></h2>
       </div>
       {children}
     </section>
