@@ -24,8 +24,11 @@ export function getDodo() {
 
 export async function lifetimeSeats(admin: SupabaseClient) {
   const cap = Number(process.env.LIFETIME_SEAT_CAP || 500);
+  // Seats sold outside online checkout (invoiced directly), so the cap covers every sale.
+  const direct = Math.max(0, Number(process.env.LIFETIME_SEATS_SOLD_DIRECT || 0));
   const { count } = await admin.from("purchases").select("id", { count: "exact", head: true }).eq("kind", "lifetime").eq("status", "paid");
-  return { cap, sold: count ?? 0, remaining: Math.max(0, cap - (count ?? 0)) };
+  const sold = (count ?? 0) + direct;
+  return { cap, sold, remaining: Math.max(0, cap - sold) };
 }
 
 /** Records a paid lifetime purchase exactly once and upgrades the workspace. */

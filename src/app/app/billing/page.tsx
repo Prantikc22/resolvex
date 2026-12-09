@@ -142,7 +142,7 @@ function BillingInner() {
                         <p className="text-[14.5px] font-medium">Founding Lifetime — ${PRICING.lifetime} once</p>
                         {seatsLeft != null && <span className="text-[12.5px] text-muted tabular-nums">{seatsLeft} of {data.lifetime.cap} left</span>}
                       </div>
-                      <p className="mt-1 text-[13px] text-muted">Every Pro capability with fair-use monthly allowances (300 voice minutes, 1,500 AI requests).</p>
+                      <p className="mt-1 text-[13px] text-muted">Every Pro capability with fair-use monthly allowances (300 voice minutes, 1,500 AI requests). Founding price ends {PRICING.lifetimeEnds}.</p>
                       <Button variant="secondary" className="mt-3 w-full" loading={busy === "lifetime"} disabled={!!busy || !lifetimeOpen} onClick={() => checkout("lifetime")}>
                         {lifetimeOpen ? "Claim a founding seat" : "Founding seats are sold out"}
                       </Button>

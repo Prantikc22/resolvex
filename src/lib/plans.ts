@@ -6,7 +6,7 @@
 export type PlanId = "free" | "pro" | "lifetime";
 
 /** Prices in USD. Pro yearly is billed $180/year (= $15/month). */
-export const PRICING = { proMonthly: 19, proYearly: 180, lifetime: 249, lifetimeCap: 500 } as const;
+export const PRICING = { proMonthly: 19, proYearly: 180, lifetime: 249, lifetimeCap: 500, lifetimeEnds: "Dec 31" } as const;
 export type Metric =
   | "voice_seconds"
   | "ai_requests"

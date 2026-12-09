@@ -72,6 +72,7 @@ export function PricingPlans({ compact = false }: { compact?: boolean }) {
           </div>
           <Price value={`$${PRICING.lifetime}`} note="one-time" />
           <p className="text-[13.5px] text-muted">Pay once, not a subscription</p>
+          <p className="mt-2 inline-flex w-fit rounded-full bg-signal/10 px-2.5 py-1 text-[12.5px] font-medium text-signal">Founding price ends {PRICING.lifetimeEnds}</p>
           <p className="mt-2 text-[15px] text-ink-2">{plans.lifetime.tagline}</p>
           {seats?.remaining != null && (
             <div className="mt-4">
