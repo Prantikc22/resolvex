@@ -202,7 +202,7 @@ function ProductPanel() {
   return (
     <div className="grid grid-cols-[1.55fr_0.8fr_1fr] gap-10">
       <div>
-        <p className="label mb-3">One app. Everything you say at work, handled.</p>
+        <p className="label mb-3">One app. Every call, email and promise, handled.</p>
         <div className="grid grid-cols-2 gap-1">
           {PRODUCT.map((p, i) => (
             <Link key={p.href} href={p.href} onMouseEnter={() => setHover(i)} className="group relative flex gap-3 rounded-2xl p-3.5">

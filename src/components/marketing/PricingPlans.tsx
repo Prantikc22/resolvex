@@ -155,6 +155,8 @@ function Features({ items, dark }: { items: string[]; dark?: boolean }) {
 const STACK = [
   { id: "dictation", name: "AI dictation app", example: "e.g. Wispr Flow, Superwhisper", price: 15 },
   { id: "notes", name: "AI meeting notetaker", example: "e.g. Otter, Fireflies, Granola", price: 18 },
+  { id: "inbox", name: "AI email follow-up assistant", example: "e.g. Superhuman, Inbox Zero", price: 25 },
+  { id: "booking", name: "Scheduling / booking page", example: "e.g. Calendly, SavvyCal", price: 12 },
   { id: "live", name: "Live meeting / screen assistant", example: "e.g. Cluely", price: 20 },
   { id: "clipboard", name: "Smart clipboard & follow-up tools", example: "e.g. CopyPasta, reminder apps", price: 8 },
 ];
@@ -169,7 +171,7 @@ function useAnimatedNumber(value: number) {
 
 /** Interactive: tick the tools you'd otherwise pay for; see the yearly difference. */
 export function StackValue() {
-  const [on, setOn] = useState<Record<string, boolean>>({ dictation: true, notes: true, live: false, clipboard: false });
+  const [on, setOn] = useState<Record<string, boolean>>({ dictation: true, notes: true, inbox: true, booking: false, live: false, clipboard: false });
   const monthly = STACK.reduce((sum, t) => sum + (on[t.id] ? t.price : 0), 0);
   const ours = PRICING.proYearly / 12;
   const yearlySaving = Math.max(0, (monthly - ours) * 12);
@@ -224,7 +226,7 @@ export function StackValue() {
           <p className="mt-1 text-[15px] text-[#d5ddeb]">a year{monthly <= ours ? " — on these alone it's about even; the shared memory is the difference" : ""}</p>
         </div>
         <p className="mt-8 text-[14.5px] leading-relaxed text-[#d5ddeb]">
-          And the part money can&apos;t buy separately: one memory, so the call you recorded already knows the reply you&apos;re dictating.
+          And the part money can&apos;t buy separately: one memory. The call you recorded already knows the reply you owe, the draft already has your booking link, and your AI in Claude or Cursor can ask about all of it.
         </p>
       </div>
     </div>

@@ -4,16 +4,22 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
-import { ArrowDown, ArrowRight, Bell, Check, Mail, Search } from "lucide-react";
+import { ArrowDown, ArrowRight, Bell, CalendarCheck2, Check, Mail, Search } from "lucide-react";
 import { AndroidLogo, AppleLogo, WindowsLogo } from "@/components/brand/PlatformLogos";
 import { ANDROID_APP_URL, IOS_APP_URL } from "@/lib/storeLinks";
 import { Waveform } from "@/components/marketing/demos/Waveform";
 import { VoiceField } from "@/components/marketing/VoiceField";
 import { cn } from "@/lib/utils";
 
-const HEADLINE = ["Everything you say at work,", "remembered and done."];
+const HEADLINE = ["Every call, email and promise,", "remembered and done."];
 
 const MOMENTS = [
+  {
+    time: "8:30",
+    verb: "Close it",
+    title: "3 replies you owe, drafted",
+    instead: "instead of letting them slip",
+  },
   {
     time: "9:12",
     verb: "Speak it",
@@ -68,7 +74,7 @@ export function Hero() {
         </h1>
         <div className="mt-9 grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-end">
           <motion.p initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.5, ease: [0.16, 1, 0.3, 1] }} className="max-w-xl text-[18px] leading-relaxed text-ink-2 md:text-[20px]">
-            ResolveX is one app that turns your voice and your meetings into polished writing, a memory you can ask, and follow-ups that finish themselves. <span className="text-ink">You talk. It takes care of the rest.</span>
+            One app that writes what you say, remembers every call, finds every reply you owe, books the next meeting and follows up for you. In your inbox, your calendar and the AI you already use. <span className="text-ink">You talk. It takes care of the rest.</span>
           </motion.p>
           <motion.div initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.62, ease: [0.16, 1, 0.3, 1] }} className="flex flex-col gap-3 sm:flex-row lg:justify-end">
             <Link href="/signup" className="group inline-flex items-center justify-center gap-2 rounded-full bg-signal px-7 py-4 text-[16px] font-medium text-white transition-transform hover:-translate-y-0.5">
@@ -150,11 +156,11 @@ function DayWithResolveX() {
     <div ref={ref} className="overflow-hidden rounded-[28px] border border-line bg-card shadow-[0_50px_100px_-50px_rgba(11,18,32,0.45)]">
       <div className="flex items-center justify-between border-b border-line-2 px-6 py-4">
         <p className="text-[15px] font-medium">A Tuesday with ResolveX</p>
-        <p className="text-[13px] text-muted">One app. Four jobs you no longer do.</p>
+        <p className="hidden text-[13px] text-muted sm:block">One app. Five jobs you no longer do.</p>
       </div>
-      <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
-        {/* Phones: a compact row of the four moments, right above the scene they play */}
-        <ol className="grid grid-cols-4 border-b border-line-2 lg:hidden">
+      <div className="grid [&>*]:min-w-0 lg:grid-cols-[0.9fr_1.1fr]">
+        {/* Phones: a compact row of the five moments, right above the scene they play */}
+        <ol className="grid grid-cols-5 border-b border-line-2 lg:hidden [&>li]:min-w-0">
           {MOMENTS.map((m, i) => (
             <li key={m.time}>
               <button
@@ -163,10 +169,10 @@ function DayWithResolveX() {
                   setPaused(true);
                 }}
                 aria-current={active === i}
-                className={cn("relative w-full px-1.5 pt-3 pb-3.5 text-center transition-opacity duration-500", active === i ? "bg-paper opacity-100" : i < active ? "opacity-35" : "opacity-75")}
+                className={cn("relative w-full px-0.5 pt-3 pb-3.5 text-center transition-opacity duration-500", active === i ? "bg-paper opacity-100" : i < active ? "opacity-35" : "opacity-75")}
               >
                 <span className={cn("block text-[12px] tabular-nums", active === i ? "text-ink" : "text-faint")}>{m.time}</span>
-                <span className={cn("serif mt-0.5 block text-[13.5px] leading-tight whitespace-nowrap italic sm:text-[15px]", active === i ? "text-signal-ink" : "text-muted")}>{m.verb}</span>
+                <span className={cn("serif mt-0.5 block text-[12px] leading-tight italic sm:text-[15px] sm:whitespace-nowrap", active === i ? "text-signal-ink" : "text-muted")}>{m.verb}</span>
                 {active === i && (
                   <span className="absolute inset-x-0 bottom-0 h-[2px] bg-line-2">
                     <motion.span key={`m-${i}-${tick}-${paused}`} className="block h-full origin-left bg-ink" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: paused ? 0 : STEP_MS / 1000, ease: "linear" }} />
@@ -207,10 +213,11 @@ function DayWithResolveX() {
         <div className="relative min-h-[400px] bg-paper p-6 md:p-8">
           <AnimatePresence mode="wait">
             <motion.div key={active} initial={{ opacity: 0, y: 14, filter: "blur(4px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={{ opacity: 0, y: -10, filter: "blur(4px)" }} transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }} className="h-full">
-              {active === 0 && <SpeakScene />}
-              {active === 1 && <RememberScene />}
-              {active === 2 && <AskScene />}
-              {active === 3 && <DoneScene />}
+              {active === 0 && <CloseScene />}
+              {active === 1 && <SpeakScene />}
+              {active === 2 && <RememberScene />}
+              {active === 3 && <AskScene />}
+              {active === 4 && <DoneScene />}
             </motion.div>
           </AnimatePresence>
         </div>
@@ -226,6 +233,35 @@ function useSteps(count: number, gap: number) {
     return () => ids.forEach(clearTimeout);
   }, [count, gap]);
   return step;
+}
+
+function CloseScene() {
+  const step = useSteps(4, 800);
+  const loops = [
+    { who: "Dana Ruiz", what: "Waiting 3 days for revised pricing", tag: "You owe" },
+    { who: "Marco Bell", what: "You promised the deck by Friday", tag: "You owe" },
+    { who: "Priya Shah", what: "Quiet for 5 days after your proposal", tag: "Waiting on her" },
+  ];
+  return (
+    <div className="flex h-full flex-col">
+      <div className="flex items-center justify-between rounded-2xl bg-night px-4 py-3 text-paper">
+        <span className="flex items-center gap-2 text-[13.5px]"><Image src="/logos/gmail.svg" alt="" width={16} height={16} /> Inbox Closer · this morning</span>
+        <span className="text-[12.5px] text-[#9aa7bd]">142 threads read</span>
+      </div>
+      <div className="mt-4 space-y-2">
+        {loops.map((l, i) => (
+          <motion.div key={l.who} initial={{ opacity: 0, y: 8 }} animate={step > i ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }} className="flex items-center justify-between gap-3 rounded-xl border border-line bg-card px-4 py-3">
+            <span className="min-w-0">
+              <span className="block text-[12.5px] text-muted">{l.who} · {l.tag}</span>
+              <span className="block truncate text-[15px]">{l.what}</span>
+            </span>
+            <span className={cn("shrink-0 rounded-full px-2.5 py-1 text-[12px] transition-colors duration-500", step >= 4 ? "bg-forest text-paper" : "border border-line text-ink-2")}>{step >= 4 ? "Reply drafted" : "Found"}</span>
+          </motion.div>
+        ))}
+      </div>
+      <p className="mt-auto pt-6 text-[13.5px] text-muted">Every reply you owe in Gmail or Outlook, drafted in your voice before you open your inbox.</p>
+    </div>
+  );
 }
 
 function SpeakScene() {
@@ -316,10 +352,11 @@ function DoneScene() {
   const rows = [
     { icon: Mail, label: "Follow-up email to Dana", done: "Sent from your Gmail" },
     { icon: Bell, label: "Remind me: call Dana", done: "Friday 9:00 AM" },
+    { icon: CalendarCheck2, label: "Send my booking link to Arjun", done: "Booked Wed 13:30" },
   ];
   return (
     <div className="flex h-full flex-col">
-      <p className="serif text-[21px] leading-snug italic">“Send Dana the recap and remind me to call her Friday.”</p>
+      <p className="serif text-[21px] leading-snug italic">“Send Dana the recap, remind me to call her Friday, and get Arjun on my calendar.”</p>
       <div className="mt-4 space-y-2">
         {rows.map((r, i) => {
           const approved = step >= 2 + i;

@@ -31,22 +31,26 @@ export default function BookedPage() {
   return (
     <>
       <JsonLd data={[faqLd(FAQ), breadcrumbLd([["Features", "/features"], ["Booked", "/booked"]])]} />
-      <section className="mx-auto grid max-w-[1240px] gap-14 px-5 pt-16 pb-20 md:px-8 md:pt-24 lg:grid-cols-[1.15fr_1fr] lg:items-center">
-        <div>
-          <p className="label flex items-center gap-2"><span className="rounded-full bg-signal px-2 py-0.5 text-[11px] font-medium tracking-normal text-white normal-case">New</span> Booked · free on every plan</p>
-          <h1 className="display mt-6 text-[52px] md:text-[92px]">
-            <SetType text="“Let's find time” becomes a booked meeting." italic={["booked", "meeting."]} />
-          </h1>
+      <section className="mx-auto max-w-[1240px] px-5 pt-16 pb-20 md:px-8 md:pt-24">
+        <p className="label flex items-center gap-2"><span className="rounded-full bg-signal px-2 py-0.5 text-[11px] font-medium tracking-normal text-white normal-case">New</span> Booked · free on every plan</p>
+        <h1 className="display mt-6 max-w-5xl text-[48px] md:text-[76px] xl:text-[88px]">
+          <SetType text="“Let's find time” becomes a booked meeting." italic={["booked", "meeting."]} />
+        </h1>
+        <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:items-start">
           <Reveal delay={0.3}>
-            <p className="mt-8 max-w-xl text-[18px] leading-relaxed text-ink-2 md:text-[20px]">One link with your real free times. Guests pick a slot, and the invite with a video link lands on both calendars. No back-and-forth, no double-booking, no extra subscription.</p>
+            <p className="max-w-xl text-[18px] leading-relaxed text-ink-2 md:text-[20px]">One link with your real free times. Guests pick a slot, and the invite with a video link lands on both calendars. No back-and-forth, no double-booking, no extra subscription.</p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <Link href="/signup?next=/app/booked" className="rounded-full bg-signal px-7 py-4 text-center text-[16px] font-medium text-white transition-transform hover:-translate-y-0.5">Get my booking link, free</Link>
               <Link href="#how" className="rounded-full border border-ink px-7 py-4 text-center text-[16px] font-medium transition-colors hover:bg-ink hover:text-paper">How it works</Link>
             </div>
+            <ul className="mt-10 space-y-2.5 text-[15px] text-ink-2">
+              {["Reads only when you're busy, never event details", "Google Calendar and Outlook", "Your follow-up drafts include the link for you"].map((t) => (
+                <li key={t} className="flex items-center gap-2.5"><Check className="size-4 text-moss" /> {t}</li>
+              ))}
+            </ul>
           </Reveal>
-        </div>
         <Reveal delay={0.4}>
-          <div className="rounded-[28px] border border-line bg-card p-5 shadow-[0_50px_100px_-60px_rgba(11,18,32,0.6)]">
+          <div className="rounded-[28px] border border-line bg-card p-5">
             <div className="flex items-center gap-3 border-b border-line-2 pb-4">
               <span className="grid size-11 place-items-center rounded-2xl bg-ink text-[17px] font-semibold text-paper">S</span>
               <div>
@@ -61,7 +65,7 @@ export default function BookedPage() {
             </div>
             <div className="mt-4 grid grid-cols-3 gap-2">
               {SLOTS.map((t, i) => (
-                <span key={t} className={i === 3 ? "rounded-xl bg-signal py-3 text-center text-[14.5px] font-medium text-white shadow-[0_10px_24px_-12px_rgba(29,107,255,0.9)]" : "rounded-xl border border-line py-3 text-center text-[14.5px] font-medium"}>{t}</span>
+                <span key={t} className={i === 3 ? "rounded-xl bg-signal py-3 text-center text-[14.5px] font-medium text-white" : "rounded-xl border border-line py-3 text-center text-[14.5px] font-medium"}>{t}</span>
               ))}
             </div>
             <div className="mt-4 flex items-center gap-3 rounded-2xl bg-moss-wash px-4 py-3 text-moss">
@@ -70,6 +74,7 @@ export default function BookedPage() {
             </div>
           </div>
         </Reveal>
+        </div>
       </section>
 
       <section id="how" className="surface-forest scroll-mt-20">

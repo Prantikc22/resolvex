@@ -16,27 +16,23 @@ import { cn } from "@/lib/utils";
 
 function PillarHead({ n, verb, title, body, stop, get, href }: { n: string; verb: string; title: string; body: string; stop: string; get: string; href: string }) {
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:gap-12">
-      <div>
-        <p className="flex items-center gap-2.5 text-[14px] font-medium">
-          <span className="grid size-7 place-items-center rounded-full bg-ink text-[12px] text-paper tabular-nums">{n}</span>
-          <span className="text-ink-2">{verb}</span>
-        </p>
-        <h3 className="mt-4 text-[30px] leading-[1.08] font-semibold tracking-[-0.035em] md:text-[42px]">{title}</h3>
-      </div>
-      <div>
-        <p className="text-[17px] leading-relaxed text-ink-2">{body}</p>
-        <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-line pt-4 text-[14.5px]">
-          <div>
-            <dt className="text-muted">You stop</dt>
-            <dd className="mt-0.5 font-medium">{stop}</dd>
-          </div>
-          <div>
-            <dt className="text-muted">You get</dt>
-            <dd className="mt-0.5 font-medium">{get}</dd>
-          </div>
-        </dl>
-        <Link href={href} className="mt-4 inline-flex items-center gap-1 text-[14px] underline decoration-line underline-offset-4 hover:decoration-ink">
+    <div>
+      <p className="flex items-center gap-2.5 text-[14px] font-medium">
+        <span className="grid size-7 place-items-center rounded-full bg-ink text-[12px] text-paper tabular-nums">{n}</span>
+        <span className="text-ink-2">{verb}</span>
+      </p>
+      <h3 className="mt-4 max-w-4xl text-[32px] leading-[1.05] font-semibold tracking-[-0.035em] md:text-[48px]">{title}</h3>
+      <p className="mt-5 max-w-3xl text-[17px] leading-relaxed text-ink-2 md:text-[18px]">{body}</p>
+      <div className="mt-6 flex max-w-3xl flex-col gap-4 border-t border-line pt-5 text-[14.5px] sm:flex-row sm:items-end sm:gap-10">
+        <div>
+          <p className="text-muted">You stop</p>
+          <p className="mt-0.5 font-medium">{stop}</p>
+        </div>
+        <div>
+          <p className="text-muted">You get</p>
+          <p className="mt-0.5 font-medium">{get}</p>
+        </div>
+        <Link href={href} className="inline-flex shrink-0 items-center gap-1 text-[14px] underline decoration-line underline-offset-4 hover:decoration-ink sm:ml-auto">
           See how it works <ArrowUpRight className="size-3.5" />
         </Link>
       </div>

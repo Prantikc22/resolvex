@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Check, Clock, EyeOff, Hand, MailQuestion, MessageSquareReply, Minus, Mic, Send, ShieldCheck, Sunrise } from "lucide-react";
+import { ArrowUpRight, Bot, Check, Clock, Code2, Laptop, Smartphone, Webhook, EyeOff, Hand, MailQuestion, MessageSquareReply, Minus, Mic, Send, ShieldCheck, Sunrise } from "lucide-react";
 import { FaqList } from "@/components/marketing/FaqList";
 import { InboxCloserDemo } from "@/components/marketing/InboxCloserDemo";
 import { Reveal, SetType } from "@/components/marketing/Reveal";
 import { FinalCta } from "@/components/marketing/Sections";
 import { WorksWithColumn } from "@/components/marketing/WorksWith";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { OPEN_SOURCE } from "@/lib/open-source";
 import { breadcrumbLd, faqLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -18,6 +18,15 @@ export const metadata: Metadata = pageMetadata({
   path: "/inbox-closer",
   keywords: ["email follow up app", "never forget to reply email", "AI email assistant Gmail", "Superhuman alternative", "Inbox Zero alternative", "email reminder unanswered", "AI reply drafts", "follow up on unanswered emails"],
 });
+
+const WHERE = [
+  { logo: "/logos/gmail.svg", title: "In your Gmail drafts", body: "Save any reply as a Gmail draft, threaded under the original, and send it from Gmail as usual." },
+  { icon: Smartphone, title: "On your iPhone", body: "Your owed replies on the Today screen. Draft, tweak and send between meetings." },
+  { icon: Laptop, title: "On your Mac and PC", body: "A quiet count on the desktop app's home screen, one click from the full list." },
+  { icon: Bot, title: "Inside Claude and Cursor", body: "Ask your AI “who am I late replying to?” through Linked, and get the list with drafts." },
+  { icon: Webhook, title: "In Zapier, Make and n8n", body: "Every new loop can post to Slack, create a CRM task or ping your team, automatically." },
+  { logo: "/logos/outlook.svg", title: "In Outlook too", body: "Microsoft 365 and Outlook.com work the same way, with replies sent in the right thread." },
+];
 
 const STORIES = [
   {
@@ -130,6 +139,30 @@ export default function InboxCloserPage() {
                   <p className="mono mt-6 text-[12px] text-forest-ink">0{i + 1}</p>
                   <h3 className="mt-1 text-[21px] font-semibold tracking-[-0.03em]">{s.title}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-forest-ink">{s.body}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-[1240px] px-5 py-24 md:px-8 md:py-28">
+          <p className="label">Wherever you work</p>
+          <h2 className="display mt-4 max-w-4xl text-[40px] md:text-[60px]">
+            <SetType text="Your open loops follow you around. Politely." italic={["Politely."]} />
+          </h2>
+          <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {WHERE.map((w, i) => (
+              <Reveal key={w.title} delay={i * 0.06}>
+                <div className="flex h-full gap-4 rounded-[22px] border border-line bg-card p-5">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-paper-2">
+                    {w.logo ? <Image src={w.logo} alt="" width={22} height={22} /> : w.icon ? <w.icon className="size-5" /> : null}
+                  </span>
+                  <div>
+                    <p className="text-[16px] font-medium">{w.title}</p>
+                    <p className="mt-1 text-[14px] leading-relaxed text-ink-2">{w.body}</p>
+                  </div>
                 </div>
               </Reveal>
             ))}
@@ -254,34 +287,27 @@ export default function InboxCloserPage() {
 
       <WorksWithColumn focus="inbox" title="Closes loops across the apps you already use." italic={["apps", "you", "already", "use."]} />
 
-      <section className="border-t border-line">
-        <div className="mx-auto grid max-w-[1240px] gap-4 px-5 py-20 md:grid-cols-3 md:px-8">
-          {[
-            { icon: Hand, title: "Nothing sends itself", body: "Every reply waits for your tap. Edit it, save it as a Gmail draft, or throw it away." },
-            { icon: ShieldCheck, title: "Your own accounts", body: "You sign in on Google's or Microsoft's page. Disconnect any time and access stops at once." },
-            { icon: Clock, title: "No email bodies kept", body: "Only the subject, the person and one short quote per open loop. Message text is read, then discarded." },
-          ].map((p) => (
-            <div key={p.title} className="rounded-[22px] border border-line p-6">
-              <p.icon className="size-5" />
-              <p className="mt-4 text-[17px] font-medium">{p.title}</p>
-              <p className="mt-1.5 text-[14.5px] leading-relaxed text-ink-2">{p.body}</p>
-            </div>
-          ))}
+      <section className="border-t border-line bg-paper-2">
+        <div className="mx-auto max-w-[1240px] px-5 py-20 md:px-8">
+          <p className="label">Privacy first, open source</p>
+          <h2 className="display mt-4 max-w-3xl text-[36px] md:text-[52px]">Your inbox stays yours.</h2>
+          <div className="mt-10 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              { icon: Hand, title: "Nothing sends itself", body: "Every reply waits for your tap. Edit it, save it as a Gmail draft, or throw it away." },
+              { icon: ShieldCheck, title: "Your own accounts", body: "You sign in on Google's or Microsoft's page. Disconnect any time and access stops at once." },
+              { icon: Clock, title: "No email bodies kept", body: "Only the subject, the person and one short quote per open loop. Message text is read, then discarded." },
+              { icon: Code2, title: "Open source", body: "Read every line, or run Inbox Closer Community on your own server with any IMAP mailbox.", href: "/open-source" },
+            ].map((p) => (
+              <div key={p.title} className="flex flex-col rounded-[22px] border border-line bg-card p-6">
+                <p.icon className="size-5" />
+                <p className="mt-4 text-[17px] font-medium">{p.title}</p>
+                <p className="mt-1.5 flex-1 text-[14.5px] leading-relaxed text-ink-2">{p.body}</p>
+                {p.href && <Link href={p.href} className="mt-4 inline-flex items-center gap-1 text-[14px] font-medium underline decoration-line underline-offset-4 hover:decoration-ink">Self-host it <ArrowUpRight className="size-3.5" /></Link>}
+              </div>
+            ))}
+          </div>
         </div>
       </section>
-
-      {OPEN_SOURCE.inboxCloser && (
-        <section className="border-t border-line bg-stone">
-          <div className="mx-auto flex max-w-[1240px] flex-col gap-6 px-5 py-16 md:flex-row md:items-center md:justify-between md:px-8">
-            <div>
-              <p className="label">Open source</p>
-              <p className="mt-2 text-[26px] font-semibold tracking-[-0.03em]">Prefer to self-host? It&apos;s all on GitHub.</p>
-              <p className="mt-2 max-w-2xl text-[15px] text-ink-2">Inbox Closer Community runs on any IMAP mailbox with your own AI key, in one Docker command. The whole ResolveX app is open source too, under AGPL-3.0. Cloud is the same thing, hosted and kept up to date for you.</p>
-            </div>
-            <Link href="/open-source" className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-ink px-6 py-3.5 text-[15px] font-medium transition-colors hover:bg-ink hover:text-paper">Self-host it <ArrowUpRight className="size-4" /></Link>
-          </div>
-        </section>
-      )}
 
       <section className="border-t border-line">
         <div className="mx-auto max-w-[900px] px-5 py-24 md:px-8">
