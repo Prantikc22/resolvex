@@ -8,8 +8,9 @@ DNS stays on Namecheap BasicDNS. The only additional Namecheap record is:
 
 Vercel's `resolvex` project owns `downloads.getresolvex.com` and provides HTTPS.
 The host-specific redirects in `next.config.ts` send the three installer URLs to
-`https://resolvex-downloads.getresolvex.workers.dev`. Cloudflare streams the files
-from the `resolvex-downloads` R2 bucket; installer bytes do not pass through Vercel.
+the latest GitHub release (`releases/latest/download/<file>`); installer bytes do
+not pass through Vercel. The Cloudflare Worker and R2 bucket below are the older
+setup and are no longer in the download path.
 The downloads subdomain's root redirects to the website's `/download` page.
 
 Production Vercel environment variables:
@@ -23,6 +24,12 @@ NEXT_PUBLIC_WINDOWS_DOWNLOAD_URL=https://downloads.getresolvex.com/ResolveX-Setu
 Redeploy the website after changing these build-time environment variables.
 
 ## Updating installers
+
+Publish a GitHub release on Prantikc22/resolvex marked latest, with assets named
+exactly `ResolveX-AppleSilicon.dmg`, `ResolveX-Intel.dmg` and `ResolveX-Setup.exe`
+(plus `SHA256SUMS.txt`). Downloads switch to it at once.
+
+Older R2 setup:
 
 Upload the signed release artifacts to R2 with the same three object names shown
 above. Verify their SHA-256 checksums against the release before uploading. The

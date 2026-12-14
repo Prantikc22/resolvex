@@ -59,7 +59,7 @@ const nextConfig: NextConfig = {
       ...["ResolveX-AppleSilicon.dmg", "ResolveX-Intel.dmg", "ResolveX-Setup.exe"].map((file) => ({
         source: `/${file}`,
         has: [{ type: "host" as const, value: "downloads.getresolvex.com" }],
-        destination: `https://resolvex-downloads.getresolvex.workers.dev/${file}`,
+        destination: `https://github.com/Prantikc22/resolvex/releases/latest/download/${file}`,
         permanent: false,
       })),
       {

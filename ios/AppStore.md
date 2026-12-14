@@ -63,3 +63,11 @@ Tracking: No.
 ## Screenshots needed
 - 6.9" iPhone (1320 × 2868) — required: Today, Record (recording), Meeting notes with decisions, Ask with cited answer, Plan awaiting approval.
 - Take them in the iPhone 17 Pro Max simulator signed in to the demo account (⌘S saves a screenshot).
+
+## Version 2.3 (build 7) — What's New
+
+New: Inbox Closer. ResolveX now finds every reply you owe and everyone who went quiet on you in Gmail or Outlook, and writes the reply in your voice using what was said on your calls. Review it, edit it and send it from your iPhone.
+
+New: your Booked link on the Today screen. Share it so people can pick a time on your calendar, no back-and-forth.
+
+Plus smaller fixes and improvements.
