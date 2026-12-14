@@ -75,7 +75,7 @@ async function pinnedCapture(ctx: RequestContext, captureId: string) {
  */
 export async function createPlan(ctx: RequestContext, instruction: string, options: { captureId?: string } = {}) {
   const wantsMeeting = /\b(meeting|call|sync|standup|1:1|one-on-one|interview|discussion|conversation)\b/i.test(instruction);
-  const [evidence, meetings, pinned, integrations, contacts] = await Promise.all([
+  const [evidence, meetings, pinned, integrations, contacts, bookingPage] = await Promise.all([
     searchMemory(ctx, instruction, { limit: 8 }),
     wantsMeeting && !options.captureId ? recentMeetings(ctx, instruction) : Promise.resolve([]),
     options.captureId ? pinnedCapture(ctx, options.captureId) : Promise.resolve(null),
@@ -92,7 +92,9 @@ export async function createPlan(ctx: RequestContext, instruction: string, optio
       .eq("kind", "person")
       .not("email", "is", null)
       .limit(100),
+    ctx.db.from("booking_pages").select("handle").eq("user_id", ctx.userId).eq("enabled", true).maybeSingle(),
   ]);
+  const bookingLink = bookingPage.data?.handle ? `https://www.getresolvex.com/book/${bookingPage.data.handle}` : null;
   const contactLines = (contacts.data ?? []).map((c) => `${c.name} <${c.email}>`);
   const connected = new Set((integrations.data ?? []).map((r) => r.toolkit as string));
 
@@ -149,7 +151,7 @@ Rules:
 - Never claim anything has been sent, scheduled or created.
 - Only include steps the user asked for (or that are strictly necessary for them).
 - "missing" lists at most 3 short items, only things that block or weaken a step (e.g. a recipient's email address). Leave it empty when nothing important is missing.
-- Use an email address only if it appears in SOURCES or KNOWN CONTACTS.
+- Use an email address only if it appears in SOURCES or KNOWN CONTACTS.${bookingLink ? `\n- When an email needs to set up a meeting ("let's find time", "can we meet"), offer the user's booking link ${bookingLink} instead of asking for times.` : ""}
 - Write "understanding" and "missing" in plain, friendly language addressed to the user ("your meeting notes", "your memory"); never mention SOURCES, KNOWN CONTACTS or these instructions.`,
       },
       {

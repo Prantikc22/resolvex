@@ -696,6 +696,13 @@ ipcMain.handle("app:settings", (_e, patch) => {
 ipcMain.handle("app:permission", (_e, kind) => platform.requestPermission(kind));
 ipcMain.handle("app:open-pane", (_e, kind) => platform.openPrivacyPane(kind));
 ipcMain.handle("app:open-web", (_e, p = "/app") => shell.openExternal(`${getSettings().apiUrl}${p}`));
+ipcMain.handle("app:overview", async () => {
+  try {
+    return await request("/api/overview", { timeoutMs: 20_000 });
+  } catch {
+    return null;
+  }
+});
 ipcMain.handle("app:warm-asr", async () => {
   try {
     await asr.load((p) => mainWin?.webContents.send("asr:progress", p));

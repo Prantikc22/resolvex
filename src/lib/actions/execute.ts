@@ -136,6 +136,38 @@ async function run(ctx: RequestContext, action: ActionRow): Promise<Record<strin
       });
       return { state: action.kind === "send_email" ? "sent" : "draft_saved", provider, to, response: summarise(data) };
     }
+    case "reply_email": {
+      const provider = str(p.provider) === "outlook" ? "outlook" : "gmail";
+      const body = str(p.body);
+      const threadId = str(p.thread_id);
+      if (!body) throw new HttpError(400, "The reply is empty.", "invalid_action");
+      if (/\[[^\]]{2,60}\]/.test(body)) throw new HttpError(400, "Fill in the [bracketed] parts of the reply before sending.", "invalid_action");
+      if (!threadId) throw new HttpError(400, "This reply has lost its email thread.", "invalid_action");
+      if (!(await connected(ctx, [provider])).length)
+        throw new HttpError(409, `Connect ${provider === "outlook" ? "Outlook" : "Gmail"} in Integrations first.`, "not_connected");
+      const asDraft = p.mode === "draft";
+      let data: Record<string, unknown>;
+      if (provider === "outlook") {
+        if (asDraft) throw new HttpError(400, "Saving reply drafts is available for Gmail only.", "unsupported");
+        const messageId = str(p.message_id);
+        if (!messageId) throw new HttpError(400, "This reply has lost its email.", "invalid_action");
+        data = await executeTool({ workspaceId: ctx.workspaceId, userId: ctx.userId, toolkit: "outlook", tool: "OUTLOOK_REPLY_EMAIL", arguments: { message_id: messageId, comment: body, is_html: false } });
+      } else {
+        const to = str(p.to);
+        data = await executeTool({
+          workspaceId: ctx.workspaceId,
+          userId: ctx.userId,
+          toolkit: "gmail",
+          tool: asDraft ? "GMAIL_CREATE_EMAIL_DRAFT" : "GMAIL_REPLY_TO_THREAD",
+          arguments: asDraft
+            ? { thread_id: threadId, recipient_email: to ?? undefined, subject: str(p.subject) ?? "", body, is_html: false, timezone: ctx.timezone }
+            : { thread_id: threadId, recipient_email: to ?? undefined, message_body: body, is_html: false, timezone: ctx.timezone },
+        });
+      }
+      const itemId = str(p.inbox_item_id);
+      if (itemId && !asDraft) await ctx.db.from("inbox_items").update({ status: "done", updated_at: new Date().toISOString() }).eq("id", itemId).eq("user_id", ctx.userId);
+      return { state: asDraft ? "draft_saved" : "sent", provider, response: summarise(data) };
+    }
     case "create_calendar_event": {
       const start = str(p.start_at);
       if (!start) throw new HttpError(400, "Pick a start date and time for this event first.", "needs_time");
@@ -267,7 +299,7 @@ export async function executeAction(ctx: RequestContext, actionId: string) {
     const message =
       error instanceof HttpError
         ? error.message
-        : action.external || action.kind === "send_email"
+        : action.external || action.kind === "send_email" || action.kind === "reply_email"
           ? "The app did not confirm this action. It may or may not have gone through — check the app before retrying."
           : "This action failed. Nothing was changed.";
     const needsInput = error instanceof HttpError && ["needs_time", "needs_recipient", "not_connected", "invalid_action"].includes(error.code ?? "");

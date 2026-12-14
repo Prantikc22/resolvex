@@ -22,6 +22,9 @@ export function GET() {
 - Meetings: records Zoom, Google Meet, Microsoft Teams, Webex and Slack huddles from the user's device — no bot joins. Detects calls and offers to record; never records automatically. Imports Zoom and Google Meet cloud transcripts.
 - Privacy: no background capture; recording requires confirming participants were told; optional "Private overlay" hides ResolveX's own panels from screen sharing; AI-inferred memories are labelled until confirmed; answers cite sources.
 - On-device: dictation clean-up, Smart Paste structural transforms, date parsing, optional Whisper speech recognition.
+- Inbox Closer (${siteUrl}/inbox-closer): reads the user's Gmail or Outlook through their own connection, finds replies they owe, promises they made and people who went quiet, links them to what was said in meetings, and drafts replies in their voice. Nothing is sent without approval. Free: weekly scan, top 3 loops; Pro: daily scans, every loop.
+- Booked (${siteUrl}/booked): a personal booking page built from the user's real Google Calendar or Outlook free slots; bookings create the calendar invite automatically. Meeting summaries can offer "send 3 slots" follow-ups.
+- Linked (${siteUrl}/linked): MCP server for Claude, Cursor and other MCP clients, plus signed webhooks (task created, decision captured, meeting summarized, inbox loop found) for Zapier, Make and n8n.
 - MCP: ${siteUrl}/api/mcp lets Claude Code, Claude Desktop, Cursor and other MCP clients search the user's memory with a personal token.
 
 ## Pricing

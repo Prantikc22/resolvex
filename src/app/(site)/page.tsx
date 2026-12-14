@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/marketing/Hero";
 import { Extras, Pillars } from "@/components/marketing/Pillars";
-import { Faq, FinalCta, IntegrationsShowcase, Pricing, Trust } from "@/components/marketing/Sections";
+import { Faq, FinalCta, Pricing, Trust } from "@/components/marketing/Sections";
+import { NewProducts } from "@/components/marketing/NewProducts";
+import { WorksWithColumn } from "@/components/marketing/WorksWith";
 import { Everywhere, InCallHelp } from "@/components/marketing/Everywhere";
 import { ConversationFlow } from "@/components/marketing/ConversationFlow";
 import { DemoVideo } from "@/components/marketing/DemoVideo";
@@ -26,11 +28,12 @@ export default function HomePage() {
       <Hero />
       <ConversationFlow />
       <Pillars />
+      <NewProducts />
       <DemoVideo />
       <InCallHelp />
       <Everywhere />
       <Extras />
-      <IntegrationsShowcase />
+      <WorksWithColumn />
       <Trust />
       <Testimonials />
       <Pricing />

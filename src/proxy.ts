@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { isAndroidAppReferrer, STORE_APP_COOKIE } from "@/lib/storeApp";
+import { SELF_HOSTED } from "@/lib/self-host";
 
 // Inside the Google Play app, purchases must go through Play Billing, so web checkout is unavailable there.
 const STORE_BLOCKED_API = ["/api/billing/checkout", "/api/billing/create-order", "/api/billing/lifetime", "/api/billing/portal"];
@@ -23,6 +24,17 @@ export async function proxy(request: NextRequest) {
       plan.pathname = "/app/billing";
       plan.search = "";
       return finish(NextResponse.redirect(plan));
+    }
+  }
+
+  // Self-hosted installs skip the marketing site and the plans.
+  if (SELF_HOSTED) {
+    const path = request.nextUrl.pathname;
+    if ((path === "/" && !request.nextUrl.searchParams.has("code")) || path === "/pricing" || path === "/app/billing") {
+      const app = request.nextUrl.clone();
+      app.pathname = "/app";
+      app.search = "";
+      return finish(NextResponse.redirect(app));
     }
   }
 

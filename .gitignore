@@ -54,3 +54,8 @@ scripts/demo-video/poster.jpg
 
 # store reviewer login (never commit)
 /review-account.local.md
+
+# private working files (launch kit, video projects, scratch scripts)
+/launch/
+/videos/
+/scripts/.scratch/

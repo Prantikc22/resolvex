@@ -173,6 +173,10 @@ body {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
+@keyframes rx-rise {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

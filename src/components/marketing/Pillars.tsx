@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 
 function PillarHead({ n, verb, title, body, stop, get, href }: { n: string; verb: string; title: string; body: string; stop: string; get: string; href: string }) {
   return (
-    <div className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end">
+    <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:gap-12">
       <div>
         <p className="flex items-center gap-2.5 text-[14px] font-medium">
           <span className="grid size-7 place-items-center rounded-full bg-ink text-[12px] text-paper tabular-nums">{n}</span>
@@ -56,7 +56,7 @@ export function Pillars() {
         </h2>
       </div>
 
-      <div className="mx-auto max-w-[1240px] space-y-28 px-5 py-20 md:px-8">
+      <div className="mx-auto max-w-[1240px] space-y-28 px-5 pt-12 pb-20 md:px-8 md:pt-16">
         <div>
           <PillarHead
             n="01"

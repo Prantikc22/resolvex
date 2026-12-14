@@ -15,6 +15,7 @@ contextBridge.exposeInMainWorld("rx", {
   requestPermission: (kind) => ipcRenderer.invoke("app:permission", kind),
   openPane: (kind) => ipcRenderer.invoke("app:open-pane", kind),
   openWeb: (path) => ipcRenderer.invoke("app:open-web", path),
+  overview: () => ipcRenderer.invoke("app:overview"),
   warmAsr: () => ipcRenderer.invoke("app:warm-asr"),
   signIn: () => ipcRenderer.invoke("auth:start"),
   signOut: () => ipcRenderer.invoke("auth:signout"),

@@ -9,10 +9,13 @@ import {
   AudioLines,
   Bell,
   BookOpen,
+  CalendarCheck2,
+  Waypoints,
   CheckSquare,
   CircleDot,
   CreditCard,
   Home,
+  Inbox,
   LogOut,
   MessageSquare,
   Plug,
@@ -28,6 +31,7 @@ import { cn } from "@/lib/utils";
 import { drain, onQueueChange } from "@/lib/client/upload-queue";
 import { useStoreApp } from "@/lib/client/useStoreApp";
 import { enablePush, markPushPrompted, registerServiceWorker, shouldPromptForPush, showLocalNotification } from "@/lib/client/push";
+import { SELF_HOSTED } from "@/lib/self-host";
 
 export type Me = {
   user: { id: string; email: string | null; name: string | null; timezone: string };
@@ -48,12 +52,15 @@ const NAV = [
   { href: "/app/dictate", label: "Dictate & paste", icon: AudioLines },
   { href: "/app/memory", label: "Memory", icon: BookOpen },
   { href: "/app/tasks", label: "Tasks & actions", icon: CheckSquare },
+  { href: "/app/inbox-closer", label: "Inbox Closer", icon: Inbox },
+  { href: "/app/booked", label: "Booked", icon: CalendarCheck2 },
+  { href: "/app/linked", label: "Linked", icon: Waypoints },
   { href: "/app/people", label: "People & projects", icon: Users },
 ];
 
 const NAV_SECONDARY = [
   { href: "/app/integrations", label: "Integrations", icon: Plug },
-  { href: "/app/billing", label: "Plan & usage", icon: CreditCard },
+  ...(SELF_HOSTED ? [] : [{ href: "/app/billing", label: "Plan & usage", icon: CreditCard }]),
   { href: "/app/settings", label: "Settings", icon: Settings },
 ];
 
@@ -221,7 +228,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             ))}
           </nav>
           <UploadIndicator />
-          {me && <UsageMini me={me} />}
+          {me && !SELF_HOSTED && <UsageMini me={me} />}
           <div className="flex items-center justify-between border-t border-line px-4 py-3">
             <div className="min-w-0">
               <p className="truncate text-[13px] font-medium">{me?.user.name ?? "…"}</p>

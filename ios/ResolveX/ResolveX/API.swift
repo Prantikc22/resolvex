@@ -136,11 +136,21 @@ struct Overview: Decodable {
     struct Capture: Decodable, Identifiable { let id: String; let kind: String; let title: String; let summary: String?; let status: String; let occurred_at: String }
     struct PendingAction: Decodable, Identifiable { let id: String; let kind: String; let title: String; let status: String; let plan_id: String? }
     struct Stats: Decodable { let wordsDictatedThisWeek: Int; let minutesSavedEstimate: Int }
+    struct InboxCloser: Decodable {
+        struct Top: Decodable, Identifiable { let id: String; let direction: String; let name: String?; let reason: String?; let subject: String?; let last_message_at: String? }
+        let connected: Bool
+        let youOwe: Int
+        let owedToYou: Int
+        let top: [Top]
+    }
     let tasks: [Task]
     let reminders: [Reminder]
     let captures: [Capture]
     let pendingActions: [PendingAction]
     let stats: Stats
+    let inboxCloser: InboxCloser?
+    struct Booked: Decodable { let url: String; let upcoming: Int }
+    let booked: Booked?
 }
 
 struct CaptureSummary: Decodable, Identifiable, Hashable {

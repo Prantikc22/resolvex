@@ -5,6 +5,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { HttpError, errorResponse } from "@/lib/server/http";
 import type { PlanId, PlanLimits } from "@/lib/plans";
+import { SELF_HOSTED, SELF_HOSTED_LIMIT } from "@/lib/self-host";
 
 export type Preferences = {
   writing_mode?: "natural" | "polished" | "concise" | "professional";
@@ -107,7 +108,15 @@ async function resolveUser(request: Request) {
 }
 
 export async function requireContext(request: Request): Promise<RequestContext> {
-  const user = await resolveUser(request);
+  return buildContext(await resolveUser(request));
+}
+
+/** Context for background jobs (cron) acting for one user, no request. */
+export async function contextForUser(userId: string, workspaceId?: string | null): Promise<RequestContext> {
+  return buildContext({ db: createAdminClient(), userId, email: null, preferredWorkspace: workspaceId ?? null, via: "session", deviceId: null });
+}
+
+async function buildContext(user: Awaited<ReturnType<typeof resolveUser>>): Promise<RequestContext> {
   const { db } = user;
 
   const [{ data: profile }, { data: memberships }] = await Promise.all([
@@ -137,9 +146,10 @@ export async function requireContext(request: Request): Promise<RequestContext> 
     email: user.email ?? profile?.email ?? null,
     workspaceId: membership.workspace_id,
     role: membership.role as RequestContext["role"],
-    plan: workspace?.plan ?? "free",
-    limitOverrides:
-      (workspace?.settings?.limits as Partial<PlanLimits> | undefined) ?? null,
+    plan: SELF_HOSTED ? "lifetime" : workspace?.plan ?? "free",
+    limitOverrides: SELF_HOSTED
+      ? { voice_seconds: SELF_HOSTED_LIMIT, ai_requests: SELF_HOSTED_LIMIT, context_requests: SELF_HOSTED_LIMIT, actions: SELF_HOSTED_LIMIT }
+      : (workspace?.settings?.limits as Partial<PlanLimits> | undefined) ?? null,
     timezone: profile?.timezone || "UTC",
     preferences: (profile?.preferences ?? {}) as Preferences,
     fullName: profile?.full_name ?? null,

@@ -5,6 +5,7 @@ import { chunkSegments, chunkText, normaliseKey, type Segment } from "@/lib/text
 import { parseWhen } from "@/lib/text/dates";
 import type { RequestContext } from "@/lib/server/context";
 import { recordCost } from "@/lib/server/usage";
+import { emit } from "@/lib/linked/webhooks";
 
 type Ctx = Pick<RequestContext, "db" | "workspaceId" | "userId" | "timezone" | "preferences">;
 
@@ -203,6 +204,16 @@ export async function processCapture(ctx: Ctx, captureId: string, options: { ext
           : {}),
       })
       .eq("id", captureId);
+    if (shouldExtract && insights.summary) {
+      const link = `https://www.getresolvex.com/app/memory/${capture.id}`;
+      await emit(ctx.db, ctx, "meeting.summarized", { capture_id: capture.id, kind: capture.kind, title: insights.title ?? capture.title, occurred_at: capture.occurred_at, summary: insights.summary, decisions: insights.decisions ?? [], action_items: insights.action_items ?? [], link });
+      for (const d of (insights.decisions ?? []).slice(0, 10)) {
+        await emit(ctx.db, ctx, "decision.captured", { capture_id: capture.id, meeting: insights.title ?? capture.title, decision: d.text, quote: d.quote ?? null, link });
+      }
+      for (const a of (insights.action_items ?? []).filter((x) => x.task?.trim() && (x.mine || !x.owner)).slice(0, 10)) {
+        await emit(ctx.db, ctx, "task.created", { title: a.task, due: a.due ?? null, owner: a.owner ?? null, source: "meeting", capture_id: capture.id, quote: a.quote ?? null });
+      }
+    }
     return insights;
   } catch (err) {
     await ctx.db

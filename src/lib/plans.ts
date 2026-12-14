@@ -40,6 +40,8 @@ export const plans: Record<
     features: [
       "Unlimited on-device transcription",
       "60 minutes of cloud voice a month",
+      "Inbox Closer: a weekly scan, top 3 loops drafted",
+      "Booked: your own booking page",
       "150 AI requests a month",
       "25 screen-context questions",
       "Notes, voice notes and tasks",
@@ -62,6 +64,9 @@ export const plans: Record<
       "600 minutes of cloud voice a month",
       "Cross-app dictation with all writing modes",
       "AI meeting notes, decisions and action items",
+      "Inbox Closer: every reply you owe, found and drafted daily",
+      "Booked: your own booking page with real free slots",
+      "Linked: your memory in Claude, Cursor, Zapier and Make",
       "Persistent, source-linked memory",
       "Contextual screen assistance",
       "Follow-up drafting and approved actions",
@@ -82,6 +87,7 @@ export const plans: Record<
     },
     features: [
       "Every Pro capability, for life",
+      "Inbox Closer, Booked and Linked included",
       "300 minutes of cloud voice every month",
       "1,500 AI requests every month",
       "Unlimited on-device transcription and Smart Paste",

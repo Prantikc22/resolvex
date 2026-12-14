@@ -23,6 +23,11 @@ ${features.map((f) => `### ${f.name}\n${f.description}`).join("\n\n")}
 - iPhone: "Record a voice note in ResolveX" via Siri, Shortcuts, the Action Button or Control Center. Android: long-press the app icon, then Voice note.
 - Web app: record meetings and voice notes, ask, tasks, Smart Paste.
 
+## Closing the loop
+- Inbox Closer (${siteUrl}/inbox-closer): reads the user's Gmail or Outlook through their own connection, finds replies they owe, promises they made and people who went quiet, links them to what was said in meetings, and drafts replies in their voice. Nothing is sent without approval. Free: weekly scan, top 3 loops; Pro: daily scans, every loop.
+- Booked (${siteUrl}/booked): a personal booking page built from the user's real Google Calendar or Outlook free slots; bookings create the calendar invite automatically.
+- Linked (${siteUrl}/linked): MCP server for Claude, Cursor and other MCP clients, plus signed webhooks (task created, decision captured, meeting summarized, inbox loop found) for Zapier, Make and n8n.
+
 ## Pricing
 - Free: ${plans.free.features.join("; ")}.
 - Pro: $${PRICING.proMonthly}/month or $${PRICING.proYearly}/year. ${plans.pro.features.join("; ")}.

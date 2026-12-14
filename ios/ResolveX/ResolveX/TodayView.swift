@@ -32,6 +32,45 @@ struct TodayView: View {
                                 }
                             }
                         }
+                        if let ic = o.inboxCloser {
+                            NavigationLink(value: InboxCloserRoute()) {
+                                VStack(alignment: .leading, spacing: 8) {
+                                    HStack {
+                                        Label("Inbox Closer", systemImage: "tray").font(.system(size: 13, weight: .medium)).foregroundStyle(RX.muted)
+                                        Spacer()
+                                        Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(RX.muted)
+                                    }
+                                    if ic.connected {
+                                        Text(ic.youOwe + ic.owedToYou == 0 ? "Inbox closed. Nobody is waiting on you." : "\(ic.youOwe) \(ic.youOwe == 1 ? "reply" : "replies") you owe · \(ic.owedToYou) waiting")
+                                            .font(.system(size: 18, weight: .semibold)).tracking(-0.4)
+                                        ForEach(ic.top.prefix(2)) { t in
+                                            HStack(alignment: .top) {
+                                                Text(t.name ?? "Someone").font(.system(size: 13, weight: .semibold))
+                                                Text(t.reason ?? t.subject ?? "").font(.system(size: 13)).foregroundStyle(RX.ink2).lineLimit(1)
+                                            }
+                                        }
+                                    } else {
+                                        Text("How many replies do you owe?").font(.system(size: 18, weight: .semibold)).tracking(-0.4)
+                                        + Text(" Find out free.").font(RX.serif(18)).foregroundColor(RX.signalInk)
+                                    }
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .rxCard()
+                            }.buttonStyle(.plain)
+                        }
+                        if let b = o.booked, let url = URL(string: b.url) {
+                            HStack(spacing: 12) {
+                                Image(systemName: "calendar.badge.checkmark").font(.system(size: 20)).foregroundStyle(RX.signal)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("Your booking link").font(.system(size: 15, weight: .semibold))
+                                    Text(b.upcoming == 0 ? url.host().map { "\($0)\(url.path())" } ?? b.url : "\(b.upcoming) upcoming \(b.upcoming == 1 ? "booking" : "bookings")")
+                                        .font(.system(size: 12.5)).foregroundStyle(RX.muted).lineLimit(1)
+                                }
+                                Spacer()
+                                ShareLink(item: url) { Image(systemName: "square.and.arrow.up").font(.system(size: 16, weight: .semibold)) }
+                            }
+                            .rxCard()
+                        }
                         section("On your plate") {
                             if o.tasks.isEmpty { Text("Nothing open. Ask ResolveX to remind you of something.").font(.system(size: 14)).foregroundStyle(RX.muted) }
                             ForEach(o.tasks) { t in
@@ -75,6 +114,7 @@ struct TodayView: View {
             .task { await load() }
             .navigationDestination(for: CaptureSummary.self) { CaptureDetailView(id: $0.id) }
             .navigationDestination(for: String.self) { PlanView(planId: $0) }
+            .navigationDestination(for: InboxCloserRoute.self) { _ in InboxCloserView() }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {

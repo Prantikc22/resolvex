@@ -2,6 +2,7 @@ import { z } from "zod";
 import { json, parseJson } from "@/lib/server/http";
 import { route } from "@/lib/server/context";
 import { parseWhen, stripWhen } from "@/lib/text/dates";
+import { emit } from "@/lib/linked/webhooks";
 
 export const GET = route(async (request, ctx) => {
   const status = new URL(request.url).searchParams.get("status") ?? "open,suggested";
@@ -57,5 +58,6 @@ export const POST = route(async (request, ctx) => {
     .select("*")
     .single();
   if (error) throw error;
+  await emit(ctx.db, ctx, "task.created", { id: data.id, title: data.title, due_at: data.due_at, is_commitment: data.is_commitment, source: ctx.via === "session" ? "app" : "api" });
   return json({ task: data }, 201);
 });

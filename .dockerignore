@@ -1,0 +1,13 @@
+node_modules
+.next
+.env*
+!.env.example
+desktop
+ios
+android
+videos
+launch
+open-source
+scripts/.scratch
+review-account.local.md
+tests

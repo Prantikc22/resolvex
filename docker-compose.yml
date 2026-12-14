@@ -1,0 +1,16 @@
+# Self-hosted ResolveX. Fill in .env first (see docs/SELF_HOSTING.md).
+services:
+  resolvex:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+        NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:3000}
+        NEXT_PUBLIC_SELF_HOSTED: "true"
+    env_file: .env
+    environment:
+      NEXT_PUBLIC_SELF_HOSTED: "true"
+    ports:
+      - "3000:3000"
+    restart: unless-stopped

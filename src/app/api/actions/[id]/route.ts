@@ -24,7 +24,14 @@ const EDITABLE: Record<string, string[]> = {
   create_external_task: ["title", "due_text"],
   create_calendar_event: ["title", "start_at", "duration_minutes", "attendees", "start_text"],
   send_slack_message: ["channel", "text"],
+  reply_email: ["body", "mode"],
 };
+
+export const GET = route<{ id: string }>(async (_request, ctx, { id }) => {
+  const { data: action } = await ctx.db.from("actions").select("*").eq("workspace_id", ctx.workspaceId).eq("id", id).maybeSingle();
+  if (!action) throw new HttpError(404, "Action not found.", "not_found");
+  return json({ action });
+});
 
 export const PATCH = route<{ id: string }>(async (request, ctx, { id }) => {
   const body = await parseJson(request, schema);
@@ -51,6 +58,9 @@ export const PATCH = route<{ id: string }>(async (request, ctx, { id }) => {
   if (body.op === "cancel") {
     if (["completed", "executing"].includes(action.status)) throw new HttpError(409, "This action already ran.", "already_ran");
     await ctx.db.from("actions").update({ status: "cancelled" }).eq("id", id);
+    const itemId = (action.payload as Record<string, unknown>)?.inbox_item_id;
+    if (action.kind === "reply_email" && typeof itemId === "string")
+      await ctx.db.from("inbox_items").update({ status: "open", action_id: null }).eq("id", itemId).eq("user_id", ctx.userId);
     return json({ action: { ...action, status: "cancelled" } });
   }
 

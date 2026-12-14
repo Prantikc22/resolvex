@@ -1,8 +1,27 @@
 # ResolveX
 
-**Speak it. Remember it. Get it done.** — a voice-first AI work assistant by Resolutex.
+**Speak it. Remember it. Get it done.** A voice-first AI work assistant by Resolutex.
 
-ResolveX combines four capabilities in one product, on one account and one memory:
+ResolveX turns what you say, hear and promise into finished work: dictation in any app, meeting notes without a bot, memory you can ask, follow-ups that send themselves after you approve, every reply you owe found in your inbox, a booking page from your real calendar, and your memory inside Claude, Cursor, Zapier and n8n.
+
+This is the complete source of the ResolveX web app, API, Mac/Windows desktop app, iPhone app and Android wrapper. It's open source under the [AGPL-3.0](LICENSE).
+
+> **Just want to use it?** [ResolveX Cloud](https://www.getresolvex.com) is the same app, hosted and kept up to date for you: one-click Gmail, Outlook and Calendar sign-in, signed desktop and phone apps, daily inbox scans and backups. There's a free plan, and Pro pays for the people who build this.
+>
+> **Prefer to run it yourself?** Everything below is for you. See [docs/SELF_HOSTING.md](docs/SELF_HOSTING.md).
+
+## Cloud or self-hosted?
+
+| | Self-hosted (this repo) | [ResolveX Cloud](https://www.getresolvex.com/pricing) |
+| --- | --- | --- |
+| Every feature, no plan limits | ✓ | Free plan, or Pro for full use |
+| Your data on your own database | ✓ | Hosted on Supabase, encrypted, exportable any time |
+| AI, email and calendar costs | Your own keys (OpenRouter, Composio) | Included |
+| Signed Mac, Windows, iPhone and Android apps | Build and sign them yourself | Ready to install |
+| Updates, backups, uptime | You | Us |
+| Support | GitHub issues | Email, priority for Pro |
+
+## What's inside
 
 | Capability | What it does | Where |
 | --- | --- | --- |
@@ -12,7 +31,9 @@ ResolveX combines four capabilities in one product, on one account and one memor
 | **Actions** | “Summarise today’s meeting, draft a follow-up and remind me Friday” → a plan of steps (proposed → approved → running → done/failed), executed exactly once through the user’s own Gmail / Calendar / Outlook / Slack / Todoist. | Web + Mac |
 | **Smart Paste** | Reshape the clipboard for the target app (tables → Markdown/Slack/CSV, JSON, lists, case…) locally; reword/email/translate/spoken instructions via one cloud call. | Mac palette · web tool |
 | **Meetings** | Records Zoom / Meet / Teams / Webex calls from the device (mic + system audio as separate channels — no bot). Detects calls and *offers* to record. Live in-call help ("What should I say?"). Imports Zoom and Google Meet cloud transcripts. | Mac · web · iPhone |
-| **MCP** | `/api/mcp` lets the user's own AI (Claude Code, Claude Desktop, Cursor, VS Code) search their memory and add tasks/reminders with a personal token. | Any MCP client |
+| **Inbox Closer** | Finds every reply you owe and everyone who owes you one in Gmail or Outlook, drafts the reply in your voice with facts from your meetings, sends only on approval. A standalone IMAP edition lives in [open-source/inbox-closer](open-source/inbox-closer). | Web · iPhone · desktop |
+| **Booked** | A booking page (`/book/<handle>`) built from real Google Calendar or Outlook free/busy. Invites with a video link go to both calendars; drafts offer the link automatically. | Web · iPhone |
+| **Linked** | `/api/mcp` lets your own AI (Claude Code, Claude Desktop, Cursor, VS Code) search memory, list inbox loops, draft replies and add tasks. Signed HMAC webhooks send tasks, decisions, meeting summaries, inbox loops and bookings to Zapier, Make or n8n. | Any MCP client · webhooks |
 | **Private overlay** | Optional: hides ResolveX's own panels from screen sharing (like presenter notes). Never hides recording from the user; consent rules unchanged. | Mac |
 
 ## Repository layout
@@ -35,7 +56,7 @@ ios/ResolveX/         Native SwiftUI iPhone app (record, memory, Ask, tasks, rem
 tests/                Unit + integration tests
 ```
 
-## Quick start
+## Quick start (development)
 
 ```bash
 npm install
@@ -74,3 +95,10 @@ cd desktop && npm run smoke    # launches the desktop app headless-ish and print
 - [docs/SETUP.md](docs/SETUP.md) — every credential and dashboard setting needed for production
 - [docs/LIMITATIONS.md](docs/LIMITATIONS.md) — what is not done yet, honestly
 - [docs/METRICS.md](docs/METRICS.md) — SQL for activation, retention, outcomes and cost per customer
+- [docs/SELF_HOSTING.md](docs/SELF_HOSTING.md) — run your own copy with no billing or limits
+
+## License and trademarks
+
+The code is licensed under the [GNU AGPL-3.0](LICENSE). You can use, change and self-host it freely. If you run a modified version as a service for others, you must publish your changes under the same license.
+
+"ResolveX", "Resolutex" and the ResolveX logo are trademarks of Resolutex. If you publish a fork or host it for others, please give it your own name and logo.

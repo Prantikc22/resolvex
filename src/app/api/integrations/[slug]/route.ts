@@ -8,7 +8,10 @@ import { publicAppUrl } from "@/lib/app-url";
 export const POST = route<{ slug: string }>(async (request, ctx, { slug }) => {
   const app = catalogApp(slug);
   if (!app || app.status !== "available") throw new HttpError(400, "That app isn't available to connect yet.", "unavailable");
-  const callbackUrl = `${publicAppUrl(request)}/api/integrations/callback?toolkit=${slug}`;
+  // Only known in-app pages can be returned to after connecting.
+  const back = new URL(request.url).searchParams.get("return");
+  const returnTo = back && ["/app/inbox-closer", "/app/booked", "/app/linked"].includes(back) ? `&return=${encodeURIComponent(back)}` : "";
+  const callbackUrl = `${publicAppUrl(request)}/api/integrations/callback?toolkit=${slug}${returnTo}`;
   const { redirectUrl } = await startConnection({ workspaceId: ctx.workspaceId, userId: ctx.userId, toolkit: slug, callbackUrl });
   await ctx.db.from("integrations").upsert(
     { workspace_id: ctx.workspaceId, user_id: ctx.userId, toolkit: slug, status: "pending", provider: "composio" },

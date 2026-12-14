@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, ArrowUpRight, AudioLines, BookOpen, ChevronDown, CircleDot, ClipboardPaste, Laptop, Menu, MessageSquare, Plug, Send, Smartphone, Sparkles, Wrench, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, AudioLines, BookOpen, CalendarCheck2, ChevronDown, CircleDot, ClipboardPaste, Inbox, Laptop, Menu, MessageSquare, Plug, Send, Smartphone, Waypoints, Wrench, X } from "lucide-react";
 import { Logo, LogoMark } from "@/components/brand/Logo";
 import { competitors } from "@/lib/compare";
 import { roles } from "@/lib/roles";
@@ -20,6 +20,9 @@ const PRODUCT = [
   { href: "/features/ai-work-assistant", icon: MessageSquare, title: "Ask about your screen", body: "Help with the email, doc or error in front of you." },
   { href: "/features/follow-ups", icon: Send, title: "Follow-ups", body: "Emails, reminders and invites — done after one approval." },
   { href: "/features/smart-paste", icon: ClipboardPaste, title: "Smart Paste", body: "Copy once, paste it the way the next app wants it." },
+  { href: "/inbox-closer", icon: Inbox, title: "Inbox Closer", body: "Every reply you owe, found and drafted. New." },
+  { href: "/booked", icon: CalendarCheck2, title: "Booked", body: "Your free slots, one link, invites sent. New." },
+  { href: "/linked", icon: Waypoints, title: "Linked", body: "Your memory in Claude, Cursor and Zapier. New." },
 ];
 
 const APPS = [
@@ -27,7 +30,6 @@ const APPS = [
   { href: "/download#windows", icon: Laptop, title: "Windows app" },
   { href: "/download#iphone", icon: Smartphone, title: "iPhone & Android apps" },
   { href: "/integrations", icon: Plug, title: "Integrations" },
-  { href: "/features/ai-memory#mcp", icon: Sparkles, title: "Use with Claude & Cursor" },
   { href: "/dictation", icon: AudioLines, title: "Works in every app" },
   { href: "/guides", icon: BookOpen, title: "Guides" },
   { href: "/tools", icon: Wrench, title: "Free tools" },
@@ -36,6 +38,7 @@ const APPS = [
 const COMPANY = [
   { href: "https://resolutexhq.com", title: "Resolutex", body: "The company behind ResolveX." },
   { href: "/security", title: "Privacy & security", body: "What runs where, and the controls you have." },
+  { href: "/open-source", title: "Open source", body: "The whole app on GitHub. Self-host it free." },
   { href: "/tools", title: "Free tools", body: "Typing test, meeting cost, converters — free." },
   { href: "mailto:hello@resolutex.com", title: "Contact", body: "hello@resolutex.com" },
 ];

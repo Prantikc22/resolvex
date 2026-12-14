@@ -1,10 +1,10 @@
-# Production setup
+# Production setup (ResolveX Cloud)
+
+This is how getresolvex.com is configured. To run your own copy without billing, read [SELF_HOSTING.md](SELF_HOSTING.md) instead.
 
 Everything below is configuration, not code. Items marked **required** block a feature until done.
 
-> **Rotate the secrets shared in chat.** The OpenRouter key, Supabase secret key, database password and Composio key were pasted into a conversation. They're only in `.env.local` (git-ignored), but you should rotate them in each dashboard and update `.env.local` and Vercel.
-
-## 1. Supabase (project `bbpizbvauhyuwqrvbqnk`)
+## 1. Supabase
 
 Already done: schema applied (`npm run db:migrate`, migrations 001–004), private `captures` storage bucket, RLS, grants.
 
@@ -23,8 +23,8 @@ Dashboard → **Authentication → URL configuration** (required):
 ## 3. Composio (required for actions)
 
 `COMPOSIO_API_KEY` is set. Connections use Composio-managed OAuth by default, which works in production too and needs no Google verification on your side (consent screens show “Composio”). Optionally, later, create **your own auth configs** (your Google Cloud / Microsoft / Slack OAuth apps) for `gmail`, `googlecalendar`, `outlook`, `slack`, `todoist` so users see “ResolveX” on consent screens. Request the narrowest scopes:
-- Gmail: `gmail.send`, `gmail.compose` (no read access needed).
-- Google Calendar: `calendar.events`.
+- Gmail: `gmail.readonly` (Inbox Closer), `gmail.send`, `gmail.compose`.
+- Google Calendar: `calendar.events`, `calendar.freebusy` (Booked).
 Google requires app verification for sensitive scopes before going public.
 
 ## 4. Dodo Payments (required for Pro)

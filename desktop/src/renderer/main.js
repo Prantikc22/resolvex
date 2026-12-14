@@ -39,6 +39,7 @@ function show() {
 
 async function refresh() {
   status = await window.rx.status();
+  if (Date.now() - inboxLoadedAt > 60_000) void loadInbox();
   const s = status.settings;
   $("who").textContent = status.me ? `Signed in · ${status.me.user.email || status.me.user.name || ""} · ${status.me.workspace.plan === "pro" ? "Pro" : "Free"}` : "";
   $("kDict").textContent = pretty(s.dictationShortcut);
@@ -92,6 +93,36 @@ function renderMeeting(m) {
 
 document.querySelectorAll("aside [data-tab]").forEach((b) => (b.onclick = () => { tab = b.dataset.tab; show(); }));
 $("openWeb").onclick = () => window.rx.openWeb("/app");
+$("inboxOpen").onclick = () => window.rx.openWeb("/app/inbox-closer");
+
+// Inbox Closer at a glance: how many replies are owed, and the top two.
+let inboxLoadedAt = 0;
+async function loadInbox() {
+  if (!status?.signedIn) return;
+  inboxLoadedAt = Date.now();
+  const o = await window.rx.overview();
+  const ic = o?.inboxCloser;
+  $("inboxCard").classList.toggle("hidden", !ic);
+  if (!ic) return;
+  const total = ic.youOwe + ic.owedToYou;
+  $("inboxHead").textContent = !ic.connected
+    ? "How many replies do you owe? Find out free."
+    : total === 0
+      ? "Inbox closed. Nobody is waiting on you."
+      : `${ic.youOwe} ${ic.youOwe === 1 ? "reply" : "replies"} you owe · ${ic.owedToYou} waiting on others`;
+  $("inboxOpen").textContent = ic.connected ? "Open" : "Connect inbox";
+  const top = $("inboxTop");
+  top.textContent = "";
+  for (const t of ic.top.slice(0, 2)) {
+    const row = document.createElement("div");
+    row.className = "row";
+    const who = document.createElement("span");
+    who.textContent = `${t.name || "Someone"} — ${t.reason || t.subject || ""}`;
+    row.appendChild(who);
+    top.appendChild(row);
+  }
+}
+setInterval(loadInbox, 15 * 60_000);
 $("signinBtn").onclick = async () => {
   $("signinErr").textContent = "";
   const r = await window.rx.signIn();

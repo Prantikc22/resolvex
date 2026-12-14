@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { motion } from "motion/react";
-import { ArrowRight, ArrowUpRight, Bell, CircleDot, Download, FileUp, Mic, NotebookPen } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Bell, CircleDot, Download, FileUp, Inbox, Mic, NotebookPen } from "lucide-react";
 import { toast } from "sonner";
 import { useMe } from "@/components/app/AppShell";
 import { CaptureStatus, KIND_META, KindChip, formatWhen, greeting } from "@/components/app/bits";
@@ -22,6 +22,14 @@ type Overview = {
   pendingActions: { id: string; kind: string; title: string; status: string; plan_id: string }[];
   stats: { wordsDictatedThisWeek: number; minutesSavedEstimate: number };
   desktopConnected: boolean;
+  inboxCloser: {
+    connected: boolean;
+    youOwe: number;
+    owedToYou: number;
+    overdue: number;
+    locked: number;
+    top: { id: string; direction: string; name: string | null; reason: string | null; subject: string | null; last_message_at: string | null }[];
+  } | null;
 };
 
 const SUGGESTIONS = ["What am I supposed to follow up on this week?", "Summarise my last meeting and draft a follow-up", "What commitments did I make recently?"];
@@ -120,6 +128,36 @@ export default function TodayPage() {
         <div className="mt-8">
           <ErrorNote message={error.message} onRetry={reload} />
         </div>
+      )}
+
+      {data?.inboxCloser && (
+        <Link href="/app/inbox-closer" className="group mt-8 block rounded-[24px] border border-line bg-card p-5 transition-colors hover:border-ink md:p-6">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <p className="flex items-center gap-2 text-[13px] font-medium text-muted"><Inbox className="size-4" /> Inbox Closer</p>
+              {data.inboxCloser.connected ? (
+                <p className="mt-1.5 text-[20px] font-semibold tracking-[-0.03em]">
+                  {data.inboxCloser.youOwe + data.inboxCloser.owedToYou === 0
+                    ? "Inbox closed. Nobody is waiting on you."
+                    : `${data.inboxCloser.youOwe} ${data.inboxCloser.youOwe === 1 ? "reply" : "replies"} you owe · ${data.inboxCloser.owedToYou} waiting on others`}
+                </p>
+              ) : (
+                <p className="mt-1.5 text-[20px] font-semibold tracking-[-0.03em]">How many replies do you owe? <span className="serif font-normal italic text-signal-ink">Find out free.</span></p>
+              )}
+            </div>
+            <ArrowUpRight className="size-5 shrink-0 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink" />
+          </div>
+          {data.inboxCloser.top.length > 0 && (
+            <div className="mt-4 grid gap-2 md:grid-cols-3">
+              {data.inboxCloser.top.map((t) => (
+                <div key={t.id} className="rounded-xl bg-paper-2 px-3.5 py-3">
+                  <p className="flex justify-between text-[12px] text-muted"><span className="truncate font-medium text-ink">{t.name ?? "Someone"}</span><span className="shrink-0 pl-2">{relativeTime(t.last_message_at)}</span></p>
+                  <p className="mt-1 line-clamp-2 text-[13.5px] text-ink-2">{t.reason ?? t.subject}</p>
+                </div>
+              ))}
+            </div>
+          )}
+        </Link>
       )}
 
       {data && !data.desktopConnected && (

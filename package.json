@@ -15,7 +15,8 @@
     "logos:sync": "tsx scripts/sync-logos.ts",
     "desktop:dev": "npm --prefix desktop run dev",
     "test:integration": "RX_INTEGRATION=1 node --env-file=.env.local --import tsx --test tests/integration.test.ts",
-    "push:schedule": "tsx --env-file=.env.local scripts/push-schedule.ts"
+    "push:schedule": "tsx --env-file=.env.local scripts/push-schedule.ts",
+    "inbox:schedule": "tsx --env-file=.env.local scripts/inbox-schedule.ts"
   },
   "dependencies": {
     "@composio/core": "^0.20.0",

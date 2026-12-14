@@ -14,5 +14,7 @@ export async function GET(request: Request) {
   } catch (error) {
     console.warn("[integrations] callback", (error as Error).message);
   }
-  return NextResponse.redirect(new URL(`/app/integrations?${failed ? "failed" : "connected"}=${encodeURIComponent(toolkit)}`, url.origin));
+  const back = url.searchParams.get("return");
+  const page = back && ["/app/inbox-closer", "/app/booked", "/app/linked"].includes(back) ? back : "/app/integrations";
+  return NextResponse.redirect(new URL(`${page}?${failed ? "failed" : "connected"}=${encodeURIComponent(toolkit)}`, url.origin));
 }

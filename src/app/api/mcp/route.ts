@@ -5,6 +5,9 @@ import { searchMemory } from "@/lib/memory/search";
 import { HttpError, errorResponse } from "@/lib/server/http";
 import { requireContext, type RequestContext } from "@/lib/server/context";
 import { parseWhen, stripWhen } from "@/lib/text/dates";
+import { listInbox } from "@/lib/inbox-closer/list";
+import { draftReply } from "@/lib/inbox-closer/draft";
+import { emit } from "@/lib/linked/webhooks";
 
 /**
  * ResolveX as an MCP server (Streamable HTTP, JSON responses).
@@ -56,6 +59,23 @@ const TOOLS = [
     name: "save_memory",
     description: "Save a fact or preference the user explicitly asked to remember.",
     inputSchema: { type: "object", properties: { content: { type: "string" } }, required: ["content"] },
+  },
+  {
+    name: "list_inbox_followups",
+    description: "List the user's open email loops from Inbox Closer: replies they owe and people who owe them a reply, with the person, subject, quote and why it matters.",
+    inputSchema: { type: "object", properties: {} },
+    annotations: { readOnlyHint: true },
+  },
+  {
+    name: "draft_reply",
+    description: "Write a reply draft for one Inbox Closer item (id from list_inbox_followups). The draft waits in ResolveX for the user to review and send; nothing is sent. Uses one AI request from the user's ResolveX plan.",
+    inputSchema: { type: "object", properties: { id: { type: "string" } }, required: ["id"] },
+  },
+  {
+    name: "get_booking_link",
+    description: "Get the user's Booked scheduling link to share when someone wants to set up a meeting.",
+    inputSchema: { type: "object", properties: {} },
+    annotations: { readOnlyHint: true },
   },
 ] as const;
 
@@ -126,6 +146,7 @@ async function callTool(ctx: RequestContext, name: string, args: Record<string, 
         .select("id,title,due_at")
         .single();
       if (error) throw error;
+      await emit(ctx.db, ctx, "task.created", { id: data.id, title: data.title, due_at: data.due_at, source: "ai" });
       return text({ created: data });
     }
     case "create_reminder": {
@@ -150,6 +171,22 @@ async function callTool(ctx: RequestContext, name: string, args: Record<string, 
         .single();
       if (error) throw error;
       return text({ saved: data });
+    }
+    case "list_inbox_followups": {
+      const inbox = await listInbox(ctx, { limit: 60 });
+      if (!inbox.connected) return text("Inbox Closer isn't connected. Tell the user to connect Gmail or Outlook at https://www.getresolvex.com/app/inbox-closer.");
+      return text({ summary: inbox.summary, items: inbox.items });
+    }
+    case "draft_reply": {
+      const { id } = z.object({ id: z.string().uuid() }).parse(args);
+      const action = await draftReply(ctx, id);
+      const payload = (action.payload ?? {}) as { to?: string; subject?: string; body?: string; missing?: string[] };
+      return text({ to: payload.to, subject: payload.subject, body: payload.body, missing: payload.missing ?? [], review_and_send: "https://www.getresolvex.com/app/inbox-closer" });
+    }
+    case "get_booking_link": {
+      const { data } = await ctx.db.from("booking_pages").select("handle,enabled").eq("user_id", ctx.userId).maybeSingle();
+      if (!data?.enabled) return text("The user has no active booking page. They can set one up at https://www.getresolvex.com/app/booked.");
+      return text({ url: `https://www.getresolvex.com/book/${data.handle}` });
     }
     default:
       throw new HttpError(404, `Unknown tool ${name}`, "unknown_tool");
