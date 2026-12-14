@@ -8,9 +8,8 @@ DNS stays on Namecheap BasicDNS. The only additional Namecheap record is:
 
 Vercel's `resolvex` project owns `downloads.getresolvex.com` and provides HTTPS.
 The host-specific redirects in `next.config.ts` send the three installer URLs to
-the latest GitHub release (`releases/latest/download/<file>`); installer bytes do
-not pass through Vercel. The Cloudflare Worker and R2 bucket below are the older
-setup and are no longer in the download path.
+`https://resolvex-downloads.getresolvex.workers.dev`. Cloudflare streams the files
+from the `resolvex-downloads` R2 bucket; installer bytes do not pass through Vercel.
 The downloads subdomain's root redirects to the website's `/download` page.
 
 Production Vercel environment variables:
@@ -25,14 +24,16 @@ Redeploy the website after changing these build-time environment variables.
 
 ## Updating installers
 
-Publish a GitHub release on Prantikc22/resolvex marked latest, with assets named
-exactly `ResolveX-AppleSilicon.dmg`, `ResolveX-Intel.dmg` and `ResolveX-Setup.exe`
-(plus `SHA256SUMS.txt`). Downloads switch to it at once.
-
-Older R2 setup:
-
 Upload the signed release artifacts to R2 with the same three object names shown
-above. Verify their SHA-256 checksums against the release before uploading. The
+above. The bucket is in the Cloudflare account that owns the Worker (not the
+default Wrangler login on this machine), so sign Wrangler in to that account first:
+
+```sh
+npx wrangler r2 object put resolvex-downloads/ResolveX-AppleSilicon.dmg --remote --file <path> --content-type application/x-apple-diskimage
+```
+
+Also publish the same files as the latest GitHub release (`desktop-vX.Y.Z`) for
+the open-source repo. Verify their SHA-256 checksums against the release before uploading. The
 download handler supports HEAD, conditional GET, and single byte ranges for
 resuming downloads. Responses can be cached for five minutes after an update.
 The public handler rejects uploads and serves only these three named objects.
