@@ -17,8 +17,8 @@ const MOMENTS = [
   {
     time: "8:30",
     verb: "Close it",
-    title: "3 replies you owe, drafted",
-    instead: "instead of letting them slip",
+    title: "3 replies you forgot, drafted",
+    instead: "before anyone noticed",
   },
   {
     time: "9:12",
@@ -41,8 +41,8 @@ const MOMENTS = [
   {
     time: "17:45",
     verb: "Get it done",
-    title: "Follow-up sent, reminder set",
-    instead: "instead of remembering to do it",
+    title: "Recap sent, reminder set, call booked",
+    instead: "from one sentence",
   },
 ];
 

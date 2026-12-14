@@ -74,7 +74,7 @@ async function allowance(ctx: RequestContext, trigger: "manual" | "scheduled") {
   if (trigger === "manual" && today.filter((s) => s.trigger === "manual").length >= INBOX_CLOSER.manualScansPerDay)
     throw new HttpError(429, "You've scanned 3 times today. Inbox Closer also scans automatically every morning.", "scan_limit");
   const used = today.reduce((sum, s) => sum + (s.threads ?? 0), 0);
-  const threadBudget = Math.min(INBOX_CLOSER.threadsPerScan, INBOX_CLOSER.threadsPerDay - used);
+  const threadBudget = Math.min(INBOX_CLOSER.threadsPerScan, (ctx.plan === "lifetime" ? INBOX_CLOSER.lifetimeThreadsPerDay : INBOX_CLOSER.threadsPerDay) - used);
   if (threadBudget <= 0) throw new HttpError(429, "Today's scan limit is reached. It resets tomorrow.", "scan_limit");
   return { days: everScanned ? (trigger === "scheduled" ? INBOX_CLOSER.dailyScanDays : INBOX_CLOSER.dailyScanDays + 1) : INBOX_CLOSER.firstScanDays, threadBudget };
 }

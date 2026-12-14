@@ -13,6 +13,10 @@ const ALLOWANCES: [string, string, string, string][] = [
   ["AI requests (rewrites, answers, summaries)", "150 / mo", "3,000 / mo", "1,500 / mo"],
   ["Live meeting help & screen questions", "25 / mo", "600 / mo", "300 / mo"],
   ["Approved actions (email, calendar, Slack…)", "25 / mo", "1,000 / mo", "500 / mo"],
+  ["Inbox Closer: replies you owe, found and drafted", "Weekly, top 3", "Every day", "Every day"],
+  ["Booked: your booking page", "✓", "✓", "✓"],
+  ["Linked: Claude & Cursor (MCP)", "✓", "✓", "✓"],
+  ["Linked: webhooks for Zapier, Make, n8n", "—", "✓", "✓"],
   ["Memory, meetings, iPhone & web", "✓", "✓", "✓"],
 ];
 

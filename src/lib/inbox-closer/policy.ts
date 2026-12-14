@@ -13,6 +13,8 @@ export const INBOX_CLOSER = {
   batchSize: 15,
   /** Hard daily cap on threads classified per user. */
   threadsPerDay: 200,
+  /** Founding Lifetime pays once, so its daily cap is lower (still covers a busy inbox). */
+  lifetimeThreadsPerDay: 120,
   /** Manual "Scan now" per day on paid plans. */
   manualScansPerDay: 3,
   /** Free: one scan a week, full detail for the first few items. */

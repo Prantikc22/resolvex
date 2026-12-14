@@ -87,7 +87,8 @@ export const plans: Record<
     },
     features: [
       "Every Pro capability, for life",
-      "Inbox Closer, Booked and Linked included",
+      "Inbox Closer: daily scans and drafted replies, for life",
+      "Booked booking page and Linked (Claude, Cursor, Zapier)",
       "300 minutes of cloud voice every month",
       "1,500 AI requests every month",
       "Unlimited on-device transcription and Smart Paste",

@@ -79,7 +79,7 @@ export function SiteHeader() {
       onFocus={() => enter(id)}
       onClick={() => setOpen(open === id ? null : id)}
       aria-expanded={open === id}
-      className={cn("relative flex items-center gap-1 rounded-full px-3.5 py-2 text-[14.5px] transition-colors", open === id ? "text-ink" : "text-ink-2 hover:text-ink")}
+      className={cn("relative flex items-center gap-1 rounded-full px-3.5 py-2 text-[14.5px] font-medium transition-colors", open === id ? "text-signal-ink" : "text-ink hover:text-signal-ink")}
     >
       {open === id && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-paper-2" transition={{ type: "spring", stiffness: 500, damping: 38 }} />}
       <span className="relative">{label}</span>
@@ -88,7 +88,7 @@ export function SiteHeader() {
   );
 
   const plain = (href: string, label: string) => (
-    <Link href={href} onMouseEnter={() => setOpen(null)} className="rounded-full px-3.5 py-2 text-[14.5px] text-ink-2 transition-colors hover:text-ink">
+    <Link href={href} onMouseEnter={() => setOpen(null)} className="rounded-full px-3.5 py-2 text-[14.5px] font-medium text-ink transition-colors hover:text-signal-ink">
       {label}
     </Link>
   );

@@ -96,6 +96,7 @@ export function Pillars() {
         <h2 className="display mt-3 max-w-4xl text-[44px] md:text-[80px]">
           Five habits. <span className="serif font-normal italic">One app.</span>
         </h2>
+        <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-ink-2 md:text-[18px]">Each one replaces a tool you&apos;d pay for separately, or a job you do by hand every day. Together they share one memory, so each gets smarter from the others.</p>
       </div>
 
       <div className="mx-auto max-w-[1240px] space-y-28 px-5 pt-12 pb-20 md:px-8 md:pt-16">
@@ -118,10 +119,10 @@ export function Pillars() {
           <PillarHead
             n="02"
             verb="Remember it"
-            title="Every call and note becomes memory you can ask."
+            title="Never take notes again. Never lose a promise."
             body="ResolveX notices your Zoom, Meet or Teams call and offers to record it from your Mac — no bot joins. During the call, it quietly suggests answers when you're asked something. Afterwards, decisions, promises and people are kept with the exact quote and time. Ask anything later and get the answer with its source."
-            stop="taking notes and forgetting promises"
-            get="a searchable record of what was agreed"
+            stop="taking notes and arguing about who said what"
+            get="every decision and promise, with the exact quote"
             href="/features/meeting-notes"
           />
           <div className="mt-12 grid gap-4 lg:grid-cols-[1.05fr_1fr]">
@@ -138,10 +139,10 @@ export function Pillars() {
           <PillarHead
             n="03"
             verb="Get it done"
-            title="Say what needs doing. Approve. Done."
-            body="“Send Dana the recap and remind me to call her Friday.” ResolveX finds the meeting, drafts the email from what was actually said, prepares the reminder, and shows you each step. You approve; it runs once, through your own Gmail, Calendar, Outlook or Slack."
-            stop="chasing your own follow-ups"
-            get="the follow-up sent while it still matters"
+            title="You ask. It does it."
+            body="When you know what needs doing, say it in one sentence: “Send Dana the recap and remind me to call her Friday.” ResolveX finds the meeting, writes the email from what was actually said, sets the reminder and shows you each step. You approve; it runs once, through your own Gmail, Calendar, Outlook or Slack."
+            stop="the busywork after every call"
+            get="the recap sent and the reminder set, from one sentence"
             href="/features/follow-ups"
           />
           <motion.div className="mx-auto mt-12 max-w-3xl" onViewportEnter={() => setActActive(true)} viewport={{ once: true, margin: "-20%" }}>
@@ -154,10 +155,10 @@ export function Pillars() {
             n="04"
             verb="Close it"
             isNew
-            title="Never be the one who forgot to reply."
-            body="Inbox Closer reads your Gmail or Outlook every morning and finds every reply you owe, every promise you made in writing and everyone who went quiet on you. Each one comes with a reply drafted in your voice, using what was said on your calls. One tap sends it in the right thread."
-            stop="letting important threads go cold"
-            get="every open loop, with the reply already written"
+            title="You forgot. It didn't."
+            body="“Get it done” handles what you ask for. Inbox Closer catches what you didn't know was slipping. Every morning it reads your Gmail or Outlook and finds every reply you owe, every “I'll send it Friday” you wrote, and everyone who went quiet on you, each with the reply already written from what was said on your calls. One tap sends it."
+            stop="deals and clients going cold in your inbox"
+            get="a short list of what's slipping, replies already written"
             href="/inbox-closer"
           />
           <Reveal className="mt-12">
@@ -171,9 +172,9 @@ export function Pillars() {
             verb="Book it"
             isNew
             title="“Let's find time” becomes a booked meeting."
-            body="Booked gives you one link with your real free times from Google Calendar or Outlook. Your follow-up drafts include it, guests pick a slot, and the invite with a video link lands on both calendars. And your AI in Claude or Cursor can share it too."
-            stop="the back-and-forth over times"
-            get="meetings booked straight from your follow-ups"
+            body="One link with your real free times from Google Calendar or Outlook. Your follow-up drafts include it automatically, guests pick a slot, and the invite with a video link lands on both calendars. The next meeting is booked before the momentum is gone."
+            stop="five emails to agree on one time"
+            get="the next meeting booked while they're still keen"
             href="/booked"
           />
           <motion.div className="mt-12" onViewportEnter={() => setBookActive(true)} viewport={{ once: true, margin: "-20%" }}>
