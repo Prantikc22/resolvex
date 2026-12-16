@@ -2,7 +2,7 @@ import "server-only";
 import crypto from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { recomputeWorkspacePlan } from "@/lib/billing/plan";
-import { verifyAppsumoSignature } from "@/lib/appsumo-signature";
+import { checkAppsumoSignature } from "@/lib/appsumo-signature";
 
 /**
  * AppSumo licensing (https://docs.licensing.appsumo.com/).
@@ -35,7 +35,11 @@ export function siteOrigin() {
 
 /** Checks X-Appsumo-Timestamp (within 5 minutes) and X-Appsumo-Signature over timestamp + raw body. */
 export function verifyWebhook(raw: Buffer, timestamp: string | null, signature: string | null, now = Date.now()) {
-  return verifyAppsumoSignature(process.env.APPSUMO_PRIVATE_KEY, raw, timestamp, signature, now);
+  const key = process.env.APPSUMO_PRIVATE_KEY?.trim();
+  const reason = checkAppsumoSignature(key, raw, timestamp, signature, now);
+  // Only the reason and the key's length: never the key, the signature or the body.
+  if (reason !== "ok") console.warn("[appsumo] webhook refused:", reason, "key length", key?.length ?? 0);
+  return reason === "ok";
 }
 
 /**

@@ -18,9 +18,21 @@ export function verifyAppsumoSignature(
   signature: string | null,
   now = Date.now(),
 ) {
-  if (!key || !timestamp || !signature || !/^\d+$/.test(timestamp)) return false;
-  if (Math.abs(now - Number(timestamp)) > MAX_SKEW_MS) return false;
-  const given = signature.trim().toLowerCase();
-  if (!/^[0-9a-f]{64}$/.test(given)) return false;
-  return crypto.timingSafeEqual(Buffer.from(appsumoSignature(key, timestamp, raw)), Buffer.from(given));
+  return checkAppsumoSignature(key, raw, timestamp, signature, now) === "ok";
+}
+
+/** Same check, naming why a request was refused. The reason never contains a secret. */
+export function checkAppsumoSignature(
+  key: string | undefined,
+  raw: Buffer,
+  timestamp: string | null,
+  signature: string | null,
+  now = Date.now(),
+) {
+  if (!key) return "no_key";
+  if (!timestamp || !/^\d+$/.test(timestamp)) return "bad_timestamp";
+  if (Math.abs(now - Number(timestamp)) > MAX_SKEW_MS) return "stale_timestamp";
+  const given = (signature ?? "").trim().toLowerCase();
+  if (!/^[0-9a-f]{64}$/.test(given)) return "bad_signature_format";
+  return crypto.timingSafeEqual(Buffer.from(appsumoSignature(key, timestamp, raw)), Buffer.from(given)) ? "ok" : "mismatch";
 }
