@@ -98,6 +98,20 @@ export const plans: Record<
   },
 };
 
+/**
+ * AppSumo lifetime tiers. Buyers get the "lifetime" plan with these monthly
+ * allowances (tier 2 matches Founding Lifetime, tier 3 matches Pro).
+ */
+export const APPSUMO_TIERS: Record<number, { name: string; limits: PlanLimits }> = {
+  1: { name: "Solo", limits: { voice_seconds: 120 * 60, ai_requests: 600, context_requests: 120, actions: 200 } },
+  2: { name: "Plus", limits: { voice_seconds: 300 * 60, ai_requests: 1500, context_requests: 300, actions: 500 } },
+  3: { name: "Pro for life", limits: { voice_seconds: 600 * 60, ai_requests: 3000, context_requests: 600, actions: 1000 } },
+};
+
+export function appsumoTierLimits(tier: number): PlanLimits {
+  return APPSUMO_TIERS[Math.min(3, Math.max(1, Math.round(tier) || 1))].limits;
+}
+
 export const metricLabels: Record<Metric, { label: string; unit: string }> = {
   voice_seconds: { label: "Cloud voice", unit: "min" },
   ai_requests: { label: "AI requests", unit: "requests" },

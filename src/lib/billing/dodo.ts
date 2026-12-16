@@ -5,6 +5,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { dodoConfiguration } from "@/lib/billing/provider";
 import { workspaceStatus } from "@/lib/billing/dodo-status";
 import { HttpError } from "@/lib/server/http";
+import { recomputeWorkspacePlan } from "@/lib/billing/plan";
 
 let instance: DodoPayments | null = null;
 
@@ -47,7 +48,7 @@ export async function grantLifetime(
     currency: payment.currency ?? null,
   });
   if (error && error.code !== "23505") throw error;
-  await admin.from("workspaces").update({ plan: "lifetime" }).eq("id", workspaceId);
+  await recomputeWorkspacePlan(admin, workspaceId);
   return workspaceId;
 }
 
@@ -110,16 +111,7 @@ export async function syncSubscription(admin: SupabaseClient, subscription: Subs
   );
   if (error) throw error;
 
-  // A founding lifetime purchase is never downgraded by a subscription ending.
-  const { count: lifetime } = await admin
-    .from("purchases")
-    .select("id", { count: "exact", head: true })
-    .eq("workspace_id", workspaceId)
-    .eq("kind", "lifetime")
-    .eq("status", "paid");
-  await admin
-    .from("workspaces")
-    .update({ plan: lifetime ? "lifetime" : PRO_STATUSES.has(status) ? "pro" : "free" })
-    .eq("id", workspaceId);
+  // A founding lifetime purchase or an AppSumo license is never downgraded by a subscription ending.
+  await recomputeWorkspacePlan(admin, workspaceId);
   return workspaceId;
 }

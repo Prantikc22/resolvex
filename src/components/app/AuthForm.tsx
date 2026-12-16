@@ -29,7 +29,8 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
     setBusy(true);
     setError(null);
     const supabase = createClient();
-    const redirect = `${window.location.origin}/auth/callback?next=${encodeURIComponent(mode === "signup" ? "/onboarding" : next)}`;
+    const afterSignup = next === "/app" ? "/onboarding" : next;
+    const redirect = `${window.location.origin}/auth/callback?next=${encodeURIComponent(mode === "signup" ? afterSignup : next)}`;
     try {
       if (mode === "signup") {
         const { data, error: err } = await supabase.auth.signUp({
@@ -38,7 +39,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           options: { emailRedirectTo: redirect, data: { full_name: name, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone } },
         });
         if (err) throw err;
-        if (data.session) router.push("/onboarding");
+        if (data.session) router.push(afterSignup);
         else setSent(email);
       } else {
         const { error: err } = await supabase.auth.signInWithPassword({ email, password });
@@ -126,7 +127,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
             <p>New here? <Link href={`/signup${next !== "/app" ? `?next=${encodeURIComponent(next)}` : ""}`} className="text-ink underline">Create an account</Link></p>
           </>
         ) : (
-          <p>Already have an account? <Link href="/login" className="text-ink underline">Sign in</Link></p>
+          <p>Already have an account? <Link href={`/login${next !== "/app" ? `?next=${encodeURIComponent(next)}` : ""}`} className="text-ink underline">Sign in</Link></p>
         )}
       </div>
     </div>

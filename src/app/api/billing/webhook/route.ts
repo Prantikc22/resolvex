@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import type { Subscription } from "dodopayments/resources/subscriptions";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getDodo, grantLifetime, syncSubscription } from "@/lib/billing/dodo";
+import { recomputeWorkspacePlan } from "@/lib/billing/plan";
 import { dodoConfiguration } from "@/lib/billing/provider";
 
 /** Verified Dodo Payments webhooks (Standard Webhooks signature). Idempotent. */
@@ -38,10 +39,7 @@ export async function POST(request: Request) {
       await grantLifetime(admin, { payment_id: payment.payment_id, total_amount: payment.total_amount, currency: payment.currency, metadata: payment.metadata });
     } else if (event.type === "refund.succeeded" && payment.payment_id) {
       const { data: refunded } = await admin.from("purchases").update({ status: "refunded" }).eq("provider_payment_id", payment.payment_id).select("workspace_id").maybeSingle();
-      if (refunded) {
-        const { data: sub } = await admin.from("subscriptions").select("status").eq("workspace_id", refunded.workspace_id).maybeSingle();
-        await admin.from("workspaces").update({ plan: sub && ["active", "trialing", "past_due"].includes(sub.status) ? "pro" : "free" }).eq("id", refunded.workspace_id);
-      }
+      if (refunded) await recomputeWorkspacePlan(admin, refunded.workspace_id);
     } else if (event.type.startsWith("subscription.")) {
       await syncSubscription(admin, event.data as Subscription, { id: webhookId, type: event.type });
     } else if (
