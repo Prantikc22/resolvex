@@ -1,5 +1,7 @@
 # ResolveX
 
+[![As seen on Open Source Alternatives](https://www.opensourcealternatives.to/badge-osa.svg)](https://www.opensourcealternatives.to)
+
 **Speak it. Remember it. Get it done.** A voice-first AI work assistant by Resolutex.
 
 ResolveX turns what you say, hear and promise into finished work: dictation in any app, meeting notes without a bot, memory you can ask, follow-ups that send themselves after you approve, every reply you owe found in your inbox, a booking page from your real calendar, and your memory inside Claude, Cursor, Zapier and n8n.

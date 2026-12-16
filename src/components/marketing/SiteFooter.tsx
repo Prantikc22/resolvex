@@ -38,6 +38,10 @@ export function SiteFooter() {
       </div>
       <div className="mx-auto mt-10 flex max-w-[1240px] flex-col justify-between gap-3 border-t border-night-line px-5 py-6 text-[12px] text-[#8592ab] md:flex-row md:px-8">
         <p>© {new Date().getFullYear()} Resolutex. ResolveX is a product of <a href="https://resolutexhq.com" className="underline decoration-night-line underline-offset-4 hover:text-paper">Resolutex</a>.</p>
+        <a href="https://www.opensourcealternatives.to" className="inline-flex opacity-80 transition-opacity hover:opacity-100">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives" width={189} height={14} className="h-auto w-[189px]" loading="lazy" />
+        </a>
         <p>Mac · Windows · Web · iPhone · Android</p>
       </div>
     </footer>
