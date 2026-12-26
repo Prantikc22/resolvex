@@ -20,7 +20,7 @@ export function BeforeAfterText({ spoken, written }: { spoken: string; written: 
     <div className="grid gap-3 md:grid-cols-2">
       <div className="rounded-[22px] border border-line bg-card p-6">
         <p className="label">What you say</p>
-        <p className="serif mt-3 text-[20px] leading-snug text-muted italic">“{spoken}”</p>
+        <p className="mt-3 text-[20px] leading-snug text-muted">“{spoken}”</p>
       </div>
       <div className="rounded-[22px] border border-ink bg-ink p-6 text-paper">
         <p className="label !text-[#9aa7bd]">What gets typed</p>

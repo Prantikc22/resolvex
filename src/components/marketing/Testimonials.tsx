@@ -56,7 +56,7 @@ function Shell({ children }: { children: React.ReactNode }) {
     <section className="overflow-hidden border-t border-line bg-paper-2 py-24 text-ink md:py-28">
       <div className="mx-auto max-w-[1240px] px-5 md:px-8">
         <p className="label">In their words</p>
-        <h2 className="display mt-4 text-[40px] md:text-[60px]">People who stopped <span className="serif font-normal italic">losing what was said.</span></h2>
+        <h2 className="display mt-4 text-[40px] md:text-[60px]">People who stopped losing what was said.</h2>
       </div>
       {children}
     </section>
@@ -67,7 +67,7 @@ function Card({ t }: { t: Testimonial }) {
   return (
     <figure className={cn("flex w-[320px] shrink-0 flex-col rounded-[24px] border p-6 md:w-[400px]", TONES[t.tone ?? "paper"])}>
       <Quote className="size-5 opacity-40" />
-      <blockquote className="serif mt-4 text-[20px] leading-snug">“{t.quote}”</blockquote>
+      <blockquote className="mt-4 text-[20px] leading-snug">“{t.quote}”</blockquote>
       <figcaption className="mt-auto flex items-center gap-3 pt-6">
         {t.photo ? (
           <Image src={t.photo} alt="" width={40} height={40} className="size-10 rounded-full object-cover" />
@@ -98,7 +98,7 @@ function FoundingNote() {
         >
           <div>
             <p className="label">In their words</p>
-            <p className="serif mt-4 text-[30px] leading-snug italic md:text-[40px]">No paid quotes. No made-up reviews. Just real ones, soon.</p>
+            <p className="mt-4 text-[30px] leading-snug md:text-[40px]">No paid quotes. No made-up reviews. Just real ones, soon.</p>
             <p className="mt-5 max-w-lg text-[15.5px] leading-relaxed text-ink-2">
               ResolveX is new. Early users&apos; notes will appear here with their name, only after they&apos;ve approved the wording.
             </p>

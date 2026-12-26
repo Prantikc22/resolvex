@@ -26,14 +26,14 @@ export const GET = route(async (_request, ctx) => {
     pendingActions: actions.data ?? [],
     stats: { wordsDictatedThisWeek: words, minutesSavedEstimate: Math.round(words / 40 - words / 150) },
     desktopConnected: (devices.count ?? 0) > 0,
-    inboxCloser: inbox
+    inboxCloser: inbox?.paid
       ? {
           connected: inbox.connected.length > 0,
           youOwe: inbox.summary.youOwe,
           owedToYou: inbox.summary.owedToYou,
           overdue: inbox.summary.overdue,
-          locked: inbox.summary.locked,
-          top: inbox.items.filter((i) => !i.locked).slice(0, 3).map((i) => ({ id: i.id, direction: i.direction, name: i.counterpart_name ?? i.counterpart_email, reason: i.reason, subject: i.subject, due_at: i.due_at, last_message_at: i.last_message_at, status: i.status })),
+          locked: 0,
+          top: inbox.items.slice(0, 3).map((i) => ({ id: i.id, direction: i.direction, name: i.counterpart_name ?? i.counterpart_email, reason: i.reason, subject: i.subject, due_at: i.due_at, last_message_at: i.last_message_at, status: i.status })),
         }
       : null,
     booked: booking.data?.enabled ? { url: `https://www.getresolvex.com/book/${booking.data.handle}`, upcoming: upcoming.count ?? 0 } : null,

@@ -175,7 +175,7 @@ function MemoryInner() {
                           {m.origin === "user" && <Badge tone="moss">you added</Badge>}
                         </div>
                         <p className="mt-2 text-[14.5px]">{m.content}</p>
-                        {m.source_quote && <p className="serif mt-1 text-[14px] text-muted italic">“{m.source_quote}”</p>}
+                        {m.source_quote && <p className="mt-1 text-[14px] text-muted">“{m.source_quote}”</p>}
                         {m.source_capture_id && m.captures && (
                           <Link href={`/app/memory/${m.source_capture_id}`} className="mt-1.5 inline-block text-[12px] text-muted underline underline-offset-2 hover:text-ink">
                             from {m.captures.title}

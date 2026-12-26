@@ -34,7 +34,7 @@ export default function ComparePage() {
       <JsonLd data={breadcrumbLd([["Compare", "/compare"]])} />
       <section className="mx-auto max-w-[1240px] px-5 pt-20 pb-12 md:px-8">
         <p className="label">Compare</p>
-        <h1 className="display mt-5 max-w-5xl text-[52px] md:text-[96px]"><SetType text="Four tools, or one?" italic={["one?"]} /></h1>
+        <h1 className="display mt-5 max-w-5xl text-[52px] md:text-[96px]"><SetType text="Four tools, or one?" /></h1>
         <div className="mt-10 max-w-3xl">
           <ShortAnswer
             question="How is ResolveX different from Wispr Flow, Inbox Zero, Granola or Otter?"

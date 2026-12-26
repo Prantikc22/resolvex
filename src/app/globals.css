@@ -4,7 +4,7 @@
  * ResolveX visual system.
  * White and ink, one blue signal colour (the "tally light" — used only for live
  * recording / listening states and the primary call to action), hairline
- * rules, no gradients. Type: Geist for UI, Newsreader italic for voice,
+ * rules, no gradients. Type: Geist for UI, no serif or italic display type,
  * Geist Mono for system labels.
  */
 
@@ -39,7 +39,6 @@
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
-  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
   --font-brand: var(--font-outfit), var(--font-geist-sans), ui-sans-serif, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -76,11 +75,6 @@ body {
   border-radius: 6px;
 }
 
-.serif {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
 
 /* Small metadata: same family as the UI, tabular figures. (No monospace for UI text.) */
 .mono {

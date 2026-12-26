@@ -106,7 +106,7 @@ async function loadInbox() {
   if (!ic) return;
   const total = ic.youOwe + ic.owedToYou;
   $("inboxHead").textContent = !ic.connected
-    ? "How many replies do you owe? Find out free."
+    ? "How many replies do you owe? Find out."
     : total === 0
       ? "Inbox closed. Nobody is waiting on you."
       : `${ic.youOwe} ${ic.youOwe === 1 ? "reply" : "replies"} you owe · ${ic.owedToYou} waiting on others`;

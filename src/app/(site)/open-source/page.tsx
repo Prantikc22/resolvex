@@ -31,7 +31,7 @@ export default function OpenSourcePage() {
       <section className="mx-auto max-w-[1240px] px-5 pt-16 pb-20 md:px-8 md:pt-24">
         <p className="label">Open source · AGPL-3.0</p>
         <h1 className="display mt-6 max-w-5xl text-[52px] md:text-[92px]">
-          <SetType text="All of ResolveX. Yours to run." italic={["Yours", "to", "run."]} />
+          <SetType text="All of ResolveX. Yours to run." />
         </h1>
         <Reveal delay={0.3}>
           <p className="mt-8 max-w-2xl text-[18px] leading-relaxed text-ink-2 md:text-[20px]">Every line that runs getresolvex.com is on GitHub: dictation, meeting memory, follow-ups, Inbox Closer, Booked and Linked, plus the desktop and iPhone apps. Read it, audit it, change it, host it yourself.</p>
@@ -66,7 +66,7 @@ docker compose up -d --build`}</pre>
               <h2 className="mt-6 text-[26px] font-semibold tracking-[-0.03em]">ResolveX Cloud</h2>
               <p className="mt-2 text-[15.5px] text-[#c4cede]">The same app, hosted. For people who&apos;d rather spend the afternoon on their work.</p>
               <ul className="mt-6 space-y-2.5 text-[15px]">
-                {["Ready in a minute, free plan included", "One-click Gmail, Outlook and Calendar", "Signed Mac, Windows, iPhone and Android apps", "Daily inbox scans, backups and updates", "Email support, priority on Pro"].map((t) => (
+                {["Ready in a minute, with a free plan to start", "One-click Gmail, Outlook and Calendar", "Signed Mac, Windows, iPhone and Android apps", "Daily inbox scans on Pro, backups and updates", "Email support, priority on Pro"].map((t) => (
                   <li key={t} className="flex gap-2.5"><Check className="mt-0.5 size-4 shrink-0 text-signal" /> {t}</li>
                 ))}
               </ul>

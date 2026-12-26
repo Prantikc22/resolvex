@@ -140,7 +140,7 @@ function AskInner() {
       <div className="flex-1 py-8">
         {messages.length === 0 && (
           <div className="mx-auto max-w-xl pt-10 text-center">
-            <p className="serif text-[30px] leading-tight italic">What do you need to know, or get done?</p>
+            <p className="text-[28px] leading-tight font-semibold tracking-[-0.03em]">What do you need to know, or get done?</p>
             <p className="mt-3 text-[14.5px] text-muted">Questions are answered from your memory with sources. Requests like “draft a follow-up and remind me Friday” become steps you approve.</p>
             <div className="mt-8 grid gap-2 text-left sm:grid-cols-2">
               {[

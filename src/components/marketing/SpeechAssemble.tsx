@@ -75,7 +75,7 @@ export function SpeechAssemble() {
         <div className="mx-auto w-full max-w-[1240px] px-5 text-center md:px-8">
           <p className="label !text-forest-ink">How it feels</p>
           <h2 className="display mx-auto mt-3 max-w-3xl text-[34px] md:text-[56px]">
-            Say it messy. <span className="serif font-normal italic">Send it clean.</span>
+            Say it messy. Send it clean.
           </h2>
         </div>
 
@@ -148,8 +148,8 @@ function Word({ token, index, target, size, progress, reduce }: { token: Token; 
   }
   return (
     <motion.span className="pointer-events-none absolute top-0 left-0 text-[17px] leading-[1.9] whitespace-nowrap will-change-transform md:text-[20px]" style={{ x, y, rotate, scale, opacity, transformOrigin: "0% 50%" }}>
-      {/* spoken form: grey, italic */}
-      <motion.span className="serif relative text-forest-ink/80 italic" style={{ opacity: saidOpacity }}>
+      {/* spoken form: grey */}
+      <motion.span className="relative text-forest-ink/80" style={{ opacity: saidOpacity }}>
         {token.said}
         {token.filler && <motion.span className="absolute top-1/2 left-[-8%] h-[2px] w-[116%] origin-left rounded-full bg-signal" style={{ scaleX: strike }} />}
       </motion.span>

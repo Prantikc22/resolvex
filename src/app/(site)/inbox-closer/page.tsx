@@ -12,7 +12,7 @@ import { PRICING } from "@/lib/plans";
 import { breadcrumbLd, faqLd, pageMetadata, siteUrl } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-const DESCRIPTION = "Inbox Closer reads your Gmail or Outlook, finds the people still waiting on you, and drafts each reply in your voice. Nothing is sent until you tap Send. Free to start.";
+const DESCRIPTION = "Inbox Closer reads your Gmail or Outlook, finds the people still waiting on you, and drafts each reply in your voice. Nothing is sent until you tap Send. It sorts your inbox and leaves mailing lists too.";
 
 export const metadata: Metadata = pageMetadata({
   title: "Inbox Closer: find every email you forgot to reply to | ResolveX",
@@ -20,18 +20,20 @@ export const metadata: Metadata = pageMetadata({
   description: DESCRIPTION,
   path: "/inbox-closer",
   image: "/inbox-closer/og.jpg",
-  keywords: ["find emails I forgot to reply to", "email follow up app", "AI email assistant Gmail", "AI email assistant Outlook", "Inbox Zero alternative", "Superhuman alternative", "unanswered email tracker", "AI reply drafts"],
+  keywords: ["find emails I forgot to reply to", "email follow up app", "AI email assistant Gmail", "AI email assistant Outlook", "Inbox Zero alternative", "Superhuman alternative", "unanswered email tracker", "AI reply drafts", "bulk unsubscribe Gmail", "sort Gmail inbox into labels"],
 });
 
 const START = "/signup?next=/app/inbox-closer";
+const PRICE = `$${PRICING.proYearly / 12} a month, billed yearly`;
 
 const FAQ = [
   { q: "Does it send emails by itself?", a: "Never. It finds the people waiting and drafts a reply when you ask. You read it, change anything you like, and tap Send. With Gmail you can also save it to your drafts." },
   { q: "What does it keep from my inbox?", a: "For each open loop: the subject, who it's with, and one short quote that explains why it was flagged. Message text is read to decide and to write the draft, then discarded. Disconnect any time and access stops." },
   { q: "Which email accounts work?", a: "Gmail, Google Workspace, Outlook.com and Microsoft 365. You sign in on Google's or Microsoft's own page." },
   { q: "Do I have to switch email apps?", a: "No. Keep using Gmail or Outlook. Inbox Closer sits beside it and shows you only what needs an answer." },
-  { q: "Is Inbox Closer an Inbox Zero alternative?", a: "Yes, if your problem is forgotten replies. Both find replies you owe and draft them. Inbox Zero is also strong at sorting, labelling and bulk unsubscribing, which Inbox Closer doesn't do. Inbox Closer comes with dictation, meeting notes with no bot in the call, and a searchable memory, and it has a free plan." },
-  { q: "What do I get for free?", a: "A scan of your last 7 days, once a week, with the count of every open loop and the top three in full. Pro and Founding Lifetime scan every day and show every loop." },
+  { q: "Is Inbox Closer an Inbox Zero alternative?", a: "Yes. Both find the replies you owe, draft them, sort your inbox into labels and unsubscribe you from lists in bulk. Inbox Zero can also sort new mail by itself with rules you write, block cold email, and has its own email app. Inbox Closer works beside the Gmail or Outlook you already use, and comes with dictation, meeting notes with no bot in the call, and a searchable memory." },
+  { q: "Is Inbox Closer free?", a: `No. It reads your mail and runs AI every day, so it comes with Pro ($${PRICING.proMonthly} a month, or $${PRICING.proYearly / 12} billed yearly) and Founding Lifetime. The free plan has dictation, meeting notes, memory and a booking page, so you can try the rest of ResolveX first.` },
+  { q: "How do sorting and unsubscribing work?", a: "You tap once to see what would change. Then you choose which groups get a label, like Receipts or Newsletters, and which lists to leave. In Gmail you can also move sorted mail out of the inbox. Sorting can be undone, and nothing is ever deleted. Some lists let us unsubscribe you straight away. Many only accept it on their own site or by email, so we open the right page or ask before sending the request." },
   { q: "Will the reply sound like me?", a: "Drafts follow the tone and length of your own earlier messages in the thread. If something is missing, it leaves a clearly marked gap for you to fill in." },
 ];
 
@@ -41,9 +43,9 @@ const VERSUS: [string, string | boolean, string | boolean][] = [
   ["Drafts replies in your voice", true, true],
   ["Meeting notes", "Yes, no bot joins the call", "Paid Plus plan, a bot joins the call"],
   ["Dictation in any app", true, "Not listed"],
-  ["Sorting, labels and bulk unsubscribe", false, true],
-  ["Its own email app", false, true],
-  ["Free plan", true, "7-day trial"],
+  ["Bulk unsubscribe", true, true],
+  ["Sorting and labels", "Yes, you approve each group", "Yes, by automatic rules"],
+  ["Email app", "Keep Gmail or Outlook", "Keep yours, or use theirs"],
   ["Paid price, billed yearly", `$${PRICING.proYearly / 12} a month`, "From $20 a month"],
 ];
 
@@ -80,7 +82,7 @@ export default function InboxCloserPage() {
     <>
       <JsonLd
         data={[
-          { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Inbox Closer by ResolveX", applicationCategory: "BusinessApplication", applicationSubCategory: "AI email assistant", operatingSystem: "Web, macOS, Windows, iOS, Android", url: `${siteUrl}/inbox-closer`, image: `${siteUrl}/inbox-closer/icon.svg`, description: DESCRIPTION, offers: [{ "@type": "Offer", name: "Free", price: "0", priceCurrency: "USD" }, { "@type": "Offer", name: "Pro", price: String(PRICING.proMonthly), priceCurrency: "USD" }] },
+          { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Inbox Closer by ResolveX", applicationCategory: "BusinessApplication", applicationSubCategory: "AI email assistant", operatingSystem: "Web, macOS, Windows, iOS, Android", url: `${siteUrl}/inbox-closer`, image: `${siteUrl}/inbox-closer/icon.svg`, description: DESCRIPTION, offers: [{ "@type": "Offer", name: "Pro", price: String(PRICING.proMonthly), priceCurrency: "USD" }] },
           faqLd(FAQ),
           breadcrumbLd([["Features", "/features"], ["Inbox Closer", "/inbox-closer"]]),
         ]}
@@ -90,20 +92,20 @@ export default function InboxCloserPage() {
       <section className="painted-day relative px-5 pt-14 pb-[330px] text-center text-ink [image-rendering:pixelated] md:pt-20 md:pb-[430px]">
         <InboxCloserIcon className="mx-auto size-[84px] md:size-[104px]" />
         <h1 className="display mx-auto mt-7 max-w-[1080px] text-[50px] leading-[0.98] text-balance sm:text-[76px] lg:text-[108px]">
-          Find every reply you <span className="serif font-normal italic">forgot.</span>
+          Find every reply you forgot.
         </h1>
         <p className="mx-auto mt-7 max-w-[620px] text-[19px] leading-relaxed font-medium text-balance md:text-[22px]">Inbox Closer spots who is still waiting on you in Gmail or Outlook, and writes the reply. You tap Send.</p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <Link href={START} className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-7 py-4 text-[17px] font-medium text-white transition-transform hover:-translate-y-0.5">Check my inbox free <ArrowRight className="size-4" /></Link>
+          <Link href={START} className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-7 py-4 text-[17px] font-medium text-white transition-transform hover:-translate-y-0.5">Get Inbox Closer <ArrowRight className="size-4" /></Link>
           <Link href="#try" className="rounded-full bg-white px-7 py-4 text-[17px] font-medium transition-transform hover:-translate-y-0.5">Try the demo</Link>
         </div>
-        <p className="mt-5 text-[15px] font-medium">No card. Nothing is sent without you.</p>
+        <p className="mt-5 text-[15px] font-medium">{PRICE}, with everything in ResolveX Pro. Nothing is sent without you.</p>
       </section>
 
       <section id="try" className="scroll-mt-16 py-20 md:py-28">
         <div className="mx-auto max-w-[1240px] px-5 md:px-8">
           <Tag>Try it here</Tag>
-          <h2 className={H2}>A messy inbox, <span className="serif font-normal italic">closed.</span></h2>
+          <h2 className={H2}>A messy inbox, closed.</h2>
         </div>
         <div className="mt-4"><InboxCloserPlay /></div>
       </section>
@@ -111,7 +113,7 @@ export default function InboxCloserPage() {
       <section id="how" className="scroll-mt-16 bg-stone py-20 md:py-28">
         <div className="mx-auto max-w-[1240px] px-5 md:px-8">
           <Tag>What it catches</Tag>
-          <h2 className={H2}>The emails that <span className="serif font-normal italic">cost you.</span></h2>
+          <h2 className={H2}>The emails that cost you.</h2>
           <div className="mt-12 grid gap-4 md:grid-cols-6">
             <Card wide tag="Promises" title="The things you said you’d do" body="“I’ll send it Friday” becomes a deadline. If Friday passes, it goes to the top of your list.">
               <div className={PANEL}>
@@ -132,7 +134,7 @@ export default function InboxCloserPage() {
                 <p className="ml-6 flex gap-2.5 rounded-[16px] bg-white p-3.5 text-[15px] leading-snug shadow-[0_18px_30px_-20px_rgba(6,20,60,0.8)]"><Mail className="mt-0.5 size-4 shrink-0 text-signal" /> “Hi Dana, it’s three seats, with onboarding included.”</p>
               </div>
             </Card>
-            <Card tag="Noise" title="It skips the rest" body="Newsletters, receipts and alerts never make the list. Wrong pick? Dismiss it.">
+            <Card tag="Noise" title="It clears the rest" body="Sort receipts and newsletters into labels. Leave the lists you never read, many at a time.">
               <div className="w-full max-w-[300px] space-y-2">
                 {["Weekly newsletter", "Your receipt", "40% off today"].map((t) => <p key={t} className="rounded-[13px] bg-[#e6eefa] px-4 py-2.5 text-[15px] text-ink-2 line-through">{t}</p>)}
                 <p className="flex items-center justify-between rounded-[13px] bg-white px-4 py-3 text-[16px] font-semibold shadow-[0_18px_30px_-20px_rgba(6,20,60,0.8)]">Dana needs pricing <Check className="size-5 text-signal" strokeWidth={3} /></p>
@@ -167,8 +169,8 @@ export default function InboxCloserPage() {
       <section className="py-20 md:py-28">
         <div className="mx-auto max-w-[1000px] px-5 md:px-8">
           <Tag>Compared</Tag>
-          <h2 className={H2}>Inbox Closer or <span className="serif font-normal italic">Inbox Zero?</span></h2>
-          <p className="mt-5 max-w-[640px] text-[18px] leading-relaxed text-ink-2">Want a tidier inbox? Inbox Zero is very good at that. Want to stop dropping people, in email and after calls? That’s us.</p>
+          <h2 className={H2}>Inbox Closer or Inbox Zero?</h2>
+          <p className="mt-5 max-w-[640px] text-[18px] leading-relaxed text-ink-2">Both clean up your inbox. Only one also takes your meeting notes without a bot and types for you in every app, for less.</p>
           <div className="relative mt-10 overflow-hidden rounded-[22px] shadow-[0_0_0_1px_var(--color-line)]">
             <table className="w-full text-left text-[14px] sm:text-[16px]">
               <thead><tr className="border-b border-line"><th className="px-3 py-4 sm:px-5"><span className="sr-only">Feature</span></th><th className="px-3 py-4 sm:px-5 font-semibold"><span className="flex items-center gap-2"><InboxCloserIcon className="hidden size-7 sm:block" /> Inbox Closer</span></th><th className="px-3 py-4 sm:px-5 font-semibold">Inbox Zero</th></tr></thead>
@@ -203,10 +205,10 @@ export default function InboxCloserPage() {
 
       <section id="price" className="scroll-mt-16 py-20 md:py-28">
         <div className="mx-auto max-w-[940px] px-5 md:px-8">
-          <div className="text-center"><Tag>Price</Tag><h2 className={H2}>Your first scan <span className="serif font-normal italic">is free.</span></h2></div>
+          <div className="text-center"><Tag>Price</Tag><h2 className={H2}>One price. The whole app.</h2></div>
           <div className="mt-12 grid gap-4 md:grid-cols-2">
-            <Plan name="Free" price="$0" per="no card" items={["A scan every 7 days", "Counts every open loop", "Top 3 in full, with drafts", "Gmail or Outlook"]} href={START} cta="Check my inbox free" />
-            <Plan dark name="ResolveX Pro" price={`$${PRICING.proMonthly}`} per={`a month, or $${PRICING.proYearly / 12} billed yearly`} items={["A scan every day", "Every loop, in full", "Drafts and nudges for all of them", "Plus dictation, meeting notes, memory and booking"]} href="/pricing" cta="See Pro" />
+            <Plan dark name="ResolveX Pro" price={`$${PRICING.proYearly / 12}`} per={`a month billed yearly, or $${PRICING.proMonthly} monthly`} items={["A scan every morning", "Drafts and nudges for every open loop", "Sorting, labels and bulk unsubscribe", "Plus dictation, meeting notes, memory and booking"]} href="/signup?next=/app/billing" cta="Get Pro" />
+            <Plan name="Founding Lifetime" price={`$${PRICING.lifetime}`} per="once, not a subscription" items={["Inbox Closer, for life", "1,500 AI requests every month", "300 cloud voice minutes every month", "Everything else in Pro"]} href="/pricing" cta="See Lifetime" />
           </div>
         </div>
       </section>
@@ -220,8 +222,8 @@ export default function InboxCloserPage() {
 
       {/* Evening: the flag is down. */}
       <section className="painted-night px-5 pt-24 pb-[320px] text-center text-white [image-rendering:pixelated] md:pt-32 md:pb-[380px]">
-        <h2 className="display mx-auto max-w-[900px] text-[48px] leading-[1] text-balance md:text-[92px]">Close your inbox. <span className="serif font-normal italic">Close your laptop.</span></h2>
-        <Link href={START} className="mt-10 inline-flex items-center gap-2 rounded-full bg-white px-7 py-4 text-[17px] font-medium text-ink transition-transform hover:-translate-y-0.5">Check my inbox free <ArrowRight className="size-4" /></Link>
+        <h2 className="display mx-auto max-w-[900px] text-[48px] leading-[1] text-balance md:text-[92px]">Close your inbox. Close your laptop.</h2>
+        <Link href={START} className="mt-10 inline-flex items-center gap-2 rounded-full bg-white px-7 py-4 text-[17px] font-medium text-ink transition-transform hover:-translate-y-0.5">Get Inbox Closer <ArrowRight className="size-4" /></Link>
       </section>
     </>
   );

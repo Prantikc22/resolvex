@@ -3,7 +3,7 @@ export const homeFaqs = [
   { q: "What is ResolveX, in one sentence?", a: "An app that types what you say, remembers your meetings, and finds the emails you still need to answer." },
   { q: "Does a bot join my meetings?", a: "No. ResolveX records from your own device, in Zoom, Google Meet, Teams or in person. You start it yourself, and it reminds you to tell the other people." },
   { q: "Will it send emails without asking me?", a: "Never. It writes the draft. You read it, change it if you like, and press Send." },
-  { q: "What do I get for free?", a: "Dictation, meeting notes, searchable memory, a weekly inbox check and a booking page, with monthly limits. No card needed. Pro raises the limits and checks your inbox every day." },
+  { q: "What do I get for free?", a: "Dictation, meeting notes, searchable memory and a booking page, with monthly limits. No card needed. Pro raises the limits and adds Inbox Closer, which checks your inbox every day." },
   { q: "Which devices does it work on?", a: "Mac, Windows, iPhone, Android and the web, all with one account and one memory. Dictation into any app is on Mac and Windows." },
   { q: "Is my data private?", a: "Your data is encrypted, never used by us to train AI, and you can export or delete it at any time. Some AI features use cloud providers. Dictation can also run fully on your own computer." },
   { q: "Does it replace Wispr Flow, Granola or Inbox Zero?", a: "For many people, yes: it covers dictation, meeting notes and forgotten replies in one app. If you need just one of those at its most advanced, our comparison pages say honestly when the other tool is the better pick." },

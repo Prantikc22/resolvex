@@ -55,7 +55,7 @@ export function Chapters() {
                 <motion.div key={index} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
                   <p className="mt-8 flex items-baseline gap-3">
                     <span className="mono text-[12px] text-muted">{CHAPTERS[index].n}</span>
-                    <span className="serif text-[28px] italic">{CHAPTERS[index].verb}</span>
+                    <span className="text-[28px]">{CHAPTERS[index].verb}</span>
                   </p>
                   <h3 className="display mt-3 text-[46px]">{CHAPTERS[index].title}</h3>
                   <p className="mt-6 max-w-md text-[17px] leading-relaxed text-ink-2">{CHAPTERS[index].body}</p>
@@ -106,7 +106,7 @@ function MobileChapter({ chapter, index }: { chapter: (typeof CHAPTERS)[number];
     <motion.div onViewportEnter={() => setActive(true)} viewport={{ once: true, margin: "-30%" }} className="mx-auto max-w-2xl">
       <p className="flex items-baseline gap-3">
         <span className="mono text-[12px] text-muted">{chapter.n}</span>
-        <span className="serif text-[24px] italic">{chapter.verb}</span>
+        <span className="text-[24px]">{chapter.verb}</span>
       </p>
       <h3 className="display mt-2 text-[34px]">{chapter.title}</h3>
       <p className="mt-4 text-[16px] leading-relaxed text-ink-2">{chapter.body}</p>

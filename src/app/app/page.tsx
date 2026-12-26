@@ -66,7 +66,7 @@ export default function TodayPage() {
         <p className="text-[13px] font-medium text-white/75">{new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "long", month: "long", day: "numeric" }).format(new Date())}</p>
         <h1 className="mt-1.5 text-[34px] font-semibold tracking-[-0.04em] md:text-[44px]">
           {greeting(tz)}
-          {me?.user.name ? <span className="serif font-normal italic">, {me.user.name.split(" ")[0]}</span> : ""}.
+          {me?.user.name ? `, ${me.user.name.split(" ")[0]}` : ""}.
         </h1>
         {data && (
           <p className="mt-1 text-[14.5px] text-white/85">
@@ -143,7 +143,7 @@ export default function TodayPage() {
                     : `${data.inboxCloser.youOwe} ${data.inboxCloser.youOwe === 1 ? "reply" : "replies"} you owe · ${data.inboxCloser.owedToYou} waiting on others`}
                 </p>
               ) : (
-                <p className="mt-1.5 text-[20px] font-semibold tracking-[-0.03em]">How many replies do you owe? <span className="serif font-normal italic text-signal-ink">Find out free.</span></p>
+                <p className="mt-1.5 text-[20px] font-semibold tracking-[-0.03em]">How many replies do you owe? <span className="text-signal-ink">Find out.</span></p>
               )}
             </div>
             <ArrowUpRight className="size-5 shrink-0 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink" />

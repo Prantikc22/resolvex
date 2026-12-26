@@ -17,13 +17,12 @@ export const INBOX_CLOSER = {
   lifetimeThreadsPerDay: 120,
   /** Manual "Scan now" per day on paid plans. */
   manualScansPerDay: 3,
-  /** Free: one scan a week, full detail for the first few items. */
-  freeScanEveryDays: 7,
-  freeVisibleItems: 3,
+  /** Sorting and unsubscribe: emails looked at, and senders listed, per check. */
+  tidyMessages: 200,
+  tidySenders: 40,
   /** How far back to look. */
   firstScanDays: 14,
   dailyScanDays: 3,
-  freeScanDays: 7,
   /** "Waiting on them" only after this long without a reply. */
   waitingAfterHours: 48,
 } as const;

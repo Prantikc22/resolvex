@@ -86,7 +86,7 @@ function Editor({ data, reload }: { data: Data; reload: () => Promise<void> | vo
 
   return (
     <div>
-      <PageHeader eyebrow="Booked" title={<>Let people book you, <span className="serif font-normal italic">without the back-and-forth.</span></>}>
+      <PageHeader eyebrow="Booked" title={<>Let people book you, without the back-and-forth.</>}>
         <p className="mt-2 max-w-2xl text-[15px] text-ink-2">One link with your real free times from your calendar. When someone picks a slot, the invite with a video link lands on both calendars.</p>
       </PageHeader>
 

@@ -394,7 +394,7 @@ function LiveHelp({ captureId }: { captureId: string }) {
         {coach && (
           <motion.div key={coach.question} initial={{ opacity: 0, y: 12, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0 }} transition={{ type: "spring", stiffness: 300, damping: 28 }} className="rounded-2xl border border-signal bg-card p-4">
             <p className="text-[12.5px] text-signal-ink">They asked</p>
-            <p className="serif mt-0.5 text-[17px] italic">“{coach.question}”</p>
+            <p className="mt-0.5 text-[17px]">“{coach.question}”</p>
             <p className="mt-3 text-[12.5px] text-muted">You could say</p>
             <ul className="mt-1 space-y-1.5">
               {coach.suggestions.map((s) => (
@@ -425,7 +425,7 @@ function LiveHelp({ captureId }: { captureId: string }) {
         </div>
         {answer && (
           <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mt-4 border-t border-night-line pt-3 text-[14px] leading-relaxed whitespace-pre-wrap text-[#e6ecf5]">
-            <p className="serif mb-1 text-[15px] text-paper italic">{answer.q}</p>
+            <p className="mb-1 text-[15px] text-paper">{answer.q}</p>
             {answer.text}
           </motion.div>
         )}

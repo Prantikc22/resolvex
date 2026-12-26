@@ -44,7 +44,7 @@ export const guides: Guide[] = [
       { heading: "In Outlook", steps: ["Open your inbox and filter to messages sent to you.", "Look for messages without the small reply arrow, which marks the ones you've answered.", "Search Sent Items for “I'll send” and “get back to you”.", "Flag the ones still open so they show up in your tasks."] },
       { heading: "Why they slip through", body: "Most forgotten emails were read. You opened one between meetings, meant to answer later, and it stopped looking new. Unread counts can't show you those." },
     ],
-    withResolveX: "Inbox Closer checks your Gmail or Outlook for unanswered questions, promises you made and people who went quiet. It drafts each reply when you tap, and sends only when you say so. The free plan scans once a week.",
+    withResolveX: "Inbox Closer checks your Gmail or Outlook for unanswered questions, promises you made and people who went quiet. It drafts each reply when you tap, and sends only when you say so. It is part of ResolveX Pro.",
     related: [{ label: "Inbox Closer", href: "/inbox-closer" }, { label: "vs Inbox Zero", href: "/compare/inbox-zero" }, { label: "Follow-up email after a meeting", href: "/guides/draft-follow-up-email-after-meeting" }],
     keywords: ["find emails I haven't replied to", "unanswered emails Gmail", "emails I forgot to reply to", "find unanswered emails Outlook"],
   },

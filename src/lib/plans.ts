@@ -30,7 +30,7 @@ export const plans: Record<
     id: "free",
     name: "Free",
     priceUsd: 0,
-    tagline: "Everything, in small portions. No card required.",
+    tagline: "Dictation, meetings and memory. No card required.",
     limits: {
       voice_seconds: 60 * 60,
       ai_requests: 150,
@@ -40,7 +40,6 @@ export const plans: Record<
     features: [
       "Unlimited on-device transcription",
       "60 minutes of cloud voice a month",
-      "Inbox Closer: a weekly scan, top 3 loops drafted",
       "Booked: your own booking page",
       "150 AI requests a month",
       "25 screen-context questions",
@@ -64,7 +63,7 @@ export const plans: Record<
       "600 minutes of cloud voice a month",
       "Cross-app dictation with all writing modes",
       "AI meeting notes, decisions and action items",
-      "Inbox Closer: every reply you owe, found and drafted daily",
+      "Inbox Closer: replies you owe, found daily and drafted, plus sorting and bulk unsubscribe",
       "Booked: your own booking page with real free slots",
       "Linked: your memory in Claude, Cursor, Zapier and Make",
       "Persistent, source-linked memory",
@@ -87,7 +86,7 @@ export const plans: Record<
     },
     features: [
       "Every Pro capability, for life",
-      "Inbox Closer: daily scans and drafted replies, for life",
+      "Inbox Closer: daily scans, drafted replies, sorting and unsubscribe",
       "Booked booking page and Linked (Claude, Cursor, Zapier)",
       "300 minutes of cloud voice every month",
       "1,500 AI requests every month",

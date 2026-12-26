@@ -5,7 +5,7 @@ import { HttpError } from "@/lib/server/http";
 import type { RequestContext } from "@/lib/server/context";
 import { consume, recordCost, refund } from "@/lib/server/usage";
 import { threadMessages, type MailProvider } from "@/lib/inbox-closer/mail";
-import { INBOX_CLOSER, isPaid } from "@/lib/inbox-closer/policy";
+import { requireInboxCloser } from "@/lib/inbox-closer/gate";
 
 const SYSTEM = `You write email replies for a busy professional, in their own voice.
 If the user is the one waiting (they asked something and got no answer), write a short, friendly nudge that makes replying easy. Otherwise answer what was asked or deliver what was promised.
@@ -16,6 +16,7 @@ No subject line, no signature block beyond a simple first-name sign-off if the u
 Return JSON: {"body":"...","missing":["..."]}`;
 
 export async function draftReply(ctx: RequestContext, itemId: string) {
+  requireInboxCloser(ctx.plan);
   const { data: item } = await ctx.db
     .from("inbox_items")
     .select("*")
@@ -28,17 +29,6 @@ export async function draftReply(ctx: RequestContext, itemId: string) {
   if (item.action_id) {
     const { data: existing } = await ctx.db.from("actions").select("*").eq("id", item.action_id).maybeSingle();
     if (existing && ["proposed", "failed"].includes(existing.status)) return existing;
-  }
-  if (!isPaid(ctx.plan)) {
-    const { data: visible } = await ctx.db
-      .from("inbox_items")
-      .select("id")
-      .eq("user_id", ctx.userId)
-      .in("status", ["open", "drafted"])
-      .order("last_message_at", { ascending: false })
-      .limit(INBOX_CLOSER.freeVisibleItems);
-    if (!(visible ?? []).some((v) => v.id === itemId))
-      throw new HttpError(402, "Upgrade to Pro to draft replies for every thread.", "upgrade_required", { upgrade: true });
   }
 
   const { data: integration } = await ctx.db

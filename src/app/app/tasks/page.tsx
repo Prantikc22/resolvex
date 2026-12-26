@@ -156,7 +156,7 @@ function TasksInner() {
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <p className="text-[14.5px]">{t.title}</p>
-                    {t.source_quote && <p className="serif mt-1 text-[14px] text-muted italic">“{t.source_quote}”</p>}
+                    {t.source_quote && <p className="mt-1 text-[14px] text-muted">“{t.source_quote}”</p>}
                     <p className="mt-1 text-[12px] text-muted">
                       {t.captures && t.source_capture_id ? <Link href={`/app/memory/${t.source_capture_id}`} className="hover:underline">{t.captures.title}</Link> : null}
                       {t.due_at ? ` · due ${formatWhen(t.due_at, tz, t.due_has_time)}` : ""}
@@ -205,7 +205,7 @@ function TasksInner() {
           {plans.data?.plans.map((p) => (
             <section key={p.id} id={`plan-${p.id}`} className={cn(params.get("plan") === p.id && "rounded-3xl ring-2 ring-signal ring-offset-4 ring-offset-paper")}>
               <div className="mb-2 flex items-baseline justify-between gap-4">
-                <p className="serif text-[18px] italic">“{p.instruction}”</p>
+                <p className="text-[18px]">“{p.instruction}”</p>
                 <span className="shrink-0 text-[12px] text-muted">{relativeTime(p.created_at)}</span>
               </div>
               <PlanCard planId={p.id} initial={p} />

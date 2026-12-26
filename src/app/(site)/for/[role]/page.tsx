@@ -29,7 +29,7 @@ export default async function RolePage({ params }: Props) {
       <JsonLd data={[faqLd(faq), breadcrumbLd([["For", "/features"], [r.name, `/for/${r.slug}`]])]} />
       <section className="mx-auto max-w-[1240px] px-5 pt-20 pb-16 md:px-8">
         <p className="label">ResolveX for {r.name}</p>
-        <h1 className="display mt-5 max-w-5xl text-[52px] md:text-[104px]"><SetType text={r.title} italic={r.italic} /></h1>
+        <h1 className="display mt-5 max-w-5xl text-[52px] md:text-[104px]"><SetType text={r.title} /></h1>
         <Reveal delay={0.3}>
           <p className="mt-8 max-w-2xl text-[19px] leading-relaxed text-ink-2">{r.description}</p>
           <Link href="/signup" className="mt-10 inline-block rounded-full bg-signal px-7 py-4 text-[16px] font-medium text-white transition-transform hover:-translate-y-0.5">Start free — no card</Link>
@@ -42,7 +42,7 @@ export default async function RolePage({ params }: Props) {
             {r.pains.map(([pain, fix], i) => (
               <Reveal key={pain} delay={i * 0.06}>
                 <li className="grid gap-4 border-b border-line py-8 md:grid-cols-[1fr_1fr]">
-                  <p className="serif text-[30px] leading-tight italic">{pain}</p>
+                  <p className="text-[28px] leading-tight font-semibold tracking-[-0.03em]">{pain}</p>
                   <p className="text-[16px] leading-relaxed text-ink-2">{fix}</p>
                 </li>
               </Reveal>
@@ -56,7 +56,7 @@ export default async function RolePage({ params }: Props) {
           <div className="mt-8 grid gap-3 md:grid-cols-3">
             {r.workflows.map((w, i) => (
               <Reveal key={w.say} delay={i * 0.08} className="rounded-2xl border border-night-line p-6">
-                <p className="serif text-[21px] leading-snug italic">“{w.say}”</p>
+                <p className="text-[21px] leading-snug">“{w.say}”</p>
                 <p className="mt-5 border-t border-night-line pt-4 text-[14.5px] text-[#9aa7bd]">{w.result}</p>
               </Reveal>
             ))}

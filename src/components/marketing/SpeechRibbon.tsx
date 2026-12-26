@@ -57,7 +57,7 @@ export function SpeechRibbon() {
         <text ref={measureIn} className="fill-transparent text-[22px]" x="-9999" y="-9999">{MESSY}</text>
         <text ref={measureOut} className="fill-transparent text-[22px] font-medium" x="-9999" y="-9999">{CLEAN}</text>
 
-        <text className="fill-[#8592ab] text-[22px] italic">
+        <text className="fill-[#8592ab] text-[22px]">
           <textPath ref={inRef} href="#rx-in" startOffset="0">{MESSY.repeat(3)}</textPath>
         </text>
 
@@ -118,7 +118,7 @@ export function SpeechBand() {
       <div className="mx-auto max-w-[1240px] px-5 text-center md:px-8">
         <p className="label">How it feels</p>
         <h2 className="display mx-auto mt-4 max-w-3xl text-[36px] md:text-[56px]">
-          Talk like you think. <span className="serif font-normal italic">Send what you mean.</span>
+          Talk like you think. Send what you mean.
         </h2>
       </div>
       <div className="mt-6 md:mt-2">

@@ -19,7 +19,7 @@ export function Reveal({ children, delay = 0, className, y = 24 }: { children: R
 }
 
 /** Headline that rises word by word, with a mask, like type being set. */
-export function SetType({ text, className, delay = 0, italic = [] as string[] }: { text: string; className?: string; delay?: number; italic?: string[] }) {
+export function SetType({ text, className, delay = 0 }: { text: string; className?: string; delay?: number }) {
   const reduce = useReducedMotion();
   const words = text.split(" ");
   return (
@@ -27,7 +27,7 @@ export function SetType({ text, className, delay = 0, italic = [] as string[] }:
       {words.map((word, i) => (
         <span key={`${word}-${i}`} className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom" aria-hidden="true">
           <motion.span
-            className={`inline-block ${italic.includes(word.replace(/[.,]/g, "")) ? "serif italic font-normal tracking-[-0.02em]" : ""}`}
+            className="inline-block"
             initial={reduce ? false : { y: "105%" }}
             whileInView={{ y: "0%" }}
             viewport={{ once: true }}

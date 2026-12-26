@@ -63,7 +63,7 @@ export default function OnboardingPage() {
             {step === 0 && (
               <>
                 <p className="label">Step 1 of 4</p>
-                <h1 className="display mt-3 text-[48px] md:text-[64px]">Hi<span className="serif font-normal italic">{name ? `, ${name.split(" ")[0]}` : ""}</span>.</h1>
+                <h1 className="display mt-3 text-[48px] md:text-[64px]">Hi{name ? `, ${name.split(" ")[0]}` : ""}.</h1>
                 <p className="mt-4 max-w-lg text-[17px] text-ink-2">Two minutes to set up. First, what should ResolveX call you?</p>
                 <div className="mt-8 max-w-md space-y-3">
                   <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" autoFocus />
@@ -176,7 +176,7 @@ function TryIt({ mode }: { mode: string }) {
     <>
       <p className="label">Step 3 of 4</p>
       <h1 className="display mt-3 text-[44px] md:text-[56px]">Say something.</h1>
-      <p className="mt-4 max-w-lg text-[17px] text-ink-2">Try: <span className="serif text-[19px] italic">“um, remind the team the review moves to Thursday — scratch that, Friday — new paragraph thanks everyone”</span></p>
+      <p className="mt-4 max-w-lg text-[17px] text-ink-2">Try: <span className="text-[19px]">“um, remind the team the review moves to Thursday — scratch that, Friday — new paragraph thanks everyone”</span></p>
       <div className="mt-10 flex flex-col items-center rounded-3xl border border-line bg-card px-6 py-10">
         <button
           onClick={state === "listening" ? stop : start}

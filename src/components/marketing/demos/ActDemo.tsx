@@ -33,7 +33,7 @@ export function ActDemo({ active }: { active: boolean }) {
     <div className="flex h-full flex-col gap-3">
       <div className="rounded-2xl border border-ink bg-ink px-5 py-4 text-paper">
         <p className="label !text-[#8592ab]">You said</p>
-        <p className="serif mt-1.5 text-[19px] leading-snug italic">“Summarise today&apos;s Northwind call, draft a follow-up to Dana and remind me to call her Friday.”</p>
+        <p className="mt-1.5 text-[19px] leading-snug">“Summarise today&apos;s Northwind call, draft a follow-up to Dana and remind me to call her Friday.”</p>
       </div>
       <div className="rounded-2xl border border-line bg-card">
         <div className="flex items-center justify-between border-b border-line-2 px-5 py-3">

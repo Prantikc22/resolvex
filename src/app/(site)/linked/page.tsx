@@ -48,7 +48,7 @@ export default function LinkedPage() {
       <section className="mx-auto max-w-[1240px] px-5 pt-16 pb-20 md:px-8 md:pt-24">
         <p className="label flex items-center gap-2"><span className="rounded-full bg-signal px-2 py-0.5 text-[11px] font-medium tracking-normal text-white normal-case">New</span> Linked</p>
         <h1 className="display mt-6 max-w-5xl text-[52px] md:text-[92px]">
-          <SetType text="Your memory, in every tool you use." italic={["every", "tool", "you", "use."]} />
+          <SetType text="Your memory, in every tool you use." />
         </h1>
         <Reveal delay={0.3}>
           <p className="mt-8 max-w-2xl text-[18px] leading-relaxed text-ink-2 md:text-[20px]">Ask Claude what you agreed last Tuesday. Pull a decision into Cursor without leaving your code. Let Zapier act the moment a promise is made. ResolveX remembers; Linked puts that memory wherever you work.</p>
@@ -71,7 +71,7 @@ export default function LinkedPage() {
           <div>
             <p className="label !text-[#9aa7bd]">Inside your AI</p>
             <h2 className="display mt-4 text-[40px] md:text-[60px]">
-              <SetType text="Your AI finally knows what happened." italic={["what", "happened."]} />
+              <SetType text="Your AI finally knows what happened." />
             </h2>
             <Reveal delay={0.2}>
               <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-[#c4cede]">Claude and Cursor are brilliant, but they weren&apos;t in your meetings and they can&apos;t see your inbox. Linked gives them your source-linked memory, the replies you owe and your booking link, through MCP. Answers come with the meeting and timestamp they came from.</p>
@@ -105,7 +105,7 @@ export default function LinkedPage() {
           <div>
             <p className="label">Automations</p>
             <h2 className="display mt-4 text-[40px] md:text-[60px]">
-              <SetType text="The call ends. Your systems already know." italic={["already", "know."]} />
+              <SetType text="The call ends. Your systems already know." />
             </h2>
             <Reveal delay={0.2}>
               <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-ink-2">Decisions go to your CRM, promises become tickets, a new booking pings your team. Signed webhooks fire the moment ResolveX captures something, into Zapier, Make, n8n or your own server. And any HTTP step can add tasks and reminders back.</p>
@@ -132,7 +132,7 @@ export default function LinkedPage() {
         </div>
       </section>
 
-      <WorksWithColumn focus="linked" title="Plugs into the tools you already pay for." italic={["already", "pay", "for."]} />
+      <WorksWithColumn focus="linked" title="Plugs into the tools you already pay for." />
 
       <section className="border-t border-line">
         <div className="mx-auto max-w-[900px] px-5 py-24 md:px-8">

@@ -45,7 +45,7 @@ export default async function CompareDetail({ params }: Props) {
       <section className="mx-auto max-w-[1240px] px-5 pt-20 pb-12 md:px-8">
         <Link href="/compare" className="label hover:text-ink">← All comparisons</Link>
         <h1 className="display mt-5 max-w-5xl text-[52px] md:text-[96px]">
-          <SetType text={`ResolveX vs ${c.name}`} italic={["vs"]} />
+          <SetType text={`ResolveX vs ${c.name}`} />
         </h1>
         <div className="mt-10 max-w-3xl">
           <ShortAnswer question={`What's the difference between ResolveX and ${c.name}?`} answer={c.shortAnswer} updated={REVIEWED} />
@@ -78,11 +78,11 @@ export default async function CompareDetail({ params }: Props) {
         <div className="mx-auto grid max-w-[1240px] gap-px overflow-hidden px-5 py-20 md:grid-cols-2 md:px-8">
           <div className="border-t border-ink pt-6 md:pr-10">
             <p className="label">Choose {c.name} if</p>
-            <p className="serif mt-3 text-[28px] leading-snug italic">…{c.chooseThem}</p>
+            <p className="mt-3 text-[24px] leading-snug font-medium tracking-[-0.025em]">…{c.chooseThem}</p>
           </div>
           <div className="border-t border-ink pt-6 md:pl-10">
             <p className="label">Choose ResolveX if</p>
-            <p className="serif mt-3 text-[28px] leading-snug italic">…{c.chooseUs}</p>
+            <p className="mt-3 text-[24px] leading-snug font-medium tracking-[-0.025em]">…{c.chooseUs}</p>
           </div>
         </div>
       </section>

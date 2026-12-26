@@ -34,7 +34,7 @@ export default function BookedPage() {
       <section className="mx-auto max-w-[1240px] px-5 pt-16 pb-20 md:px-8 md:pt-24">
         <p className="label flex items-center gap-2"><span className="rounded-full bg-signal px-2 py-0.5 text-[11px] font-medium tracking-normal text-white normal-case">New</span> Booked · free on every plan</p>
         <h1 className="display mt-6 max-w-5xl text-[48px] md:text-[76px] xl:text-[88px]">
-          <SetType text="“Let's find time” becomes a booked meeting." italic={["booked", "meeting."]} />
+          <SetType text="“Let's find time” becomes a booked meeting." />
         </h1>
         <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:items-start">
           <Reveal delay={0.3}>
@@ -81,7 +81,7 @@ export default function BookedPage() {
         <div className="mx-auto max-w-[1240px] px-5 py-24 md:px-8 md:py-28">
           <p className="label !text-forest-ink">How it works</p>
           <h2 className="display mt-4 max-w-3xl text-[40px] text-paper md:text-[64px]">
-            <SetType text="Set it once. Share it everywhere." italic={["everywhere."]} />
+            <SetType text="Set it once. Share it everywhere." />
           </h2>
           <div className="mt-14 grid gap-4 md:grid-cols-4">
             {[
@@ -107,7 +107,7 @@ export default function BookedPage() {
           <div>
             <p className="label">Only ResolveX can do this</p>
             <h2 className="display mt-4 text-[40px] md:text-[60px]">
-              <SetType text="The call ends. The next one is already booked." italic={["already", "booked."]} />
+              <SetType text="The call ends. The next one is already booked." />
             </h2>
             <Reveal delay={0.2}>
               <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-ink-2">Scheduling tools wait for you to remember to send the link. ResolveX heard “let&apos;s pick this up next week” on the call, so the follow-up it drafts already includes your booking link. You tap Send; they pick a time.</p>
@@ -147,7 +147,7 @@ export default function BookedPage() {
         </div>
       </section>
 
-      <WorksWithColumn focus="booked" title="Works with the calendar you already live in." italic={["already", "live", "in."]} />
+      <WorksWithColumn focus="booked" title="Works with the calendar you already live in." />
 
       <section className="border-t border-line">
         <div className="mx-auto max-w-[900px] px-5 py-24 md:px-8">

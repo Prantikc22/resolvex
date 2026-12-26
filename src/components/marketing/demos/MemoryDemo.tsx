@@ -73,7 +73,7 @@ export function MemoryDemo({ active }: { active: boolean }) {
             {step >= 8 && (
               <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} className="overflow-hidden">
                 <p className="mt-3 border-t border-night-line pt-3 text-[14px] leading-relaxed">
-                  You moved the launch to <span className="serif text-[16px] italic">Friday</span> so design gets an extra day on onboarding.{" "}
+                  You moved the launch to <span className="text-[16px]">Friday</span> so design gets an extra day on onboarding.{" "}
                   <span className="mono rounded bg-night-2 px-1.5 py-0.5 text-[11px] text-[#f5a481]">1</span>
                 </p>
                 <p className="mono mt-2 text-[11px] text-[#8592ab]">[1] Northwind weekly · Tue · 12:04 — Dana</p>

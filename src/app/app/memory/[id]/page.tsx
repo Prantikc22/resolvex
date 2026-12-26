@@ -196,7 +196,7 @@ export default function CapturePage({ params }: { params: Promise<{ id: string }
                 {insights.decisions.map((d, i) => (
                   <li key={i} className="rounded-xl border border-line bg-card px-4 py-3">
                     <p className="text-[14.5px]">{d.text}</p>
-                    {d.quote && <p className="serif mt-1 text-[14px] text-muted italic">“{d.quote}”</p>}
+                    {d.quote && <p className="mt-1 text-[14px] text-muted">“{d.quote}”</p>}
                   </li>
                 ))}
               </ul>

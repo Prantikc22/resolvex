@@ -105,7 +105,8 @@ async function fetchGmail(ctx: Ctx, days: number, max: number) {
       query: `newer_than:${days}d -in:chats -category:promotions -category:social -category:forums`,
       max_results: max,
       include_payload: true,
-      verbose: false,
+      // Message text is only guaranteed with verbose on; without it we'd judge threads on a snippet.
+      verbose: true,
     },
   });
   const messages = ((data.messages ?? []) as Record<string, unknown>[]).map((m) => gmailMessage(m, me));

@@ -174,7 +174,8 @@ async function callTool(ctx: RequestContext, name: string, args: Record<string, 
     }
     case "list_inbox_followups": {
       const inbox = await listInbox(ctx, { limit: 60 });
-      if (!inbox.connected) return text("Inbox Closer isn't connected. Tell the user to connect Gmail or Outlook at https://www.getresolvex.com/app/inbox-closer.");
+      if (!inbox.paid) return text("Inbox Closer is part of ResolveX Pro. The user can upgrade at https://www.getresolvex.com/app/billing.");
+      if (!inbox.connected.length) return text("Inbox Closer isn't connected. Tell the user to connect Gmail or Outlook at https://www.getresolvex.com/app/inbox-closer.");
       return text({ summary: inbox.summary, items: inbox.items });
     }
     case "draft_reply": {

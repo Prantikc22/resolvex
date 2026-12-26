@@ -22,7 +22,7 @@ export function Hero() {
       <VoiceField className="pointer-events-none absolute inset-x-0 top-0 h-[620px] w-full" />
       <div className="relative mx-auto max-w-[1240px] px-5 pt-12 text-center md:px-8 md:pt-16">
         <motion.h1 {...rise(0)} className="display mx-auto text-[52px] leading-[0.98] text-balance sm:text-[80px] lg:text-[100px]">
-          Your second brain <span className="serif font-normal italic">for work.</span>
+          Your second brain for work.
         </motion.h1>
         <motion.p {...rise(0.12)} className="mx-auto mt-6 max-w-[680px] text-[19px] leading-relaxed text-balance text-ink-2 md:text-[22px]">
           ResolveX types what you say, remembers your meetings, and finds the emails you forgot to answer.
@@ -88,7 +88,7 @@ function TalkScene({ s }: { s: number }) {
   return (
     <div className="flex h-full flex-col">
       <p className="text-[13px] text-muted">You say</p>
-      <p className="serif mt-1 text-[18px] leading-snug italic">“um, hey Dana, let&apos;s meet Thursday, no wait, Friday at ten”</p>
+      <p className="mt-1 text-[18px] leading-snug">“um, hey Dana, let&apos;s meet Thursday, no wait, Friday at ten”</p>
       <div className="my-3 flex items-center gap-2 text-signal">
         <Waveform active={s < 2} bars={22} className="h-5 w-24" />
         <span className="text-[13px] text-muted">{s < 2 ? "Listening" : "Typed into Gmail"}</span>
@@ -107,7 +107,7 @@ function AskScene({ s }: { s: number }) {
       </Pop>
       <Pop show={s >= 2} className="mt-auto">
         <p className="text-[13px] text-muted">From your Tuesday call, 12:04</p>
-        <p className="serif text-[16.5px] leading-snug italic">“Can you send pricing for three?”</p>
+        <p className="text-[16.5px] leading-snug">“Can you send pricing for three?”</p>
       </Pop>
     </div>
   );

@@ -14,7 +14,7 @@ export function SiteFooter() {
   return (
     <footer className="overflow-hidden bg-night text-[#d5ddeb]">
       <div className="mx-auto max-w-[1240px] px-5 pt-24 md:px-8">
-        <p className="serif max-w-3xl text-[40px] leading-[1.05] tracking-[-0.02em] text-paper italic md:text-[64px]">Speak it. Remember it. Get it done.</p>
+        <p className="max-w-3xl text-[40px] leading-[1.05] font-semibold tracking-[-0.045em] text-paper md:text-[64px]">Speak it. Remember it. Get it done.</p>
         <div className="mt-20 grid grid-cols-2 gap-10 md:grid-cols-5">
           {columns.map(([title, links]) => (
             <div key={title}>

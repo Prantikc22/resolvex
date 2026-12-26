@@ -10,7 +10,7 @@ export function AuthAside() {
     <div className="relative hidden overflow-hidden bg-night p-12 text-paper lg:flex lg:flex-col lg:justify-between">
       <p className="label !text-[#8592ab]">ResolveX</p>
       <div>
-        <p className="serif text-[56px] leading-[1.02] tracking-[-0.03em] italic">Speak it.<br />Remember it.<br />Get it done.</p>
+        <p className="text-[56px] leading-[1.02] font-semibold tracking-[-0.045em]">Speak it.<br />Remember it.<br />Get it done.</p>
         <div className="mt-12 space-y-3">
           {LINES.map((line, i) => (
             <motion.p key={line} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4 + i * 0.35, duration: 0.7, ease: [0.16, 1, 0.3, 1] }} className={i === 0 ? "text-[18px] text-paper" : "mono text-[12.5px] text-[#9aa7bd]"}>

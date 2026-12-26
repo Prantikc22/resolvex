@@ -6,8 +6,10 @@ import Link from "next/link";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, BellOff, Check, Clock, Lock, MailCheck, RefreshCw, Sparkles } from "lucide-react";
+import { ArrowUpRight, BellOff, Check, Clock, MailCheck, RefreshCw, Sparkles } from "lucide-react";
 import { toast } from "sonner";
+import { InboxTidy } from "@/components/app/InboxTidy";
+import { PRICING } from "@/lib/plans";
 import { Badge, Button, ErrorNote, Skeleton, Textarea } from "@/components/ui";
 import { api, useApi } from "@/lib/client/api";
 import { cn, relativeTime } from "@/lib/utils";
@@ -28,14 +30,12 @@ type Item = {
   related_note: string | null;
   web_link: string | null;
   last_message_at: string | null;
-  locked?: boolean;
 };
 type Data = {
   items: Item[];
-  summary: { youOwe: number; owedToYou: number; overdue: number; locked: number; closedThisMonth: number };
+  summary: { youOwe: number; owedToYou: number; overdue: number; closedThisMonth: number };
   connected: string[];
   lastScan: { created_at: string; threads: number; found: number } | null;
-  nextFreeScan: string | null;
   paid: boolean;
 };
 type Action = { id: string; status: string; payload: { body?: string; missing?: string[]; to?: string; provider?: string }; error?: string | null };
@@ -93,18 +93,18 @@ function InboxCloserInner() {
           <div>
             <p className="flex items-center gap-2 text-[13px] font-medium text-[#9aa7bd]"><InboxCloserIcon className="size-7" /> Inbox Closer</p>
             <h1 className="mt-2 text-[34px] font-semibold leading-[1.05] tracking-[-0.04em] md:text-[46px]">
-              Close every loop <span className="serif font-normal italic">in your inbox.</span>
+              Close every loop in your inbox.
             </h1>
             <p className="mt-2 max-w-xl text-[15px] text-[#c4cede]">Every reply you owe, and everyone who owes you one. Drafted in your voice, sent only when you say so.</p>
           </div>
           {data?.connected.length ? (
             <div className="flex flex-col items-start gap-1.5 md:items-end">
-              <Button variant="signal" loading={scanning} onClick={() => scan()} disabled={!data.paid && !!data.nextFreeScan && new Date(data.nextFreeScan) > new Date()}>
+              <Button variant="signal" loading={scanning} onClick={() => scan()}>
                 <RefreshCw className="size-4" /> Scan now
               </Button>
               <p className="text-[12px] text-[#9aa7bd]">
                 {scanning ? "Reading recent threads…" : data.lastScan ? `Last checked ${relativeTime(data.lastScan.created_at)}` : "Not scanned yet"}
-                {!data.paid && data.nextFreeScan ? ` · next free scan ${new Date(data.nextFreeScan).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}` : data.paid ? " · scans every morning" : ""}
+                {" · scans every morning"}
               </p>
             </div>
           ) : null}
@@ -128,13 +128,20 @@ function InboxCloserInner() {
       {data && !data.connected.length && (
         <section className="mt-8 grid gap-6 rounded-[28px] border border-line bg-card p-6 md:grid-cols-[1.2fr_1fr] md:p-9">
           <div>
-            <p className="label">Free · 30 seconds</p>
+            <p className="label">{data.paid ? "Takes 30 seconds" : "Part of Pro"}</p>
             <h2 className="mt-3 text-[28px] font-semibold leading-tight tracking-[-0.03em]">How many replies do you owe right now?</h2>
             <p className="mt-3 text-[15px] leading-relaxed text-ink-2">Connect your inbox and Inbox Closer reads your last two weeks of threads. It finds the questions you haven&apos;t answered, the promises you made (&ldquo;I&apos;ll send it Friday&rdquo;), and the people who went quiet on you.</p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              <Button variant="primary" size="lg" onClick={() => connect("gmail")}><Image src="/logos/gmail.svg" alt="" width={18} height={18} /> Connect Gmail</Button>
-              <Button variant="secondary" size="lg" onClick={() => connect("outlook")}><Image src="/logos/outlook.svg" alt="" width={18} height={18} /> Connect Outlook</Button>
-            </div>
+            {data.paid ? (
+              <div className="mt-6 flex flex-wrap gap-2">
+                <Button variant="primary" size="lg" onClick={() => connect("gmail")}><Image src="/logos/gmail.svg" alt="" width={18} height={18} /> Connect Gmail</Button>
+                <Button variant="secondary" size="lg" onClick={() => connect("outlook")}><Image src="/logos/outlook.svg" alt="" width={18} height={18} /> Connect Outlook</Button>
+              </div>
+            ) : (
+              <div className="mt-6">
+                <Link href="/app/billing" className="inline-flex items-center gap-2 rounded-full bg-signal px-6 py-3.5 text-[16px] font-medium text-white transition-transform hover:-translate-y-0.5"><Sparkles className="size-4" /> Get Inbox Closer with Pro</Link>
+                <p className="mt-3 text-[14px] text-ink-2">${PRICING.proMonthly} a month, or ${PRICING.proYearly / 12} billed yearly. Also included in Founding Lifetime.</p>
+              </div>
+            )}
             <p className="mt-4 text-[12.5px] text-muted">You sign in on Google&apos;s or Microsoft&apos;s own page. We keep the subject and one short quote per loop, never your email bodies. Nothing is ever sent without your tap.</p>
           </div>
           <div className="space-y-2.5 rounded-2xl bg-paper-2 p-4">
@@ -160,17 +167,7 @@ function InboxCloserInner() {
         </div>
       )}
 
-      {data && data.summary.locked > 0 && (
-        <section className="mt-8 flex flex-col gap-4 rounded-[24px] bg-signal p-6 text-white md:flex-row md:items-center md:justify-between md:p-7">
-          <div>
-            <p className="text-[19px] font-semibold tracking-[-0.02em]">{data.summary.locked} more {data.summary.locked === 1 ? "thread is" : "threads are"} waiting on you.</p>
-            <p className="mt-1 text-[14px] text-white/85">Pro shows every loop, drafts each reply in your voice and checks your inbox every morning.</p>
-          </div>
-          <Link href="/app/billing" className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-paper px-5 py-3 text-[14.5px] font-medium text-ink transition-transform hover:-translate-y-0.5 md:self-auto">
-            <Sparkles className="size-4 text-signal" /> Unlock every thread
-          </Link>
-        </section>
-      )}
+      {data?.paid && data.connected.length > 0 && <InboxTidy />}
     </div>
   );
 }
@@ -194,7 +191,7 @@ function Column({ title, hint, items, empty, onChange }: { title: string; hint: 
       {items.length ? (
         <div className="space-y-3">
           <AnimatePresence initial={false}>
-            {items.map((item) => (item.locked ? <LockedCard key={item.id} item={item} /> : <LoopCard key={item.id} item={item} onChange={onChange} />))}
+            {items.map((item) => <LoopCard key={item.id} item={item} onChange={onChange} />)}
           </AnimatePresence>
         </div>
       ) : (
@@ -203,21 +200,6 @@ function Column({ title, hint, items, empty, onChange }: { title: string; hint: 
         </div>
       )}
     </section>
-  );
-}
-
-function LockedCard({ item }: { item: Item }) {
-  return (
-    <motion.div layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="relative overflow-hidden rounded-2xl border border-line bg-card p-5">
-      <div className="select-none blur-[5px]" aria-hidden>
-        <div className="flex justify-between text-[12px] text-muted"><span className="font-medium text-ink">Someone important</span><span>{relativeTime(item.last_message_at)}</span></div>
-        <p className="mt-2 text-[15px] font-medium">Is waiting for your answer on this</p>
-        <p className="serif mt-1.5 text-[15px] italic text-ink-2">&ldquo;Could you send this over before the end of the week?&rdquo;</p>
-      </div>
-      <Link href="/app/billing" className="absolute inset-0 grid place-items-center bg-card/30">
-        <span className="inline-flex items-center gap-2 rounded-full bg-ink px-3.5 py-2 text-[13px] font-medium text-paper"><Lock className="size-3.5" /> Unlock with Pro</span>
-      </Link>
-    </motion.div>
   );
 }
 
@@ -301,7 +283,7 @@ function LoopCard({ item, onChange }: { item: Item; onChange: (id: string, patch
         </span>
       </div>
       <p className="mt-3 text-[15.5px] font-medium leading-snug">{item.reason ?? item.subject}</p>
-      {item.quote && <p className="serif mt-1.5 text-[15px] italic leading-snug text-ink-2">&ldquo;{item.quote}&rdquo;</p>}
+      {item.quote && <p className="mt-1.5 text-[15px] leading-snug text-ink-2">&ldquo;{item.quote}&rdquo;</p>}
       <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-muted">
         {item.subject && <span className="truncate">{item.subject}</span>}
         {item.related_note && item.related_capture_id && (

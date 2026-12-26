@@ -2,7 +2,6 @@ export type Role = {
   slug: string;
   name: string;
   title: string;
-  italic: string[];
   description: string;
   pains: [string, string][];
   workflows: { say: string; result: string }[];
@@ -14,7 +13,6 @@ export const roles: Role[] = [
     slug: "founders",
     name: "Founders",
     title: "Every promise you make, kept.",
-    italic: ["kept."],
     description: "Investor calls, customer calls, hiring calls — ResolveX remembers who you promised what, drafts the follow-ups and lets you write updates by voice.",
     pains: [
       ["Promises scatter across calls", "You told an investor you'd send the deck “by Friday” and a candidate you'd reply “this week”. ResolveX catches both, with the quote."],
@@ -32,7 +30,6 @@ export const roles: Role[] = [
     slug: "consultants",
     name: "Consultants & freelancers",
     title: "Bill for thinking, not for typing.",
-    italic: ["thinking,"],
     description: "Client calls become notes, decisions and next steps automatically. Proposals and recaps are drafted from what the client actually said.",
     pains: [
       ["Recaps after every call", "ResolveX drafts the recap from the call with decisions and owners, in your voice."],
@@ -50,7 +47,6 @@ export const roles: Role[] = [
     slug: "managers",
     name: "Managers",
     title: "Run on decisions, not on memory.",
-    italic: ["decisions,"],
     description: "1:1s, stand-ups and reviews feed one memory. Know what was decided, who owns what, and send clear follow-ups without the admin.",
     pains: [
       ["1:1 notes go nowhere", "Commitments from each 1:1 become tasks — yours and theirs — linked to the conversation."],
@@ -68,7 +64,6 @@ export const roles: Role[] = [
     slug: "sales",
     name: "Sales",
     title: "Follow up while the call is still warm.",
-    italic: ["still", "warm."],
     description: "Record discovery calls without a bot, get live help during the call, and send the follow-up minutes after — grounded in what the buyer said.",
     pains: [
       ["Bots make buyers guarded", "ResolveX records from your Mac. Nothing joins the call."],
@@ -86,7 +81,6 @@ export const roles: Role[] = [
     slug: "engineers",
     name: "Engineers",
     title: "Explain the error. Write the ticket. Keep coding.",
-    italic: ["Keep", "coding."],
     description: "Ask about what's on your screen, dictate PR descriptions and messages, reshape logs and JSON with Smart Paste, and give Cursor or Claude Code your team context over MCP.",
     pains: [
       ["Context lost between meetings and code", "Your editor's AI can search decisions from design reviews over MCP."],
@@ -104,7 +98,6 @@ export const roles: Role[] = [
     slug: "recruiters",
     name: "Recruiters",
     title: "Every candidate remembered. Every reply sent.",
-    italic: ["remembered."],
     description: "Screening calls become structured notes; candidates get timely, personal follow-ups; you stop retyping the same messages.",
     pains: [
       ["Notes during back-to-back screens", "Record without a bot; get a summary and the candidate's key points after each call."],

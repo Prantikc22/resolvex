@@ -73,7 +73,7 @@ export function BeforeAfter() {
           <div>
             <p className="label">Where your week leaks</p>
             <h2 className="display mt-3 max-w-3xl text-[44px] md:text-[72px]">
-              <SetType text="See what changes with one second brain." italic={["second", "brain."]} />
+              <SetType text="See what changes with one second brain." />
             </h2>
           </div>
           <div className="inline-flex self-start rounded-full border border-line bg-card p-1 lg:self-end" role="tablist" aria-label="Compare your week">
@@ -124,7 +124,7 @@ export function BeforeAfter() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.4, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}
-                  className={cn("mt-8 text-[21px] leading-snug tracking-[-0.015em]", withRx ? "font-medium" : "serif text-[23px] italic text-ink-2")}
+                  className={cn("mt-8 text-[21px] leading-snug tracking-[-0.015em]", withRx ? "font-medium" : "text-[23px] text-ink-2")}
                 >
                   {withRx ? c.with : c.without}
                 </motion.p>
@@ -169,7 +169,7 @@ export function OneBrain() {
         <div>
           <p className="label !text-[#8592ab]">Why one app</p>
           <h2 className="display mt-3 text-[44px] md:text-[72px]">
-            <SetType text="Six apps forget. One brain remembers." italic={["remembers."]} />
+            <SetType text="Six apps forget. One brain remembers." />
           </h2>
           <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-[#d5ddeb]">
             Separate tools don&apos;t talk to each other, so you become the glue — copying notes into emails and chasing your own promises. In ResolveX it&apos;s one memory:

@@ -16,7 +16,7 @@ export default function IntegrationsPage() {
     <>
       <section className="mx-auto max-w-[1240px] px-5 pt-20 pb-14 md:px-8">
         <p className="label">Integrations</p>
-        <h1 className="display mt-5 max-w-4xl text-[56px] md:text-[96px]"><SetType text="Your tools. Your accounts." italic={["Your", "accounts."]} /></h1>
+        <h1 className="display mt-5 max-w-4xl text-[56px] md:text-[96px]"><SetType text="Your tools. Your accounts." /></h1>
         <p className="mt-6 max-w-2xl text-[18px] text-ink-2">ResolveX doesn&apos;t replace your inbox or calendar — it works through them, only after you approve each action. You sign in on each provider&apos;s own page and can disconnect at any time.</p>
         <p className="mt-4 max-w-2xl text-[14px] text-muted">Dictation and Smart Paste work in every Mac app without any integration.</p>
       </section>

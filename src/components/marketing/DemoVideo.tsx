@@ -42,7 +42,7 @@ export function DemoVideo() {
           <div>
             <p className="label !text-[#9aa7bd]">The real product, recorded</p>
             <h2 className="display mt-4 max-w-3xl text-[40px] md:text-[60px]">
-              Watch it work. <span className="serif font-normal italic">No mockups.</span>
+              Watch it work. No mockups.
             </h2>
           </div>
           <p className="max-w-sm text-[15px] leading-relaxed text-[#9aa7bd]">

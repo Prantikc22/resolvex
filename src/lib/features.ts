@@ -3,7 +3,6 @@ export type Feature = {
   name: string;
   eyebrow: string;
   title: string;
-  italic: string[];
   metaTitle: string;
   description: string;
   keywords: string[];
@@ -19,7 +18,6 @@ export const features: Feature[] = [
     name: "AI dictation",
     eyebrow: "AI dictation for Mac and Windows",
     title: "Talk at the speed you think. Write in any app.",
-    italic: ["think."],
     metaTitle: "AI Dictation for Mac and Windows: Talk, Get Polished Text in Any App | ResolveX",
     description:
       "Hold a shortcut, speak naturally, and ResolveX inserts clean, punctuated text at your cursor in Mail, Slack, Notion, Docs or your editor. Filler removal and corrections run on your Mac.",
@@ -49,7 +47,6 @@ export const features: Feature[] = [
     name: "AI memory",
     eyebrow: "Your AI second brain",
     title: "A second brain that shows its sources.",
-    italic: ["shows", "its", "sources."],
     metaTitle: "AI Second Brain: Ask Your Meetings and Notes Anything | ResolveX",
     description:
       "ResolveX turns meetings, voice notes and documents into searchable memory: people, projects, decisions and commitments. Ask in plain words and get answers linked to the exact source.",
@@ -79,7 +76,6 @@ export const features: Feature[] = [
     name: "Meeting notes",
     eyebrow: "AI meeting notes",
     title: "Leave the meeting with the work already started.",
-    italic: ["already", "started."],
     metaTitle: "AI Meeting Notes — Transcripts, Decisions & Action Items | ResolveX",
     description:
       "Record meetings intentionally and get a transcript, summary, decisions, action items with owners and deadlines, and a ready follow-up draft — all linked into searchable memory.",
@@ -110,7 +106,6 @@ export const features: Feature[] = [
     name: "Screen assistant",
     eyebrow: "Contextual AI assistant",
     title: "Ask about what’s on your screen — when you choose to share it.",
-    italic: ["when", "you", "choose"],
     metaTitle: "Contextual AI Work Assistant — Help With What's On Screen | ResolveX",
     description:
       "Select text or share one window, then ask. ResolveX explains errors, drafts replies and summarises documents, combining what you're looking at with what it remembers. Nothing is captured until you ask.",
@@ -138,7 +133,6 @@ export const features: Feature[] = [
     name: "Actions & follow-ups",
     eyebrow: "ResolveX Actions",
     title: "From “I should follow up” to done. With your approval.",
-    italic: ["With", "your", "approval."],
     metaTitle: "AI Follow-ups — Drafts, Reminders & Calendar Actions You Approve | ResolveX",
     description:
       "Say what needs doing. ResolveX finds the context, drafts the email, prepares reminders and calendar invites, and executes each step through your own accounts only after you approve it.",
@@ -165,7 +159,6 @@ export const features: Feature[] = [
     name: "Smart Paste",
     eyebrow: "Smart Paste",
     title: "Copy once. Paste it the way the next app wants it.",
-    italic: ["the", "way"],
     metaTitle: "Smart Paste — Reformat Your Clipboard for Any App | ResolveX",
     description:
       "Turn spreadsheet rows into a Markdown or Slack table, notes into an email, JSON into readable text. Structural transforms run instantly on your Mac; or hold the shortcut and say what to change.",

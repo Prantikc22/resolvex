@@ -6,7 +6,8 @@ import type { RequestContext } from "@/lib/server/context";
 import { consume, recordCost, refund } from "@/lib/server/usage";
 import { parseWhen } from "@/lib/text/dates";
 import { recentThreads, type MailProvider, type MailThread } from "@/lib/inbox-closer/mail";
-import { INBOX_CLOSER, isPaid } from "@/lib/inbox-closer/policy";
+import { requireInboxCloser } from "@/lib/inbox-closer/gate";
+import { INBOX_CLOSER } from "@/lib/inbox-closer/policy";
 import { emit } from "@/lib/linked/webhooks";
 
 type Finding = {
@@ -57,20 +58,12 @@ async function allowance(ctx: RequestContext, trigger: "manual" | "scheduled") {
     .from("inbox_scans")
     .select("created_at,trigger,threads")
     .eq("user_id", ctx.userId)
-    .gte("created_at", new Date(Date.now() - INBOX_CLOSER.freeScanEveryDays * 86_400_000).toISOString())
+    .gte("created_at", dayAgo)
     .is("error", null)
     .order("created_at", { ascending: false });
-  const scans = recent ?? [];
+  const today = recent ?? [];
   const { count: everScanned } = await ctx.db.from("inbox_scans").select("id", { count: "exact", head: true }).eq("user_id", ctx.userId).is("error", null);
 
-  if (!isPaid(ctx.plan)) {
-    if (scans.length) {
-      const next = new Date(new Date(scans[0].created_at).getTime() + INBOX_CLOSER.freeScanEveryDays * 86_400_000);
-      throw new HttpError(429, `The free plan scans once a week. Your next scan is ${next.toDateString()}. Pro scans every day.`, "scan_limit", { next: next.toISOString(), upgrade: true });
-    }
-    return { days: INBOX_CLOSER.freeScanDays, threadBudget: INBOX_CLOSER.threadsPerScan };
-  }
-  const today = scans.filter((s) => s.created_at >= dayAgo);
   if (trigger === "manual" && today.filter((s) => s.trigger === "manual").length >= INBOX_CLOSER.manualScansPerDay)
     throw new HttpError(429, "You've scanned 3 times today. Inbox Closer also scans automatically every morning.", "scan_limit");
   const used = today.reduce((sum, s) => sum + (s.threads ?? 0), 0);
@@ -82,6 +75,7 @@ async function allowance(ctx: RequestContext, trigger: "manual" | "scheduled") {
 export type ScanResult = { threads: number; found: number; youOwe: number; owedToYou: number; closed: number; providers: MailProvider[] };
 
 export async function scanInbox(ctx: RequestContext, trigger: "manual" | "scheduled" = "manual"): Promise<ScanResult> {
+  requireInboxCloser(ctx.plan);
   const providers = await connectedMail(ctx);
   if (!providers.length) throw new HttpError(409, "Connect Gmail or Outlook first.", "not_connected");
   const { days, threadBudget } = await allowance(ctx, trigger);

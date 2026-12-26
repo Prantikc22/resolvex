@@ -41,7 +41,7 @@ export function PrivacyPreferences() {
             <div className="flex min-w-0 flex-1 gap-3.5">
               <div className="hidden size-10 shrink-0 items-center justify-center rounded-2xl bg-signal-wash text-signal sm:flex"><ShieldCheck aria-hidden="true" className="size-5" /></div>
               <div>
-                <h2 className="text-[23px] leading-tight font-semibold tracking-[-0.035em]">Your privacy, <span className="serif text-[26px] italic">your terms.</span></h2>
+                <h2 className="text-[23px] leading-tight font-semibold tracking-[-0.035em]">Your privacy, <span className="text-[26px]">your terms.</span></h2>
                 <p className="mt-2 max-w-[620px] text-[14px] leading-relaxed text-ink-2">We measure basic traffic with Google Analytics and Microsoft Clarity without analytics cookies. You choose whether to allow cookies for more detailed insights.</p>
                 <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-muted">
                   <Link href="/privacy" className="underline decoration-line underline-offset-4 hover:text-ink">Privacy policy</Link>
@@ -64,7 +64,7 @@ export function PrivacyPreferences() {
             <div className="flex size-11 items-center justify-center rounded-2xl bg-signal-wash text-signal"><ShieldCheck aria-hidden="true" className="size-5" /></div>
             <button type="button" aria-label="Close privacy settings" onClick={() => dialog.current?.close()} className="flex size-10 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-ink hover:text-ink"><X aria-hidden="true" className="size-4" /></button>
           </div>
-          <h2 id="privacy-title" className="mt-5 text-[30px] font-semibold tracking-[-0.04em]">A little more <span className="serif text-[34px] italic">control.</span></h2>
+          <h2 id="privacy-title" className="mt-5 text-[30px] font-semibold tracking-[-0.04em]">A little more <span className="text-[34px]">control.</span></h2>
           <p id="privacy-description" className="mt-2 text-[15px] leading-relaxed text-ink-2">Choose what you share in this browser. You can change your mind anytime from Privacy settings.</p>
 
           <div className="mt-6 divide-y divide-line rounded-2xl border border-line px-5">

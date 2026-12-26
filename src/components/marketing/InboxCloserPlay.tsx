@@ -129,7 +129,7 @@ export function InboxCloserPlay() {
                     {loop ? (
                       <>
                         <p className="mt-2 text-[17px] leading-snug font-semibold tracking-[-0.02em] md:text-[18px]">{loop.reason}</p>
-                        {!isOpen && !active && <p className="serif mt-0.5 truncate text-[16px] text-ink-2 italic">“{m.text.replace(/^You: /, "")}”</p>}
+                        {!isOpen && !active && <p className="mt-0.5 truncate text-[16px] text-ink-2">“{m.text.replace(/^You: /, "")}”</p>}
                         {isOpen ? (
                           <div className="mt-3 rounded-[14px] bg-paper-2 p-3.5">
                             <p className="flex items-center gap-1.5 text-[13px] text-muted"><Sparkles className="size-3.5 text-signal" /> {loop.from ?? "Written in your voice"}</p>
@@ -156,7 +156,7 @@ export function InboxCloserPlay() {
             {done && (
               <motion.div initial={reduce ? false : { opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: reduce ? 0 : 0.35, duration: 0.6, ease: [0.16, 1, 0.3, 1] }} className="absolute inset-0 grid place-content-center justify-items-center px-6 text-center">
                 <InboxCloserIcon className="size-24" />
-                <p className="mt-6 text-[32px] leading-tight font-semibold tracking-[-0.04em] text-balance md:text-[40px]">Nobody is <span className="serif font-normal italic">waiting on you.</span></p>
+                <p className="mt-6 text-[32px] leading-tight font-semibold tracking-[-0.04em] text-balance md:text-[40px]">Nobody is waiting on you.</p>
                 <button type="button" onClick={again} className="mt-6 inline-flex items-center gap-2 rounded-full border border-ink/20 px-5 py-2.5 text-[15px] font-medium hover:border-ink"><RotateCcw className="size-4" /> Play it again</button>
               </motion.div>
             )}

@@ -81,7 +81,7 @@ export function SmartPasteDemo() {
           </motion.pre>
         </AnimatePresence>
         <p className="mt-4 text-[13px] text-[#9aa7bd]">
-          Or hold the shortcut and <span className="serif text-[15px] text-paper italic">say what to change</span> — “make this a friendly reply”, pasted the moment you let go.
+          Or hold the shortcut and <span className="text-[15px] text-paper">say what to change</span> — “make this a friendly reply”, pasted the moment you let go.
         </p>
       </div>
     </div>

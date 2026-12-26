@@ -35,7 +35,8 @@ const EMAIL_POINTS = [
   "Shows who went quiet on you, with a nudge ready to draft",
   "Drafts in your voice, using facts from your calls and notes",
   "Nothing is sent until you tap Send",
-  "Free plan; Pro $15–19/month, with dictation and meeting notes included",
+  "Sorts mail into labels and unsubscribes in bulk, when you say so",
+  "Pro $15–19/month, with dictation and meeting notes included",
 ];
 
 const RX_POINTS = [

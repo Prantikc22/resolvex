@@ -9,12 +9,12 @@ import { integrationCatalog } from "@/lib/integrations/catalog";
 import { plans } from "@/lib/plans";
 import { homeFaqs } from "@/lib/marketing";
 
-export function SectionHead({ eyebrow, title, italic = [], body, className = "" }: { eyebrow: string; title: string; italic?: string[]; body?: string; className?: string }) {
+export function SectionHead({ eyebrow, title, body, className = "" }: { eyebrow: string; title: string; body?: string; className?: string }) {
   return (
     <div className={`max-w-3xl ${className}`}>
       <p className="label">{eyebrow}</p>
       <h2 className="display mt-4 text-[40px] md:text-[64px]">
-        <SetType text={title} italic={italic} />
+        <SetType text={title} />
       </h2>
       {body && (
         <Reveal delay={0.2}>
@@ -45,7 +45,6 @@ export function LocalFirst() {
         <SectionHead
           eyebrow="Local first, cloud when it counts"
           title="It does as much as it can on your machine."
-          italic={["your", "machine."]}
           body="Most of what makes dictation feel instant is plain text work — so it runs locally, costs nothing, and never leaves your Mac. The cloud is used only where a model genuinely does better, and we tell you which is which."
         />
         <Reveal delay={0.15}>
@@ -78,7 +77,6 @@ export function IntegrationsShowcase() {
           <SectionHead
             eyebrow="Your apps, your accounts"
             title="Works through the tools you already use."
-            italic={["already", "use."]}
             body="Connect your own accounts in a couple of clicks. ResolveX asks for the narrowest access each action needs, acts only after you approve, and you can disconnect at any time."
           />
           <Link href="/integrations" className="inline-flex items-center gap-1.5 self-start text-[15px] underline decoration-line underline-offset-4 hover:decoration-ink lg:self-end">
@@ -212,7 +210,7 @@ export function Pricing() {
   return (
     <section id="pricing" className="border-t border-line">
       <div className="mx-auto max-w-[1240px] px-5 py-28 md:px-8">
-        <SectionHead eyebrow="Pricing" title="Free to start. One plan when you’re ready." italic={["ready."]} body="Start with the free plan. Pro is $15 a month billed yearly, or $19 month to month. Or pay once and keep it for life." />
+        <SectionHead eyebrow="Pricing" title="Free to start. One plan when you’re ready." body="Start with the free plan. Pro is $15 a month billed yearly, or $19 month to month. Or pay once and keep it for life." />
         <div className="mt-14">
           <PricingPlans compact />
         </div>
@@ -239,7 +237,7 @@ export function Trust() {
           <div>
             <p className="label !text-[#9aa7bd]">Built to be trusted</p>
             <h2 className="display mt-4 max-w-3xl text-[40px] md:text-[60px]">
-              <SetType text="You press the button. Always." italic={["Always"]} />
+              <SetType text="You press the button. Always." />
             </h2>
           </div>
           <Link href="/security" className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-white/20 px-4 py-2 text-[14.5px] transition-colors hover:bg-white/10 md:self-end">
@@ -271,7 +269,7 @@ export function Faq() {
   return (
     <section className="bg-stone">
       <div className="mx-auto max-w-[1240px] px-5 py-24 md:px-8 md:py-28">
-        <SectionHead eyebrow="Questions" title="Straight answers." italic={["answers."]} className="mx-auto text-center" />
+        <SectionHead eyebrow="Questions" title="Straight answers." className="mx-auto text-center" />
         <div className="mt-12">
           <FaqPanes items={homeFaqs} />
         </div>
@@ -285,7 +283,7 @@ export function FinalCta() {
     <section className="relative overflow-hidden border-t border-line">
       <div className="mx-auto max-w-[1240px] px-5 pt-28 text-center md:px-8">
         <h2 className="display mx-auto max-w-5xl text-[52px] md:text-[104px]">
-          <SetType text="Talk. Lean back. It's handled." italic={["handled."]} />
+          <SetType text="Talk. Lean back. It's handled." />
         </h2>
         <Reveal delay={0.3}>
           <p className="mx-auto mt-6 max-w-lg text-[17px] text-ink-2">Free to start. No card. Set up in about two minutes.</p>
