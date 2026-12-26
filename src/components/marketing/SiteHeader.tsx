@@ -3,9 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ComponentType } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, ArrowUpRight, AudioLines, BookOpen, CalendarCheck2, ChevronDown, CircleDot, ClipboardPaste, Inbox, Laptop, Menu, MessageSquare, Plug, Send, Smartphone, Waypoints, Wrench, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, AudioLines, BookOpen, CalendarCheck2, ChevronDown, CircleDot, ClipboardPaste, Laptop, Menu, MessageSquare, Plug, Send, Smartphone, Waypoints, Wrench, X } from "lucide-react";
+import { InboxCloserIcon } from "@/components/brand/InboxCloserIcon";
 import { Logo, LogoMark } from "@/components/brand/Logo";
 import { competitors } from "@/lib/compare";
 import { roles } from "@/lib/roles";
@@ -20,7 +21,7 @@ const PRODUCT = [
   { href: "/features/ai-work-assistant", icon: MessageSquare, title: "Ask about your screen", body: "Help with the email, doc or error in front of you." },
   { href: "/features/follow-ups", icon: Send, title: "Follow-ups", body: "Emails, reminders and invites — done after one approval." },
   { href: "/features/smart-paste", icon: ClipboardPaste, title: "Smart Paste", body: "Copy once, paste it the way the next app wants it." },
-  { href: "/inbox-closer", icon: Inbox, title: "Inbox Closer", body: "Every reply you owe, found and drafted. New." },
+  { href: "/inbox-closer", icon: InboxCloserIcon, art: true, title: "Inbox Closer", body: "Finds every reply you forgot, and writes it. New." },
   { href: "/booked", icon: CalendarCheck2, title: "Booked", body: "Your free slots, one link, invites sent. New." },
   { href: "/linked", icon: Waypoints, title: "Linked", body: "Your memory in Claude, Cursor and Zapier. New." },
 ];
@@ -154,7 +155,7 @@ export function SiteHeader() {
 
 function MobileMenu() {
   const [section, setSection] = useState<MenuId | null>(null);
-  const groups: { id: MenuId; label: string; links: { href: string; title: string; icon?: typeof AudioLines }[] }[] = [
+  const groups: { id: MenuId; label: string; links: { href: string; title: string; icon?: ComponentType<{ className?: string }> }[] }[] = [
     { id: "product", label: "Product", links: [...PRODUCT, ...APPS.filter((a) => !a.href.startsWith("/download"))] },
     { id: "compare", label: "Compare", links: [...competitors.map((c) => ({ href: `/compare/${c.slug}`, title: `vs ${c.name}` })), { href: "/compare", title: "All comparisons" }, { href: "/alternatives", title: "Alternatives" }] },
     { id: "company", label: "Company", links: COMPANY },
@@ -207,9 +208,9 @@ function ProductPanel() {
           {PRODUCT.map((p, i) => (
             <Link key={p.href} href={p.href} onMouseEnter={() => setHover(i)} className="group relative flex gap-3 rounded-2xl p-3.5">
               {hover === i && <motion.span layoutId="mega-hover" className="absolute inset-0 rounded-2xl bg-card shadow-[inset_0_0_0_1px_var(--color-line)]" transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
-              <span className={cn("relative grid size-9 shrink-0 place-items-center rounded-xl transition-colors", hover === i ? "bg-ink text-paper" : "bg-paper-2 text-ink")}>
+              {"art" in p ? <p.icon className="relative size-9" /> : <span className={cn("relative grid size-9 shrink-0 place-items-center rounded-xl transition-colors", hover === i ? "bg-ink text-paper" : "bg-paper-2 text-ink")}>
                 <p.icon className="size-[18px]" strokeWidth={1.8} />
-              </span>
+              </span>}
               <span className="relative">
                 <span className="block text-[15px] font-medium">{p.title}</span>
                 <span className="mt-0.5 block text-[13px] leading-snug text-muted">{p.body}</span>

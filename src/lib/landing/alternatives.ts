@@ -7,6 +7,7 @@ import { competitors, type Competitor } from "@/lib/compare";
  */
 const GROUPS: Record<string, string[]> = {
   dictation: ["wispr-flow", "superwhisper", "willow", "apple-dictation", "macwhisper", "dragon"],
+  email: ["inbox-zero", "superhuman", "fyxer", "shortwave"],
   notes: ["granola", "otter", "fireflies", "fathom", "tldv", "read-ai", "notta", "jamie", "krisp", "avoma", "fellow", "zoom-ai-companion", "plaud"],
   live: ["cluely", "twinmind", "granola", "otter"],
   clipboard: ["copypasta", "wispr-flow", "superwhisper"],
@@ -27,6 +28,7 @@ export function alternativesFor(slug: string): Competitor[] {
 
 export const NEED: Record<string, string> = {
   dictation: "talk instead of type, in every app",
+  email: "keep up with email and stop forgetting replies",
   notes: "get notes from meetings without the busywork",
   live: "get help during calls and remember everything after",
   clipboard: "paste text in the right shape for each app",

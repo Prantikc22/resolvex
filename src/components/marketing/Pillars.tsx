@@ -156,9 +156,9 @@ export function Pillars() {
             verb="Close it"
             isNew
             title="You forgot. It didn't."
-            body="“Get it done” handles what you ask for. Inbox Closer catches what you didn't know was slipping. Every morning it reads your Gmail or Outlook and finds every reply you owe, every “I'll send it Friday” you wrote, and everyone who went quiet on you, each with the reply already written from what was said on your calls. One tap sends it."
+            body="“Get it done” handles what you ask for. Inbox Closer catches what you didn't know was slipping. Every morning it reads your Gmail or Outlook and finds every reply you owe, every “I'll send it Friday” you wrote, and everyone who went quiet on you. One tap writes the reply, using what was said on your calls. Another sends it."
             stop="deals and clients going cold in your inbox"
-            get="a short list of what's slipping, replies already written"
+            get="a short list of who's waiting, and a reply written on tap"
             href="/inbox-closer"
           />
           <Reveal className="mt-12">

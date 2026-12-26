@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { isAndroidAppReferrer, STORE_APP_COOKIE } from "@/lib/storeApp";
+import { isRetired, RETIRED_HTML } from "@/lib/retired";
 import { SELF_HOSTED } from "@/lib/self-host";
 
 // Inside the Google Play app, purchases must go through Play Billing, so web checkout is unavailable there.
@@ -8,6 +9,7 @@ const STORE_BLOCKED_API = ["/api/billing/checkout", "/api/billing/create-order",
 
 /** Refreshes the Supabase session cookie and guards the workspace. */
 export async function proxy(request: NextRequest) {
+  if (isRetired(request.nextUrl.pathname)) return new NextResponse(RETIRED_HTML, { status: 410, headers: { "content-type": "text/html; charset=utf-8", "x-robots-tag": "noindex" } });
   const fromAndroidApp = isAndroidAppReferrer(request.headers.get("referer"));
   const storeApp = fromAndroidApp || request.cookies.get(STORE_APP_COOKIE)?.value === "android";
   const finish = (res: NextResponse) => {

@@ -1,11 +1,11 @@
 export const faqs = [
   {
     q: "What does ResolveX actually do?",
-    a: "Four things that work together: you hold a shortcut and talk, and polished text appears in whatever app you're using; meetings and notes you capture become searchable memory with sources; you can ask about what's on your screen when you choose to share it; and ResolveX turns all of that into drafts, reminders, tasks and calendar events that run only after you approve them.",
+    a: "ResolveX is an AI second brain for work. Several things work together: you hold a shortcut and talk, and polished text appears in whatever app you're using; meetings and notes you capture become searchable memory with sources; you can ask about what's on your screen when you choose to share it; Inbox Closer finds the email replies you owe; and ResolveX turns all of that into drafts, reminders, tasks and calendar events that run only after you approve them.",
   },
   {
     q: "Which apps does dictation work in?",
-    a: "On macOS, any app with a text field where you can paste: Mail, Gmail and Outlook in the browser, Slack, Notion, Google Docs, Linear, VS Code, ChatGPT and so on. ResolveX inserts text at your cursor using the system clipboard and a paste keystroke, then restores what was on your clipboard. It needs the macOS Accessibility permission to do that.",
+    a: "On Mac and Windows, any app with a text field where you can paste: Mail, Gmail and Outlook in the browser, Slack, Notion, Google Docs, Linear, VS Code, ChatGPT and so on. ResolveX inserts text at your cursor using the system clipboard and a paste keystroke, then restores what was on your clipboard. On a Mac it needs the Accessibility permission to do that.",
   },
   {
     q: "Does ResolveX work with Zoom, Google Meet and Microsoft Teams?",

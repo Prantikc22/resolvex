@@ -1,10 +1,11 @@
 "use client";
 
+import { InboxCloserIcon } from "@/components/brand/InboxCloserIcon";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { motion } from "motion/react";
-import { ArrowRight, ArrowUpRight, Bell, CircleDot, Download, FileUp, Inbox, Mic, NotebookPen } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Bell, CircleDot, Download, FileUp, Mic, NotebookPen } from "lucide-react";
 import { toast } from "sonner";
 import { useMe } from "@/components/app/AppShell";
 import { CaptureStatus, KIND_META, KindChip, formatWhen, greeting } from "@/components/app/bits";
@@ -134,7 +135,7 @@ export default function TodayPage() {
         <Link href="/app/inbox-closer" className="group mt-8 block rounded-[24px] border border-line bg-card p-5 transition-colors hover:border-ink md:p-6">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="flex items-center gap-2 text-[13px] font-medium text-muted"><Inbox className="size-4" /> Inbox Closer</p>
+              <p className="flex items-center gap-2 text-[13px] font-medium text-muted"><InboxCloserIcon className="size-5" /> Inbox Closer</p>
               {data.inboxCloser.connected ? (
                 <p className="mt-1.5 text-[20px] font-semibold tracking-[-0.03em]">
                   {data.inboxCloser.youOwe + data.inboxCloser.owedToYou === 0

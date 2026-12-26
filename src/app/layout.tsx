@@ -21,11 +21,11 @@ const newsreader = Newsreader({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "ResolveX — Speak it. Remember it. Get it done.",
+    default: "ResolveX: your AI second brain for work",
     template: "%s | ResolveX",
   },
   description:
-    "ResolveX is a voice-first AI work assistant for Mac: dictate into any app, remember every meeting and decision, ask about what's on your screen, and turn it all into approved follow-ups.",
+    "ResolveX is an AI second brain for work. It writes what you say in any app, remembers every meeting without a bot, and finds and drafts the email replies you owe.",
   applicationName: "ResolveX",
   creator: "Resolutex",
   publisher: "Resolutex",

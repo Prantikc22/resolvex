@@ -8,7 +8,7 @@ import { guides } from "@/lib/landing/guides";
 import { languages } from "@/lib/landing/languages";
 import { siteUrl } from "@/lib/seo";
 
-const lastModified = new Date("2026-12-02");
+const lastModified = new Date("2026-12-26");
 type Freq = MetadataRoute.Sitemap[number]["changeFrequency"];
 
 export default function sitemap(): MetadataRoute.Sitemap {

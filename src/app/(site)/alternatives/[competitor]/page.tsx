@@ -23,11 +23,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({
     title: `Best ${c.name} alternatives (${REVIEWED}) — honest picks`,
     absoluteTitle: true,
-    description: `Looking for a ${c.name} alternative? An honest list of the best options, what each is best for, and when ${c.name} is still the right choice. Including ResolveX: dictation, bot-free meeting memory and follow-ups in one app.`,
+    description: `Looking for a ${c.name} alternative? An honest list of the best options, what each is best for, and when ${c.name} is still the right choice. Including ResolveX, the AI second brain for work.`,
     path: `/alternatives/${c.slug}`,
     keywords: [`${c.name} alternative`, `${c.name} alternatives`, `best ${c.name} alternative`, `apps like ${c.name}`, `${c.name} competitors`, `free ${c.name} alternative`, `${c.name} vs`],
   });
 }
+
+const EMAIL_POINTS = [
+  "Finds the replies you owe in Gmail and Outlook",
+  "Catches promises you made, like “I’ll send it Friday”",
+  "Shows who went quiet on you, with a nudge ready to draft",
+  "Drafts in your voice, using facts from your calls and notes",
+  "Nothing is sent until you tap Send",
+  "Free plan; Pro $15–19/month, with dictation and meeting notes included",
+];
 
 const RX_POINTS = [
   "Dictation in any app on Mac and Windows — hold one key and talk",
@@ -42,8 +51,9 @@ export default async function AlternativesPage({ params }: Props) {
   const c = getCompetitor((await params).competitor);
   if (!c) notFound();
   const list = alternativesFor(c.slug);
+  const email = groupOf(c.slug) === "email";
   const need = NEED[groupOf(c.slug)];
-  const answer = `The best ${c.name} alternatives depend on what you need. If you want one app that does what ${c.name} does and also remembers your work and follows through, ResolveX combines dictation, bot-free meeting memory, live in-call help and approved follow-ups. ${list.slice(0, 3).map((x) => `${x.name} is worth a look if ${x.chooseThem}`).join(" ")} Choose ${c.name} if ${c.chooseThem}`;
+  const answer = `The best ${c.name} alternatives depend on what you need. ${email ? "If forgotten replies are the problem, ResolveX finds everyone waiting on you in Gmail or Outlook and drafts the answer, and it includes dictation and bot-free meeting notes." : `If you want one app that covers ${c.name}'s job and also remembers your work and follows through, ResolveX combines dictation, bot-free meeting memory, live in-call help and approved follow-ups.`} ${list.slice(0, 3).map((x) => `${x.name} is worth a look if ${x.chooseThem}`).join(" ")} Choose ${c.name} if ${c.chooseThem}`;
   const faq = [
     { q: `What is the best alternative to ${c.name}?`, a: answer },
     { q: `Is ResolveX a good ${c.name} alternative?`, a: `${c.shortAnswer} Choose ResolveX if ${c.chooseUs}` },
@@ -71,10 +81,10 @@ export default async function AlternativesPage({ params }: Props) {
             <span className="grid size-8 place-items-center rounded-full bg-white text-[14px] font-semibold text-ink">1</span>
             <LogoMark className="size-8" />
             <h2 className="text-[28px] font-semibold tracking-[-0.03em]">ResolveX</h2>
-            <span className="rounded-full bg-white/15 px-3 py-1 text-[12.5px]">Best for one app that listens, remembers and follows through</span>
+            <span className="rounded-full bg-white/15 px-3 py-1 text-[12.5px]">{email ? "Best for never leaving anyone waiting" : "Best for one app that listens, remembers and follows through"}</span>
           </div>
           <ul className="mt-6 grid gap-2.5 md:grid-cols-2">
-            {RX_POINTS.map((p) => (
+            {(email ? EMAIL_POINTS : RX_POINTS).map((p) => (
               <li key={p} className="flex gap-2.5 text-[15.5px] text-[#d5ddeb]"><Check className="mt-0.5 size-4 shrink-0 text-[#8cc8ff]" />{p}</li>
             ))}
           </ul>
@@ -103,7 +113,7 @@ export default async function AlternativesPage({ params }: Props) {
 
         <article className="rounded-[24px] border border-dashed border-line p-6 md:p-8">
           <h2 className="text-[22px] font-semibold tracking-[-0.03em]">When to stay with {c.name}</h2>
-          <p className="mt-2 text-[15.5px] text-ink-2">Stick with {c.name} if {c.chooseThem} Its strengths: {c.strengths.join(", ").toLowerCase()}.</p>
+          <p className="mt-2 text-[15.5px] text-ink-2">Stick with {c.name} if {c.chooseThem} Its strengths: {c.strengths.map((t) => (/^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t)).join(", ")}.</p>
         </article>
       </section>
 

@@ -3,7 +3,7 @@ import { features } from "@/lib/features";
 import { guides } from "@/lib/landing/guides";
 import { faqs } from "@/lib/marketing";
 import { PRICING, plans } from "@/lib/plans";
-import { DEFINITION, siteUrl } from "@/lib/seo";
+import { DEFINITION, NOT_SUPPORT_SOFTWARE, siteUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
@@ -12,6 +12,8 @@ export function GET() {
   const body = `# ResolveX — complete reference
 
 > ${DEFINITION}
+
+${NOT_SUPPORT_SOFTWARE}
 
 Website: ${siteUrl} · Company: Resolutex (https://resolutexhq.com) · Platforms: Mac, Windows, web, iPhone (App Store) and Android (Google Play).
 

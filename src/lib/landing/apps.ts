@@ -3,7 +3,7 @@
  * macOS today: dictation pastes at the cursor in any app with a text field.
  * Category copy carries the substance; each app adds its own specifics.
  */
-export type AppCategory = "email" | "chat" | "docs" | "ai" | "code" | "projects" | "support" | "social";
+export type AppCategory = "email" | "chat" | "docs" | "ai" | "code" | "projects" | "social";
 
 export type DictationApp = {
   slug: string;
@@ -53,12 +53,6 @@ export const categories: Record<AppCategory, { label: string; why: string; spoke
     spoken: "bug, the export button times out for workspaces with more than ten thousand rows, happens on chrome and safari, customer is northwind",
     written: "Bug: the export button times out for workspaces with more than 10,000 rows. Happens on Chrome and Safari. Customer: Northwind.",
   },
-  support: {
-    label: "Support",
-    why: "Support replies need to be warm, accurate and fast. Speaking lets you explain properly instead of sending a terse macro, and Professional style keeps the tone right.",
-    spoken: "hi Sam sorry about that, the sync was paused because your token expired, if you reconnect under settings integrations it'll catch up within a few minutes",
-    written: "Hi Sam, sorry about that. The sync paused because your token expired. If you reconnect under Settings → Integrations, it'll catch up within a few minutes.",
-  },
   social: {
     label: "Social & messaging",
     why: "Posts and DMs sound better spoken: you write the way you talk. Dictate, then pick Concise to tighten it before you post.",
@@ -99,8 +93,6 @@ export const dictationApps: DictationApp[] = [
   { slug: "trello", name: "Trello", logo: "/logos/apps/trello.svg", category: "projects", mode: "Concise", writes: "card descriptions and comments in Trello", tip: "Quick card notes without breaking your flow." },
   { slug: "todoist", name: "Todoist", logo: "/logos/todoist.svg", category: "projects", mode: "Concise", writes: "tasks in Todoist", tip: "Or skip typing entirely: say “remind me to send the deck Friday” and ResolveX can create the Todoist task for you after you approve it." },
   { slug: "figma", name: "Figma", logo: "/logos/apps/figma.svg", category: "projects", mode: "Concise", writes: "comments and design feedback in Figma and FigJam", tip: "Spoken feedback is more specific than typed feedback. Concise keeps it scannable." },
-  { slug: "zendesk", name: "Zendesk", logo: "/logos/apps/zendesk.svg", category: "support", mode: "Professional", writes: "ticket replies and internal notes in Zendesk", tip: "Explain the fix properly instead of reaching for a macro." },
-  { slug: "intercom", name: "Intercom", logo: "/logos/apps/intercom.svg", category: "support", mode: "Professional", writes: "customer replies in the Intercom inbox", tip: "Warm, complete answers at chat speed." },
   { slug: "linkedin", name: "LinkedIn", category: "social", mode: "Polished", writes: "posts, comments and messages on LinkedIn", tip: "Talk through the story, then select it and ask for “more concise” before you post." },
   { slug: "x", name: "X (Twitter)", logo: "/logos/apps/x.svg", category: "social", mode: "Concise", writes: "posts and replies on X", tip: "Concise style keeps it tight and in your own words." },
 ];

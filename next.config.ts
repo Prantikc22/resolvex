@@ -1,52 +1,16 @@
 import type { NextConfig } from "next";
 
-/**
- * ResolveX 1.x (customer-support product) routes are permanently redirected
- * to their closest ResolveX 2.0 equivalent so existing links and indexed
- * pages keep resolving instead of 404ing.
- */
-const legacyFeatureSlugs = [
-  "ai-customer-service-agent",
-  "ai-chatbot-for-website",
-  "ai-phone-agent",
-  "ai-receptionist",
-  "ai-voice-agent-for-website",
-  "ai-sales-agent",
-  "ai-employees",
-  "shared-inbox",
-  "help-center-software",
-  "sales-crm",
-  "customer-service-automation",
-  "live-chat-software",
-];
-
-// v1 compared a customer-support product with help-desk tools; those pages now land on the new comparison hub.
-const legacyCompetitors = ["intercom", "zendesk", "freshdesk", "gorgias", "help-scout", "front", "zoho-desk", "hubspot-service-hub", "kustomer", "gladly", "reamaze", "tidio", "livechat", "crisp", "tawk-to", "chatwoot", "ada", "intercom-fin", "drift", "hubspot-crm", "pipedrive", "zoho-crm", "close", "freshsales", "retell-ai", "vapi", "bland-ai", "synthflow"];
-
+/** Old addresses that still have a real equivalent. Pages of the retired support product answer 410 (src/lib/retired.ts). */
 const legacy: [string, string, boolean][] = [
-  ...legacyCompetitors.map((slug): [string, string, boolean] => [`/compare/${slug}`, "/compare", true]),
   ["/integrations/:app", "/integrations", true],
-  ...legacyCompetitors.map((slug): [string, string, boolean] => [`/alternatives/${slug}`, "/alternatives", true]),
-  ["/use-cases", "/features", true],
-  ["/use-cases/:path*", "/features", true],
-  ["/blog", "/", true],
-  ["/blog/:path*", "/", true],
-  ["/help", "/security", true],
-  ["/help/:path*", "/security", true],
-  ["/support/:path*", "/", true],
-  ["/resources", "/features", true],
   ["/faq", "/pricing", true],
-  ["/demo", "/", true],
   ["/install", "/download", true],
   ["/company", "/about", true],
   ["/contact", "/about", true],
-  ["/status", "/", false],
   ["/data-processing", "/privacy", true],
   ["/shipping-policy", "/refund-policy", true],
   ["/shipping-delivery", "/refund-policy", true],
   ["/invite/:token", "/signup", false],
-  ["/widget/:path*", "/", true],
-  ["/hc-domain", "/", true],
 ];
 
 const nextConfig: NextConfig = {
@@ -68,7 +32,6 @@ const nextConfig: NextConfig = {
         destination: "https://getresolvex.com/download",
         permanent: false,
       },
-      ...legacyFeatureSlugs.map((slug) => ({ source: `/features/${slug}`, destination: "/features", permanent: true })),
       ...legacy.map(([source, destination, permanent]) => ({ source, destination, permanent })),
     ];
   },

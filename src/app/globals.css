@@ -232,3 +232,18 @@ body {
 }
 .rx-rec-ring { animation: rx-rec-ring 2.2s var(--ease-out-quart) infinite; }
 @media (prefers-reduced-motion: reduce) { .rx-rec-ring { animation: none; } }
+
+/* Inbox Closer's painted scenes: anchored to the ground, with the top edge melting into flat sky. */
+.painted-day { --sky: #5099f0; --scene: url(/inbox-closer/day.webp); }
+.painted-night { --sky: #0a1330; --scene: url(/inbox-closer/night.webp); }
+.painted-day, .painted-night {
+  --h: max(600px, 55.6vw);
+  background-color: var(--sky);
+  background-image: linear-gradient(var(--sky), transparent 22%), var(--scene);
+  background-repeat: no-repeat;
+  background-size: 100% var(--h), auto var(--h);
+  background-position: 0 100%, 84% 100%;
+}
+@media (min-width: 768px) {
+  .painted-day, .painted-night { --h: max(900px, 55.6vw); background-position: 0 100%, 88% 100%; }
+}

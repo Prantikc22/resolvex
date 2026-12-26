@@ -1,5 +1,7 @@
 "use client";
 
+import type { ComponentType } from "react";
+import { InboxCloserGlyph } from "@/components/brand/InboxCloserIcon";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
@@ -15,7 +17,6 @@ import {
   CircleDot,
   CreditCard,
   Home,
-  Inbox,
   LogOut,
   MessageSquare,
   Plug,
@@ -52,7 +53,7 @@ const NAV = [
   { href: "/app/dictate", label: "Dictate & paste", icon: AudioLines },
   { href: "/app/memory", label: "Memory", icon: BookOpen },
   { href: "/app/tasks", label: "Tasks & actions", icon: CheckSquare },
-  { href: "/app/inbox-closer", label: "Inbox Closer", icon: Inbox },
+  { href: "/app/inbox-closer", label: "Inbox Closer", icon: InboxCloserGlyph },
   { href: "/app/booked", label: "Booked", icon: CalendarCheck2 },
   { href: "/app/linked", label: "Linked", icon: Waypoints },
   { href: "/app/people", label: "People & projects", icon: Users },
@@ -290,7 +291,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   );
 }
 
-function NavLink({ href, label, icon: Icon, active }: { href: string; label: string; icon: typeof Home; active: boolean }) {
+function NavLink({ href, label, icon: Icon, active }: { href: string; label: string; icon: ComponentType<{ className?: string; strokeWidth?: number | string }>; active: boolean }) {
   return (
     <Link href={href} className={cn("relative flex items-center gap-3 rounded-xl px-3 py-2 text-[14px] transition-colors", active ? "font-medium text-signal-ink" : "text-ink-2 hover:bg-paper-2 hover:text-ink")}>
       {active && <motion.span layoutId="nav-active" className="absolute inset-0 rounded-xl bg-signal-wash" transition={{ type: "spring", stiffness: 500, damping: 40 }} />}

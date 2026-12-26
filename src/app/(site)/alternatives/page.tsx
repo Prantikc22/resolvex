@@ -7,10 +7,10 @@ import { competitors } from "@/lib/compare";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Alternatives to Wispr Flow, Cluely, Otter, Granola, TwinMind and more",
-  description: "Honest lists of the best alternatives to popular AI dictation apps, AI notetakers and meeting assistants — with what each is best for.",
+  title: "Alternatives to Wispr Flow, Inbox Zero, Granola, Otter and more",
+  description: "Honest lists of the best alternatives to popular AI dictation apps, email assistants, AI notetakers and meeting assistants, with what each is best for.",
   path: "/alternatives",
-  keywords: ["Wispr Flow alternative", "Cluely alternative", "TwinMind alternative", "Otter alternative", "Granola alternative", "AI notetaker alternatives"],
+  keywords: ["Wispr Flow alternative", "Inbox Zero alternative", "Superhuman alternative", "Cluely alternative", "TwinMind alternative", "Otter alternative", "Granola alternative", "AI notetaker alternatives"],
 });
 
 export default function AlternativesHub() {

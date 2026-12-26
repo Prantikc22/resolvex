@@ -19,6 +19,36 @@ export const GUIDES_UPDATED = "December 2026";
 
 export const guides: Guide[] = [
   {
+    slug: "best-ai-second-brain-apps",
+    title: "The best AI second brain apps",
+    question: "What is the best AI second brain app?",
+    answer: "It depends on what you want remembered. ResolveX is best for work conversations: it remembers meetings, voice notes and documents, finds the email replies you owe and drafts follow-ups. Notion suits teams who like building their own system, Obsidian suits people who want private files on their own computer, and NotebookLM suits research across documents you upload.",
+    description: "What an AI second brain is, how to choose one, and an honest short list: ResolveX, Notion, Obsidian, NotebookLM and TwinMind.",
+    sections: [
+      { heading: "What is an AI second brain?", body: "An app that keeps what you hear, say and read, so you don't have to. A normal notes app stores what you type and waits for you to find it. An AI second brain captures it with less effort, answers questions about it in plain words, and shows where each answer came from." },
+      { heading: "What to compare", steps: ["What does it capture: typed notes, documents, meetings, voice, email?", "How much filing do you have to do yourself?", "Do answers link back to the source?", "Does it help you act, or only remember?", "Where is your data kept, and can you export or host it?"] },
+      { heading: "The short list", steps: ["ResolveX: best for people whose work happens in calls and email. Remembers conversations and follows them up.", "Notion: best for teams who want documents, databases and AI in one shared place.", "Obsidian: best for private notes in plain files you own, if you enjoy setting things up.", "NotebookLM: best for questions about a set of documents you upload.", "TwinMind: best for capturing conversations through the whole day."] },
+    ],
+    withResolveX: "ResolveX records meetings with no bot, takes voice notes and dictation in any app, and answers from all of it with sources. Inbox Closer then finds the replies you still owe. It runs on Mac, Windows, iPhone, Android and the web, and it's open source.",
+    related: [{ label: "How AI memory works", href: "/features/ai-memory" }, { label: "vs TwinMind", href: "/compare/twinmind" }, { label: "Inbox Closer", href: "/inbox-closer" }],
+    keywords: ["best AI second brain app", "AI second brain", "second brain app", "what is an AI second brain", "personal AI memory app"],
+  },
+  {
+    slug: "find-emails-you-forgot-to-reply-to",
+    title: "How to find emails you forgot to reply to",
+    question: "How do I find emails I haven't replied to?",
+    answer: "Neither Gmail nor Outlook has one button for it. In Gmail, search your inbox for older messages sent straight to you, such as “in:inbox to:me older_than:2d -category:promotions”, then check the ones without your reply. For promises you made, search your sent mail for phrases like “I'll send”. An AI tool such as Inbox Closer does both checks for you and drafts the replies.",
+    description: "Searches you can paste into Gmail and Outlook to find unanswered emails and forgotten promises, plus a way to stop doing it by hand.",
+    sections: [
+      { heading: "In Gmail", steps: ["Search: in:inbox to:me older_than:2d newer_than:30d -category:promotions -category:social", "Open anything with a question in it and check whether your reply is the last message.", "Search your promises: in:sent newer_than:30d (\"I'll send\" OR \"get back to you\" OR \"by Friday\")", "Star what still needs an answer, and reply to the oldest first."] },
+      { heading: "In Outlook", steps: ["Open your inbox and filter to messages sent to you.", "Look for messages without the small reply arrow, which marks the ones you've answered.", "Search Sent Items for “I'll send” and “get back to you”.", "Flag the ones still open so they show up in your tasks."] },
+      { heading: "Why they slip through", body: "Most forgotten emails were read. You opened one between meetings, meant to answer later, and it stopped looking new. Unread counts can't show you those." },
+    ],
+    withResolveX: "Inbox Closer checks your Gmail or Outlook for unanswered questions, promises you made and people who went quiet. It drafts each reply when you tap, and sends only when you say so. The free plan scans once a week.",
+    related: [{ label: "Inbox Closer", href: "/inbox-closer" }, { label: "vs Inbox Zero", href: "/compare/inbox-zero" }, { label: "Follow-up email after a meeting", href: "/guides/draft-follow-up-email-after-meeting" }],
+    keywords: ["find emails I haven't replied to", "unanswered emails Gmail", "emails I forgot to reply to", "find unanswered emails Outlook"],
+  },
+  {
     slug: "record-meetings-without-a-bot",
     title: "How to record a meeting without a bot joining",
     question: "Can you record Zoom, Google Meet or Teams without a notetaker bot joining the call?",
@@ -257,7 +287,7 @@ export const guides: Guide[] = [
       { heading: "What to compare", steps: ["Works in every app, or only some?", "Removes filler words and handles corrections?", "On-device option for privacy and cost?", "Custom vocabulary for names and jargon?", "Price, and whether you need other tools alongside it."] },
       { heading: "The short list", steps: ["Wispr Flow — best if you only want dictation, done very well.", "Superwhisper — best for tinkerers who want on-device models and custom modes.", "Apple Dictation — best free option for short messages.", "ResolveX — best if you also want your meetings remembered and follow-ups done."] },
     ],
-    withResolveX: "ResolveX's dictation works in any Mac app, with Natural, Polished, Concise and Professional styles, on-device or cloud, plus Smart Paste — and it's one part of a bigger second brain.",
+    withResolveX: "ResolveX's dictation works in any Mac or Windows app, with Natural, Polished, Concise and Professional styles, on-device or cloud, plus Smart Paste — and it's one part of a bigger second brain.",
     related: [{ label: "vs Wispr Flow", href: "/compare/wispr-flow" }, { label: "vs Superwhisper", href: "/compare/superwhisper" }, { label: "vs Apple Dictation", href: "/compare/apple-dictation" }],
     keywords: ["best AI dictation app", "best dictation app for Mac", "best speech to text Mac", "AI voice typing Mac"],
   },

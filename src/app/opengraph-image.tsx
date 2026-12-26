@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "ResolveX — Speak it. Remember it. Get it done.";
+export const alt = "ResolveX: your AI second brain for work";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -22,7 +22,7 @@ export default function OpengraphImage() {
           <div>Remember it.</div>
           <div style={{ color: "#1d6bff" }}>Get it done.</div>
         </div>
-        <div style={{ fontSize: 26, color: "#475569" }}>AI dictation · meeting memory · approved follow-ups · Mac, iPhone, Windows, Android & web</div>
+        <div style={{ fontSize: 26, color: "#475569" }}>Your AI second brain for work · Mac, Windows, iPhone, Android & web</div>
       </div>
     ),
     size,

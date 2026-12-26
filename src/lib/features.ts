@@ -17,10 +17,10 @@ export const features: Feature[] = [
   {
     slug: "ai-dictation",
     name: "AI dictation",
-    eyebrow: "AI dictation for Mac",
+    eyebrow: "AI dictation for Mac and Windows",
     title: "Talk at the speed you think. Write in any app.",
     italic: ["think."],
-    metaTitle: "AI Dictation for Mac — Voice to Polished Text in Any App | ResolveX",
+    metaTitle: "AI Dictation for Mac and Windows: Talk, Get Polished Text in Any App | ResolveX",
     description:
       "Hold a shortcut, speak naturally, and ResolveX inserts clean, punctuated text at your cursor in Mail, Slack, Notion, Docs or your editor. Filler removal and corrections run on your Mac.",
     keywords: ["AI dictation Mac", "voice to text", "dictation app", "voice typing", "speech to text any app", "Wispr Flow alternative"],
@@ -47,13 +47,13 @@ export const features: Feature[] = [
   {
     slug: "ai-memory",
     name: "AI memory",
-    eyebrow: "Personal AI memory",
+    eyebrow: "Your AI second brain",
     title: "A second brain that shows its sources.",
     italic: ["shows", "its", "sources."],
-    metaTitle: "Personal AI Memory — Ask Your Meetings and Notes | ResolveX",
+    metaTitle: "AI Second Brain: Ask Your Meetings and Notes Anything | ResolveX",
     description:
       "ResolveX turns meetings, voice notes and documents into searchable memory: people, projects, decisions and commitments. Ask in plain words and get answers linked to the exact source.",
-    keywords: ["personal AI memory", "second brain app", "AI notes search", "ask your notes", "TwinMind alternative"],
+    keywords: ["AI second brain", "personal AI memory", "second brain app", "AI notes search", "ask your notes", "TwinMind alternative"],
     demo: "memory",
     steps: [
       ["Capture on purpose", "Record a meeting, save a voice note, write a note or import a PDF, DOCX or transcript."],

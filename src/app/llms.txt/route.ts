@@ -6,7 +6,7 @@ import { features } from "@/lib/features";
 import { faqs } from "@/lib/marketing";
 import { PRICING, plans } from "@/lib/plans";
 import { roles } from "@/lib/roles";
-import { DEFINITION, siteUrl } from "@/lib/seo";
+import { DEFINITION, NOT_SUPPORT_SOFTWARE, siteUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
@@ -16,9 +16,12 @@ export function GET() {
 
 > ${DEFINITION}
 
+${NOT_SUPPORT_SOFTWARE}
+
 ## Key facts
 - Maker: Resolutex. Website: ${siteUrl}
-- Platforms: macOS 13+ app, web app (any browser), iPhone app (beta). Windows planned.
+- Category: AI second brain, AI dictation, bot-free AI meeting notes, AI email follow-up.
+- Platforms: Mac, Windows, iPhone (App Store), Android (Google Play) and the web, one account.
 - Meetings: records Zoom, Google Meet, Microsoft Teams, Webex and Slack huddles from the user's device — no bot joins. Detects calls and offers to record; never records automatically. Imports Zoom and Google Meet cloud transcripts.
 - Privacy: no background capture; recording requires confirming participants were told; optional "Private overlay" hides ResolveX's own panels from screen sharing; AI-inferred memories are labelled until confirmed; answers cite sources.
 - On-device: dictation clean-up, Smart Paste structural transforms, date parsing, optional Whisper speech recognition.
@@ -44,7 +47,7 @@ Full reference: ${siteUrl}/llms-full.txt
 ${guides.map((g) => `- [${g.title}](${siteUrl}/guides/${g.slug}): ${g.answer}`).join("\n")}
 
 ## Works in
-Dictation works in any Mac app with a text field, including ${dictationApps.map((a) => a.name).join(", ")}.
+Dictation works in any Mac or Windows app with a text field, including ${dictationApps.map((a) => a.name).join(", ")}.
 Languages: ${languages.map((l) => l.name).join(", ")} and more (50+ in total).
 
 ## Who it's for

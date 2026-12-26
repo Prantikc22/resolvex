@@ -10,15 +10,16 @@ import { competitors, REVIEWED } from "@/lib/compare";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "ResolveX vs Wispr Flow, Otter, Granola, Cluely, TwinMind & more",
+  title: "ResolveX vs Wispr Flow, Inbox Zero, Granola, Otter & more",
   description: "Honest comparisons of ResolveX with popular AI dictation, meeting-notes and AI assistant tools — what each is best at, and when to choose which.",
   path: "/compare",
   keywords: ["best AI dictation app", "best AI meeting notes app", "Wispr Flow vs Otter", "AI notetaker comparison", "AI work assistant comparison"],
 });
 
 const MATRIX: [string, boolean][] = [
-  ["Dictation into any Mac app", true],
+  ["Dictation into any Mac or Windows app", true],
   ["Meeting notes without a bot", true],
+  ["Finds and drafts the email replies you owe", true],
   ["Memory you can ask, with cited sources", true],
   ["Live help during calls", true],
   ["Smart Paste (clipboard reshaping)", true],
@@ -36,8 +37,8 @@ export default function ComparePage() {
         <h1 className="display mt-5 max-w-5xl text-[52px] md:text-[96px]"><SetType text="Four tools, or one?" italic={["one?"]} /></h1>
         <div className="mt-10 max-w-3xl">
           <ShortAnswer
-            question="How is ResolveX different from Wispr Flow, Otter, Granola or Cluely?"
-            answer="Each of those tools does one job well — dictation, meeting notes, or in-call help. ResolveX does those jobs in one app that shares one memory, and then follows through: the follow-up email, reminder and calendar invite are prepared from what was said and run only after you approve them."
+            question="How is ResolveX different from Wispr Flow, Inbox Zero, Granola or Otter?"
+            answer="Each is strongest at one job: dictation, email or meeting notes. ResolveX is an AI second brain that does those jobs in one app with one memory, and then follows through: the follow-up email, reminder and calendar invite are prepared from what was said and run only after you approve them."
             updated={REVIEWED}
           />
         </div>

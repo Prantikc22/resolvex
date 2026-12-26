@@ -1,11 +1,12 @@
 "use client";
 
+import { InboxCloserIcon } from "@/components/brand/InboxCloserIcon";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, BellOff, Check, Clock, Inbox, Lock, MailCheck, RefreshCw, Sparkles } from "lucide-react";
+import { ArrowUpRight, BellOff, Check, Clock, Lock, MailCheck, RefreshCw, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { Badge, Button, ErrorNote, Skeleton, Textarea } from "@/components/ui";
 import { api, useApi } from "@/lib/client/api";
@@ -90,7 +91,7 @@ function InboxCloserInner() {
       <section className="-mx-4 -mt-6 bg-ink px-4 pt-7 pb-7 text-paper md:mx-0 md:mt-0 md:rounded-[28px] md:p-9">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="flex items-center gap-2 text-[13px] font-medium text-[#9aa7bd]"><Inbox className="size-4" /> Inbox Closer</p>
+            <p className="flex items-center gap-2 text-[13px] font-medium text-[#9aa7bd]"><InboxCloserIcon className="size-7" /> Inbox Closer</p>
             <h1 className="mt-2 text-[34px] font-semibold leading-[1.05] tracking-[-0.04em] md:text-[46px]">
               Close every loop <span className="serif font-normal italic">in your inbox.</span>
             </h1>

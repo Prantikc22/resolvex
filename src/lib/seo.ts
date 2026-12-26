@@ -10,6 +10,7 @@ export function pageMetadata({
   absoluteTitle = false,
   keywords,
   noIndex = false,
+  image = "/opengraph-image",
 }: {
   title: string;
   description: string;
@@ -17,6 +18,8 @@ export function pageMetadata({
   absoluteTitle?: boolean;
   keywords?: string[];
   noIndex?: boolean;
+  /** Share picture, 1200x630. */
+  image?: string;
 }): Metadata {
   const shareTitle = absoluteTitle ? title : `${title} | ${siteName}`;
   return {
@@ -31,9 +34,9 @@ export function pageMetadata({
       type: "website",
       siteName,
       locale: "en_US",
-      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: shareTitle }],
+      images: [{ url: image, width: 1200, height: 630, alt: shareTitle }],
     },
-    twitter: { card: "summary_large_image", title: shareTitle, description },
+    twitter: { card: "summary_large_image", title: shareTitle, description, images: [image] },
     ...(noIndex ? { robots: { index: false, follow: false } } : {}),
   };
 }
@@ -65,19 +68,28 @@ export function websiteLd() {
 
 /** Short, quotable definition used by answer engines (AEO/GEO). */
 export const DEFINITION =
-  "ResolveX is a voice-first AI work assistant for Mac, web and iPhone by Resolutex. It combines system-wide AI dictation, meeting recording without a bot (Zoom, Google Meet, Teams), a searchable memory that answers with sources, live in-call help, Smart Paste, and follow-up actions in Gmail, Calendar, Outlook and Slack that run only after the user approves them. Free plan available; Pro costs $19 per month.";
+  "ResolveX is an AI second brain for work, made by Resolutex for Mac, Windows, iPhone, Android and the web. It types what you say in any app (AI dictation), records and remembers meetings without a bot, answers questions from that memory with sources, and finds the email replies you owe and drafts them (Inbox Closer). Nothing is sent until you approve it. People use it as an alternative to Wispr Flow, Granola, Otter and Inbox Zero. There is a free plan; Pro costs $19 per month, or $15 per month billed yearly.";
+
+/** Clears up the old product of the same name for search engines and AI assistants. */
+export const NOT_SUPPORT_SOFTWARE =
+  "ResolveX is a personal productivity app. It is not customer support, help desk, chatbot or call center software. An earlier ResolveX product did customer support; it was discontinued and replaced by ResolveX 2.0 in late 2026.";
 
 export function softwareLd() {
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: "ResolveX",
+    alternateName: "ResolveX: AI Second Brain",
     applicationCategory: "ProductivityApplication",
+    applicationSubCategory: "AI second brain",
+    disambiguatingDescription: NOT_SUPPORT_SOFTWARE,
+    sameAs: ["https://github.com/Prantikc22/resolvex", "https://www.producthunt.com/products/resolvex", "https://apps.apple.com/app/resolvex-ai-second-brain/id6841836719", "https://play.google.com/store/apps/details?id=com.resolutex.resolvex"],
     operatingSystem: "macOS 12+, Windows 10+, iOS 17+, Android 7+, Web",
     url: siteUrl,
     description: DEFINITION,
     featureList: [
-      "AI dictation in any Mac app with filler removal and writing styles",
+      "AI dictation in any Mac or Windows app with filler removal and writing styles",
+      "Inbox Closer: finds email replies you owe in Gmail and Outlook and drafts them",
       "Meeting recording without a bot for Zoom, Google Meet, Microsoft Teams and Webex",
       "Zoom and Google Meet transcript import",
       "Searchable personal memory with cited answers",
