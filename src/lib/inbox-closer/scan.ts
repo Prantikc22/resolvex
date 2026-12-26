@@ -83,7 +83,7 @@ export async function scanInbox(ctx: RequestContext, trigger: "manual" | "schedu
   const collected: MailThread[] = [];
   for (const provider of providers) {
     try {
-      const { me, threads } = await recentThreads(ctx, provider, days, 100);
+      const { me, threads } = await recentThreads(ctx, provider, days, 150);
       if (me) {
         await ctx.db
           .from("integrations")

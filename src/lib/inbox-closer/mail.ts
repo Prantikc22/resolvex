@@ -96,20 +96,23 @@ function gmailMessage(raw: Record<string, unknown>, me: string | null): MailMess
 
 async function fetchGmail(ctx: Ctx, days: number, max: number) {
   const me = await gmailAddress(ctx);
-  const data = await executeTool({
-    ...ctx,
-    toolkit: "gmail",
-    tool: "GMAIL_FETCH_EMAILS",
-    arguments: {
-      user_id: "me",
-      query: `newer_than:${days}d -in:chats -category:promotions -category:social -category:forums`,
-      max_results: max,
-      include_payload: true,
-      // Message text is only guaranteed with verbose on; without it we'd judge threads on a snippet.
-      verbose: true,
-    },
-  });
-  const messages = ((data.messages ?? []) as Record<string, unknown>[]).map((m) => gmailMessage(m, me));
+  // Bulk and automatic mail is left out here, so a busy inbox still reaches
+  // back the full window. The user's own mail always counts.
+  const robots = ["noreply", "no-reply", "donotreply", "notifications", "notification", "mailer-daemon"].map((r) => `-from:${r}`).join(" ");
+  const query = `newer_than:${days}d -in:chats -category:promotions -category:social -category:forums ${robots} {from:me -unsubscribe}`;
+  const messages: MailMessage[] = [];
+  let page: string | undefined;
+  do {
+    const data = await executeTool({
+      ...ctx,
+      toolkit: "gmail",
+      tool: "GMAIL_FETCH_EMAILS",
+      // Message text is only guaranteed with verbose on. The raw payload repeats it and can exceed the size limit.
+      arguments: { user_id: "me", query, max_results: 50, include_payload: false, verbose: true, ...(page ? { page_token: page } : {}) },
+    });
+    messages.push(...((data.messages ?? []) as Record<string, unknown>[]).map((m) => gmailMessage(m, me)));
+    page = (data.nextPageToken as string | undefined) || undefined;
+  } while (page && messages.length < max);
   return { me, messages };
 }
 

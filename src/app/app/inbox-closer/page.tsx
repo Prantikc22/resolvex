@@ -54,6 +54,8 @@ function InboxCloserInner() {
       if (!quiet) toast.success(next.result.found ? `Found ${next.result.found} open loop${next.result.found === 1 ? "" : "s"}` : `Checked ${next.result.threads} threads. Nothing new.`);
     } catch (err) {
       toast.error((err as Error).message);
+      // Another tab or the morning scan may have found something since.
+      void reload();
     } finally {
       setScanning(false);
     }
