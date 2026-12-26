@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Check, Hand, Lock, Minus, ShieldCheck, Tag } from "lucide-react";
+import { DownloadButton } from "@/components/marketing/DownloadButton";
 import { Reveal, SetType } from "@/components/marketing/Reveal";
 import { FaqPanes } from "@/components/marketing/FaqList";
 import { PricingPlans, StackValue } from "@/components/marketing/PricingPlans";
 import { integrationCatalog } from "@/lib/integrations/catalog";
 import { plans } from "@/lib/plans";
-import { faqs } from "@/lib/marketing";
+import { homeFaqs } from "@/lib/marketing";
 
 export function SectionHead({ eyebrow, title, italic = [], body, className = "" }: { eyebrow: string; title: string; italic?: string[]; body?: string; className?: string }) {
   return (
@@ -211,7 +212,7 @@ export function Pricing() {
   return (
     <section id="pricing" className="border-t border-line">
       <div className="mx-auto max-w-[1240px] px-5 py-28 md:px-8">
-        <SectionHead eyebrow="Pricing" title="Free to start. One plan when you’re ready." italic={["ready."]} body="Pro includes every capability: $15 a month billed yearly, or $19 month to month. Founding Lifetime is a single one-time payment, only for the first 500 members." />
+        <SectionHead eyebrow="Pricing" title="Free to start. One plan when you’re ready." italic={["ready."]} body="Start with the free plan. Pro is $15 a month billed yearly, or $19 month to month. Or pay once and keep it for life." />
         <div className="mt-14">
           <PricingPlans compact />
         </div>
@@ -224,10 +225,10 @@ export function Pricing() {
 }
 
 const PROMISES = [
-  { icon: Hand, title: "Nothing runs in the background.", body: "Recording and screen capture start only when you press a key or a button. Meeting detection just offers." },
+  { icon: Hand, title: "It never records on its own.", body: "Recording and screen capture start only when you press a key or a button. When a call starts, it only offers." },
   { icon: ShieldCheck, title: "You approve what leaves.", body: "Emails, invites and messages go out only after you approve that exact step." },
-  { icon: Tag, title: "Guesses stay labelled.", body: "Inferred tasks stay “suggested” until you confirm. Every answer links to its source." },
-  { icon: Lock, title: "Your data stays yours.", body: "Isolated per workspace, encrypted, exportable, deletable. Audio is kept only if you choose." },
+  { icon: Tag, title: "You can check every answer.", body: "Each one links to the meeting or note it came from. If it isn’t there, it says so." },
+  { icon: Lock, title: "Your data stays yours.", body: "Encrypted, and yours to export or delete at any time. Audio is kept only if you choose." },
 ];
 
 export function Trust() {
@@ -238,7 +239,7 @@ export function Trust() {
           <div>
             <p className="label !text-[#9aa7bd]">Built to be trusted</p>
             <h2 className="display mt-4 max-w-3xl text-[40px] md:text-[60px]">
-              <SetType text="A coworker, not a surveillance tool." italic={["coworker,"]} />
+              <SetType text="You press the button. Always." italic={["Always"]} />
             </h2>
           </div>
           <Link href="/security" className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-white/20 px-4 py-2 text-[14.5px] transition-colors hover:bg-white/10 md:self-end">
@@ -272,7 +273,7 @@ export function Faq() {
       <div className="mx-auto max-w-[1240px] px-5 py-24 md:px-8 md:py-28">
         <SectionHead eyebrow="Questions" title="Straight answers." italic={["answers."]} className="mx-auto text-center" />
         <div className="mt-12">
-          <FaqPanes items={faqs} />
+          <FaqPanes items={homeFaqs} />
         </div>
       </div>
     </section>
@@ -292,9 +293,7 @@ export function FinalCta() {
             <Link href="/signup" className="rounded-full bg-signal px-7 py-4 text-[16px] font-medium text-white transition-transform hover:-translate-y-0.5">
               Start free
             </Link>
-            <Link href="/download" className="rounded-full border border-ink px-7 py-4 text-[16px] font-medium transition-colors hover:bg-ink hover:text-paper">
-              Download for Mac
-            </Link>
+            <DownloadButton />
           </div>
           <p className="mt-4 text-[13px] text-muted">Mac · Windows · iPhone · Android · Web</p>
         </Reveal>

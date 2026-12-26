@@ -46,7 +46,7 @@ export function DemoVideo() {
             </h2>
           </div>
           <p className="max-w-sm text-[15px] leading-relaxed text-[#9aa7bd]">
-            One take in the web app. You don&apos;t need it open to record: on Mac or Windows press Ctrl+⌥+N from any app (or let it catch your Zoom call); on your phone say “Record a voice note in ResolveX”. It all lands in the same memory.
+            A real recording of the app: one call, the notes, a question, and the follow-up.
           </p>
         </div>
 
@@ -111,7 +111,7 @@ export function DemoVideo() {
           </ol>
         </div>
         <p className="mt-6 text-[12.5px] text-[#8592ab]">
-          Recorded on the ResolveX web app, 2 December 2026. The call is two synthetic voices played into the microphone; everything after that is the product running live. Waits are sped up where marked. The email isn&apos;t sent because no Gmail account was connected — it stays a draft until you approve it.
+          Recorded in the ResolveX web app, December 2026. The two voices on the call are synthetic, and waits are sped up where marked. The email stays a draft because nothing is sent until you approve it.
         </p>
       </div>
     </section>
