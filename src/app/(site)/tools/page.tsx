@@ -26,7 +26,7 @@ export default function ToolsPage() {
       <JsonLd data={breadcrumbLd([["Free tools", "/tools"]])} />
       <section className="mx-auto max-w-[1240px] px-5 pt-20 pb-12 md:px-8">
         <p className="label">Free tools</p>
-        <h1 className="display mt-5 max-w-4xl text-[52px] md:text-[96px]"><SetType text="Useful, free, and private." /></h1>
+        <h1 className="display mt-5 max-w-4xl text-[52px] md:text-[96px]"><SetType text="Useful, free, and private." accent="and private." now /></h1>
         <p className="mt-6 max-w-xl text-[18px] text-ink-2">Every tool runs entirely in your browser. Nothing you type or paste is uploaded, and there&apos;s no sign-up.</p>
       </section>
       {GROUPS.map(([label, slugs]) => (

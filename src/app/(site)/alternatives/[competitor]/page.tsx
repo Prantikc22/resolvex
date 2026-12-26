@@ -10,6 +10,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { competitors, getCompetitor, REVIEWED } from "@/lib/compare";
 import { alternativesFor, groupOf, NEED } from "@/lib/landing/alternatives";
 import { absoluteUrl, breadcrumbLd, faqLd, pageMetadata } from "@/lib/seo";
+import { SetType } from "@/components/marketing/Reveal";
 
 type Props = { params: Promise<{ competitor: string }> };
 export const dynamicParams = false;
@@ -71,7 +72,7 @@ export default async function AlternativesPage({ params }: Props) {
       <JsonLd data={[faqLd(faq), itemList, breadcrumbLd([["Alternatives", "/alternatives"], [`${c.name} alternatives`, `/alternatives/${c.slug}`]])]} />
       <section className="mx-auto max-w-[1240px] px-5 pt-20 pb-12 md:px-8">
         <p className="label">{c.category} · reviewed {REVIEWED}</p>
-        <h1 className="display mt-5 max-w-4xl text-[44px] md:text-[80px]">The best {c.name} alternatives.</h1>
+        <h1 className="display mt-5 max-w-4xl text-[44px] md:text-[80px]"><SetType text={`The best ${c.name} alternatives.`} now /></h1>
         <p className="mt-6 max-w-2xl text-[19px] leading-relaxed text-ink-2">For people who want to {need}. An honest list — including when {c.name} is still the right pick.</p>
         <div className="mt-10"><ShortAnswer question={faq[0].q} answer={answer} updated={REVIEWED} /></div>
       </section>

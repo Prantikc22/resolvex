@@ -156,7 +156,7 @@ export function InboxCloserPlay() {
             {done && (
               <motion.div initial={reduce ? false : { opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: reduce ? 0 : 0.35, duration: 0.6, ease: [0.16, 1, 0.3, 1] }} className="absolute inset-0 grid place-content-center justify-items-center px-6 text-center">
                 <InboxCloserIcon className="size-24" />
-                <p className="mt-6 text-[32px] leading-tight font-semibold tracking-[-0.04em] text-balance md:text-[40px]">Nobody is waiting on you.</p>
+                <p className="mt-6 text-[32px] leading-tight font-semibold tracking-[-0.04em] text-balance md:text-[40px]">Nobody is <span className="accent">waiting on you.</span></p>
                 <button type="button" onClick={again} className="mt-6 inline-flex items-center gap-2 rounded-full border border-ink/20 px-5 py-2.5 text-[15px] font-medium hover:border-ink"><RotateCcw className="size-4" /> Play it again</button>
               </motion.div>
             )}

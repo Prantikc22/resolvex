@@ -45,7 +45,7 @@ export default async function CompareDetail({ params }: Props) {
       <section className="mx-auto max-w-[1240px] px-5 pt-20 pb-12 md:px-8">
         <Link href="/compare" className="label hover:text-ink">← All comparisons</Link>
         <h1 className="display mt-5 max-w-5xl text-[52px] md:text-[96px]">
-          <SetType text={`ResolveX vs ${c.name}`} />
+          <SetType text={`ResolveX vs ${c.name}`} accent="ResolveX" now />
         </h1>
         <div className="mt-10 max-w-3xl">
           <ShortAnswer question={`What's the difference between ResolveX and ${c.name}?`} answer={c.shortAnswer} updated={REVIEWED} />
@@ -88,7 +88,7 @@ export default async function CompareDetail({ params }: Props) {
       </section>
       <section className="border-t border-line">
         <div className="mx-auto grid max-w-[1240px] gap-12 px-5 py-20 md:px-8 lg:grid-cols-[0.8fr_1.2fr]">
-          <h2 className="display text-[44px]">Questions</h2>
+          <h2 className="display text-[44px]"><SetType text="Questions" /></h2>
           <FaqList items={faq} />
         </div>
       </section>

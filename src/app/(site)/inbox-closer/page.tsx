@@ -6,7 +6,7 @@ import { ArrowRight, ArrowUpRight, Check, Laptop, Mail, Mic, Minus, Smartphone }
 import { InboxCloserIcon } from "@/components/brand/InboxCloserIcon";
 import { FaqList } from "@/components/marketing/FaqList";
 import { InboxCloserPlay } from "@/components/marketing/InboxCloserPlay";
-import { Reveal } from "@/components/marketing/Reveal";
+import { Reveal, SetType } from "@/components/marketing/Reveal";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PRICING } from "@/lib/plans";
 import { breadcrumbLd, faqLd, pageMetadata, siteUrl } from "@/lib/seo";
@@ -91,9 +91,7 @@ export default function InboxCloserPage() {
       {/* Morning: the mailbox is overflowing. */}
       <section className="painted-day relative px-5 pt-14 pb-[330px] text-center text-ink [image-rendering:pixelated] md:pt-20 md:pb-[430px]">
         <InboxCloserIcon className="mx-auto size-[84px] md:size-[104px]" />
-        <h1 className="display mx-auto mt-7 max-w-[1080px] text-[50px] leading-[0.98] text-balance sm:text-[76px] lg:text-[108px]">
-          Find every reply you forgot.
-        </h1>
+        <h1 className="display mx-auto mt-7 max-w-[1080px] text-[50px] leading-[0.98] text-balance sm:text-[76px] lg:text-[108px]"><SetType text="Find every reply you forgot." accent="you forgot." now /></h1>
         <p className="mx-auto mt-7 max-w-[620px] text-[19px] leading-relaxed font-medium text-balance md:text-[22px]">Inbox Closer spots who is still waiting on you in Gmail or Outlook, and writes the reply. You tap Send.</p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <Link href={START} className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-7 py-4 text-[17px] font-medium text-white transition-transform hover:-translate-y-0.5">Get Inbox Closer <ArrowRight className="size-4" /></Link>
@@ -105,7 +103,7 @@ export default function InboxCloserPage() {
       <section id="try" className="scroll-mt-16 py-20 md:py-28">
         <div className="mx-auto max-w-[1240px] px-5 md:px-8">
           <Tag>Try it here</Tag>
-          <h2 className={H2}>A messy inbox, closed.</h2>
+          <h2 className={H2}><SetType text="A messy inbox, closed." accent="closed." /></h2>
         </div>
         <div className="mt-4"><InboxCloserPlay /></div>
       </section>
@@ -113,7 +111,7 @@ export default function InboxCloserPage() {
       <section id="how" className="scroll-mt-16 bg-stone py-20 md:py-28">
         <div className="mx-auto max-w-[1240px] px-5 md:px-8">
           <Tag>What it catches</Tag>
-          <h2 className={H2}>The emails that cost you.</h2>
+          <h2 className={H2}><SetType text="The emails that cost you." accent="cost you." /></h2>
           <div className="mt-12 grid gap-4 md:grid-cols-6">
             <Card wide tag="Promises" title="The things you said you’d do" body="“I’ll send it Friday” becomes a deadline. If Friday passes, it goes to the top of your list.">
               <div className={PANEL}>
@@ -169,7 +167,7 @@ export default function InboxCloserPage() {
       <section className="py-20 md:py-28">
         <div className="mx-auto max-w-[1000px] px-5 md:px-8">
           <Tag>Compared</Tag>
-          <h2 className={H2}>Inbox Closer or Inbox Zero?</h2>
+          <h2 className={H2}><SetType text="Inbox Closer or Inbox Zero?" accent="Inbox Closer" /></h2>
           <p className="mt-5 max-w-[640px] text-[18px] leading-relaxed text-ink-2">Both clean up your inbox. Only one also takes your meeting notes without a bot and types for you in every app, for less.</p>
           <div className="relative mt-10 overflow-hidden rounded-[22px] shadow-[0_0_0_1px_var(--color-line)]">
             <table className="w-full text-left text-[14px] sm:text-[16px]">
@@ -189,7 +187,7 @@ export default function InboxCloserPage() {
         <div className="mx-auto grid max-w-[1240px] gap-12 px-5 md:px-8 lg:grid-cols-2">
           <div>
             <Tag className="text-[#ffc65c]">Learn</Tag>
-            <h2 className={cn(H2, "text-paper")}>What is an open loop?</h2>
+            <h2 className={cn(H2, "text-paper")}><SetType text="What is an open loop?" /></h2>
             <p className="mt-6 max-w-[500px] text-[18px] leading-relaxed text-forest-ink">An email conversation someone still expects something from: a question you haven’t answered, a promise you haven’t kept, or a message nobody replied to.</p>
             <p className="mt-4 max-w-[500px] text-[18px] leading-relaxed text-forest-ink">Unread counts don’t show them, because you’ve usually read the email already. Inbox Closer looks at what was asked and whether it was answered.</p>
           </div>
@@ -205,7 +203,7 @@ export default function InboxCloserPage() {
 
       <section id="price" className="scroll-mt-16 py-20 md:py-28">
         <div className="mx-auto max-w-[940px] px-5 md:px-8">
-          <div className="text-center"><Tag>Price</Tag><h2 className={H2}>One price. The whole app.</h2></div>
+          <div className="text-center"><Tag>Price</Tag><h2 className={H2}><SetType text="One price. The whole app." accent="The whole app." /></h2></div>
           <div className="mt-12 grid gap-4 md:grid-cols-2">
             <Plan dark name="ResolveX Pro" price={`$${PRICING.proYearly / 12}`} per={`a month billed yearly, or $${PRICING.proMonthly} monthly`} items={["A scan every morning", "Drafts and nudges for every open loop", "Sorting, labels and bulk unsubscribe", "Plus dictation, meeting notes, memory and booking"]} href="/signup?next=/app/billing" cta="Get Pro" />
             <Plan name="Founding Lifetime" price={`$${PRICING.lifetime}`} per="once, not a subscription" items={["Inbox Closer, for life", "1,500 AI requests every month", "300 cloud voice minutes every month", "Everything else in Pro"]} href="/pricing" cta="See Lifetime" />
@@ -215,14 +213,14 @@ export default function InboxCloserPage() {
 
       <section className="border-t border-line py-20 md:py-28">
         <div className="mx-auto grid max-w-[1240px] gap-10 px-5 md:px-8 lg:grid-cols-[0.7fr_1.3fr]">
-          <div><h2 className={H2}>Questions</h2><p className="mt-4 text-[17px] text-ink-2">Still unsure? <a href="mailto:hello@resolutex.com" className="underline underline-offset-4">Write to us</a>.</p></div>
+          <div><h2 className={H2}><SetType text="Questions" /></h2><p className="mt-4 text-[17px] text-ink-2">Still unsure? <a href="mailto:hello@resolutex.com" className="underline underline-offset-4">Write to us</a>.</p></div>
           <FaqList items={FAQ} />
         </div>
       </section>
 
       {/* Evening: the flag is down. */}
       <section className="painted-night px-5 pt-24 pb-[320px] text-center text-white [image-rendering:pixelated] md:pt-32 md:pb-[380px]">
-        <h2 className="display mx-auto max-w-[900px] text-[48px] leading-[1] text-balance md:text-[92px]">Close your inbox. Close your laptop.</h2>
+        <h2 className="display mx-auto max-w-[900px] text-[48px] leading-[1] text-balance md:text-[92px]"><SetType text="Close your inbox. Close your laptop." accent="Close your laptop." /></h2>
         <Link href={START} className="mt-10 inline-flex items-center gap-2 rounded-full bg-white px-7 py-4 text-[17px] font-medium text-ink transition-transform hover:-translate-y-0.5">Get Inbox Closer <ArrowRight className="size-4" /></Link>
       </section>
     </>

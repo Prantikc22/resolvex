@@ -13,7 +13,7 @@ export default function FeaturesPage() {
     <>
       <section className="mx-auto max-w-[1240px] px-5 pt-20 pb-16 md:px-8">
         <p className="label">Features</p>
-        <h1 className="display mt-5 max-w-4xl text-[56px] md:text-[96px]"><SetType text="Six habits. One assistant." /></h1>
+        <h1 className="display mt-5 max-w-4xl text-[56px] md:text-[96px]"><SetType text="Six habits. One assistant." accent="One assistant." now /></h1>
       </section>
       <section className="mx-auto max-w-[1240px] px-5 pb-24 md:px-8">
         <ul className="border-t border-ink">

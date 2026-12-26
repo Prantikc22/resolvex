@@ -24,14 +24,14 @@ export default function PricingPage() {
       <JsonLd data={[softwareLd(), faqLd(pricingFaq)]} />
       <section className="mx-auto max-w-[1240px] px-5 pt-20 pb-14 md:px-8">
         <p className="label">Pricing</p>
-        <h1 className="display mt-5 max-w-4xl text-[56px] md:text-[104px]"><SetType text="Simple. Honest. Yours." /></h1>
+        <h1 className="display mt-5 max-w-4xl text-[56px] md:text-[104px]"><SetType text="Simple. Honest. Yours." accent="Yours." now /></h1>
         <p className="mt-6 max-w-xl text-[18px] text-ink-2">Every capability on every paid plan. Clear monthly allowances shown in the app. No seats, no add-ons, no surprise bills.</p>
       </section>
       <section className="mx-auto max-w-[1240px] px-5 pb-16 md:px-8"><PricingPlans /></section>
       <section className="mx-auto max-w-[1240px] px-5 pb-24 md:px-8"><StackValue /></section>
       <section className="border-t border-line">
         <div className="mx-auto grid max-w-[1240px] gap-12 px-5 py-24 md:px-8 lg:grid-cols-[0.8fr_1.2fr]">
-          <h2 className="display text-[44px]">Billing questions</h2>
+          <h2 className="display text-[44px]"><SetType text="Billing questions" /></h2>
           <FaqList items={pricingFaq} />
         </div>
       </section>

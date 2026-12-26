@@ -1,12 +1,12 @@
 # Native apps and working files are not part of the website build.
-desktop/
-ios/
-android/
-scripts/demo-video/
-e2e/
+/desktop/
+/ios/
+/android/
+/scripts/demo-video/
+/e2e/
 *.local
 .env*
 !.env.example
-launch/
-videos/
+/launch/
+/videos/
 /open-source/

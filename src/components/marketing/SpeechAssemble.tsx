@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { Check, Mic } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { SetType } from "@/components/marketing/Reveal";
 
 /**
  * Scroll-driven: the words you actually said float loose across the page.
@@ -74,9 +75,7 @@ export function SpeechAssemble() {
       <div className="sticky top-0 flex h-screen flex-col overflow-hidden pt-24 md:pt-28">
         <div className="mx-auto w-full max-w-[1240px] px-5 text-center md:px-8">
           <p className="label !text-forest-ink">How it feels</p>
-          <h2 className="display mx-auto mt-3 max-w-3xl text-[34px] md:text-[56px]">
-            Say it messy. Send it clean.
-          </h2>
+          <h2 className="display mx-auto mt-3 max-w-3xl text-[34px] md:text-[56px]"><SetType text="Say it messy. Send it clean." accent="Send it clean." /></h2>
         </div>
 
         <div ref={stage} className="relative mx-auto mt-6 w-full max-w-[1240px] flex-1 px-5 md:px-8">

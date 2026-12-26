@@ -6,6 +6,7 @@ import { FinalCta } from "@/components/marketing/Sections";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getGuide, guides, GUIDES_UPDATED } from "@/lib/landing/guides";
 import { articleLd, breadcrumbLd, faqLd, howToLd, pageMetadata } from "@/lib/seo";
+import { SetType } from "@/components/marketing/Reveal";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -36,7 +37,7 @@ export default async function GuidePage({ params }: Props) {
       <article>
         <header className="mx-auto max-w-[860px] px-5 pt-20 pb-10 md:px-8">
           <p className="label">Guide · updated {GUIDES_UPDATED}</p>
-          <h1 className="display mt-5 text-[40px] md:text-[64px]">{g.title}</h1>
+          <h1 className="display mt-5 text-[40px] md:text-[64px]"><SetType text={`${g.title}`} now /></h1>
           <div className="mt-10"><ShortAnswer question={g.question} answer={g.answer} /></div>
         </header>
         <div className="mx-auto max-w-[860px] space-y-12 px-5 pb-16 md:px-8">

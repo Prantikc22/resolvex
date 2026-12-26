@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { SetType } from "@/components/marketing/Reveal";
 
 const MESSY = "so umm basically we need to, like, move the launch to friday because design needs uh one more day and can you, you know, check the press list by wednesday?   ";
 const CLEAN = "We're moving the launch to Friday so design gets one more day. Could you confirm the press list by Wednesday?   ";
@@ -117,9 +118,7 @@ export function SpeechBand() {
     <section className="overflow-hidden border-t border-line pt-20 pb-10 md:py-24">
       <div className="mx-auto max-w-[1240px] px-5 text-center md:px-8">
         <p className="label">How it feels</p>
-        <h2 className="display mx-auto mt-4 max-w-3xl text-[36px] md:text-[56px]">
-          Talk like you think. Send what you mean.
-        </h2>
+        <h2 className="display mx-auto mt-4 max-w-3xl text-[36px] md:text-[56px]"><SetType text="Talk like you think. Send what you mean." accent="Send what you mean." /></h2>
       </div>
       <div className="mt-6 md:mt-2">
         <SpeechRibbon />

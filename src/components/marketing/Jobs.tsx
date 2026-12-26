@@ -9,7 +9,7 @@ import { ActDemo } from "@/components/marketing/demos/ActDemo";
 import { DictationDemo } from "@/components/marketing/demos/DictationDemo";
 import { MemoryDemo } from "@/components/marketing/demos/MemoryDemo";
 import { InboxCloserPlay } from "@/components/marketing/InboxCloserPlay";
-import { Reveal } from "@/components/marketing/Reveal";
+import { Reveal, SetType } from "@/components/marketing/Reveal";
 import { MeetingDemo } from "@/components/marketing/Story";
 import { worksWith } from "@/lib/works-with";
 import { cn } from "@/lib/utils";
@@ -17,12 +17,12 @@ import { cn } from "@/lib/utils";
 const WRAP = "mx-auto max-w-[1240px] px-5 md:px-8";
 const H2 = "display text-[42px] leading-[1.02] text-balance md:text-[72px]";
 
-function Head({ tag, title, body, href, cta }: { tag: string; title: string; body: string; href: string; cta: string }) {
+function Head({ tag, title, accent, body, href, cta }: { tag: string; title: string; accent: string; body: string; href: string; cta: string }) {
   return (
     <div className="grid gap-x-12 gap-y-5 lg:grid-cols-[1.25fr_1fr] lg:items-end">
       <div>
         <p className="mb-4 text-[16px] font-semibold text-signal-ink">{tag}</p>
-        <h2 className={H2}>{title}</h2>
+        <h2 className={H2}><SetType text={`${title} ${accent}`} accent={accent} /></h2>
       </div>
       <div>
         <p className="text-[18px] leading-relaxed text-ink-2 md:text-[19px]">{body}</p>
@@ -55,14 +55,14 @@ export function Jobs() {
     <>
       <section id="talk" className="scroll-mt-16 py-20 md:py-28">
         <div className={WRAP}>
-          <Head tag="Stop typing" title="Say it messy. Send it clean." body="Hold one key in any app and talk. The ums disappear, “no wait, Friday” gets fixed, and clean text lands where your cursor is." href="/features/ai-dictation" cta="More about dictation" />
+          <Head tag="Stop typing" title="Say it messy." accent="Send it clean." body="Hold one key in any app and talk. The ums disappear, “no wait, Friday” gets fixed, and clean text lands where your cursor is." href="/features/ai-dictation" cta="More about dictation" />
           <Reveal className="mt-12"><DictationDemo /></Reveal>
         </div>
       </section>
 
       <section id="remember" className="scroll-mt-16 bg-stone py-20 md:py-28">
         <div className={WRAP}>
-          <Head tag="Stop taking notes" title="Be in the call. Ask later." body="ResolveX records from your own device, so no bot joins. Then ask anything, and get the answer with the exact quote and time." href="/features/meeting-notes" cta="More about meeting notes" />
+          <Head tag="Stop taking notes" title="Be in the call." accent="Ask later." body="ResolveX records from your own device, so no bot joins. Then ask anything, and get the answer with the exact quote and time." href="/features/meeting-notes" cta="More about meeting notes" />
           <div className="mt-12 grid gap-4 [&>*]:min-w-0 lg:grid-cols-[1.05fr_1fr]">
             <Reveal><MeetingDemo /></Reveal>
             <motion.div onViewportEnter={() => setMemory(true)} viewport={{ once: true, margin: "-20%" }}><MemoryDemo active={memory} /></motion.div>
@@ -72,7 +72,7 @@ export function Jobs() {
 
       <section id="reply" className="scroll-mt-16 py-20 md:py-28">
         <div className={cn(WRAP, "mb-6")}>
-          <Head tag="Stop forgetting replies" title="Nobody left waiting on you." body="Inbox Closer reads your Gmail or Outlook, finds the people you haven’t answered, and writes each reply. You press Send. Included in Pro. Try it here." href="/inbox-closer" cta="More about Inbox Closer" />
+          <Head tag="Stop forgetting replies" title="Nobody left" accent="waiting on you." body="Inbox Closer reads your Gmail or Outlook, finds the people you haven’t answered, and writes each reply. You press Send. Included in Pro. Try it here." href="/inbox-closer" cta="More about Inbox Closer" />
         </div>
         <InboxCloserPlay />
       </section>
@@ -81,7 +81,7 @@ export function Jobs() {
         <div className={cn(WRAP, "grid items-center gap-12 [&>*]:min-w-0 lg:grid-cols-[1fr_1.15fr]")}>
           <div>
             <p className="mb-4 text-[16px] font-semibold text-signal-ink">And after the call</p>
-            <h2 className={H2}>Say it once. It’s done.</h2>
+            <h2 className={H2}><SetType text="Say it once. It’s done." accent="It’s done." /></h2>
             <p className="mt-6 max-w-[480px] text-[18px] leading-relaxed text-ink-2 md:text-[19px]">“Send Dana the recap and remind me to call her Friday.” It writes the email and sets the reminder. Nothing goes out until you approve it.</p>
             <Link href="/features/follow-ups" className="group mt-5 inline-flex items-center gap-1.5 text-[16px] font-medium text-signal-ink">More about follow-ups <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></Link>
           </div>
@@ -171,7 +171,7 @@ export function AlsoIncluded() {
   return (
     <section id="mcp" className="scroll-mt-16 py-20 md:py-28">
       <div className={WRAP}>
-        <h2 className={H2}>Six more things it does.</h2>
+        <h2 className={H2}><SetType text="Six more things it does." accent="it does." /></h2>
         <p className="mt-5 max-w-[560px] text-[18px] leading-relaxed text-ink-2 md:text-[19px]">Same account, nothing extra to buy.</p>
         <ul className="mt-12 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {EXTRAS.map((e) => (

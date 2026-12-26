@@ -73,7 +73,7 @@ export function BeforeAfter() {
           <div>
             <p className="label">Where your week leaks</p>
             <h2 className="display mt-3 max-w-3xl text-[44px] md:text-[72px]">
-              <SetType text="See what changes with one second brain." />
+              <SetType text="See what changes with one second brain." accent="one second brain." />
             </h2>
           </div>
           <div className="inline-flex self-start rounded-full border border-line bg-card p-1 lg:self-end" role="tablist" aria-label="Compare your week">
@@ -169,7 +169,7 @@ export function OneBrain() {
         <div>
           <p className="label !text-[#8592ab]">Why one app</p>
           <h2 className="display mt-3 text-[44px] md:text-[72px]">
-            <SetType text="Six apps forget. One brain remembers." />
+            <SetType text="Six apps forget. One brain remembers." accent="One brain remembers." />
           </h2>
           <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-[#d5ddeb]">
             Separate tools don&apos;t talk to each other, so you become the glue — copying notes into emails and chasing your own promises. In ResolveX it&apos;s one memory:

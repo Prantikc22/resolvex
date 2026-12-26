@@ -44,11 +44,13 @@ export function WorksWithColumn({
   focus,
   eyebrow = "Works with",
   title = "Plugged into the apps your day already runs on.",
+  accent = "already runs on.",
   body = "No new inbox, no new calendar, no new habit. ResolveX works through your own accounts and acts only after you approve.",
 }: {
   focus?: Product;
   eyebrow?: string;
   title?: string;
+  accent?: string;
   body?: string;
 }) {
   const ordered = focus ? [...worksWith.filter((a) => a.products.includes(focus)), ...worksWith.filter((a) => !a.products.includes(focus))] : worksWith;
@@ -61,7 +63,7 @@ export function WorksWithColumn({
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p className="label">{eyebrow}</p>
           <h2 className="display mt-4 text-[40px] md:text-[60px]">
-            <SetType text={title} />
+            <SetType text={title} accent={accent} />
           </h2>
           <Reveal delay={0.2}>
             <p className="mt-6 max-w-md text-[17px] leading-relaxed text-ink-2">{body}</p>

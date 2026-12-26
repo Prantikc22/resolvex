@@ -6,6 +6,7 @@ import { FinalCta } from "@/components/marketing/Sections";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { categories, dictationApps, getApp } from "@/lib/landing/apps";
 import { breadcrumbLd, faqLd, howToLd, pageMetadata } from "@/lib/seo";
+import { SetType } from "@/components/marketing/Reveal";
 
 type Props = { params: Promise<{ app: string }> };
 export const dynamicParams = false;
@@ -44,7 +45,7 @@ export default async function DictationAppPage({ params }: Props) {
           <AppBadge name={a.name} logo={a.logo} />
           <p className="label">Dictation · {cat.label}</p>
         </div>
-        <h1 className="display mt-6 max-w-4xl text-[46px] md:text-[84px]">Talk instead of typing in {a.name}.</h1>
+        <h1 className="display mt-6 max-w-4xl text-[46px] md:text-[84px]"><SetType text={`Talk instead of typing in ${a.name}.`} now /></h1>
         <p className="mt-6 max-w-2xl text-[19px] leading-relaxed text-ink-2">
           Hold one key, say what you mean, and clean, punctuated text lands in {a.name}. Use it for {a.writes}. Filler words vanish, “scratch that” works, and nothing is sent until you hit send.
         </p>

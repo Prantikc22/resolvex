@@ -2,10 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useClientValue } from "@/lib/client/use-client-value";
 import { ArrowUpRight, Quote } from "lucide-react";
 import { publishedTestimonials, type Testimonial } from "@/lib/testimonials";
 import { cn } from "@/lib/utils";
+import { SetType } from "@/components/marketing/Reveal";
 
 const TONES: Record<NonNullable<Testimonial["tone"]>, string> = {
   paper: "bg-[#ffffff] text-ink border-line shadow-[0_18px_40px_-28px_rgba(11,18,32,0.35)]",
@@ -18,7 +20,7 @@ const TONES: Record<NonNullable<Testimonial["tone"]>, string> = {
  * Until there are approved quotes, an honest note takes the slot.
  */
 export function Testimonials() {
-  const reduce = useReducedMotion();
+  const reduce = useClientValue(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches, false);
   const items = publishedTestimonials;
   if (items.length === 0) return <FoundingNote />;
   if (items.length < 4 || reduce) {
@@ -56,7 +58,7 @@ function Shell({ children }: { children: React.ReactNode }) {
     <section className="overflow-hidden border-t border-line bg-paper-2 py-24 text-ink md:py-28">
       <div className="mx-auto max-w-[1240px] px-5 md:px-8">
         <p className="label">In their words</p>
-        <h2 className="display mt-4 text-[40px] md:text-[60px]">People who stopped losing what was said.</h2>
+        <h2 className="display mt-4 text-[40px] md:text-[60px]"><SetType text="People who stopped losing what was said." accent="losing what was said." /></h2>
       </div>
       {children}
     </section>

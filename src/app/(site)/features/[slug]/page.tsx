@@ -34,7 +34,7 @@ export default async function FeaturePage({ params }: Props) {
       <section className="mx-auto max-w-[1240px] px-5 pt-16 pb-20 md:px-8 md:pt-24">
         <p className="label">{f.eyebrow}</p>
         <h1 className="display mt-5 max-w-5xl text-[48px] md:text-[96px]">
-          <SetType text={f.title} />
+          <SetType text={f.title} accent={f.accent} now />
         </h1>
         <Reveal delay={0.3}>
           <p className="mt-8 max-w-2xl text-[18px] leading-relaxed text-ink-2 md:text-[20px]">{f.description}</p>
@@ -77,7 +77,7 @@ export default async function FeaturePage({ params }: Props) {
         <div className="mx-auto grid max-w-[1240px] gap-12 px-5 py-20 md:px-8 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
             <p className="label">Questions</p>
-            <h2 className="display mt-4 text-[44px]">About {f.name.toLowerCase()}</h2>
+            <h2 className="display mt-4 text-[44px]"><SetType text={`About ${f.name.toLowerCase()}`} /></h2>
           </div>
           <FaqList items={f.faq} />
         </div>

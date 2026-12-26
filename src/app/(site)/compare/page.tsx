@@ -34,7 +34,7 @@ export default function ComparePage() {
       <JsonLd data={breadcrumbLd([["Compare", "/compare"]])} />
       <section className="mx-auto max-w-[1240px] px-5 pt-20 pb-12 md:px-8">
         <p className="label">Compare</p>
-        <h1 className="display mt-5 max-w-5xl text-[52px] md:text-[96px]"><SetType text="Four tools, or one?" /></h1>
+        <h1 className="display mt-5 max-w-5xl text-[52px] md:text-[96px]"><SetType text="Four tools, or one?" accent="or one?" now /></h1>
         <div className="mt-10 max-w-3xl">
           <ShortAnswer
             question="How is ResolveX different from Wispr Flow, Inbox Zero, Granola or Otter?"
@@ -59,7 +59,7 @@ export default function ComparePage() {
       </section>
       <section className="border-t border-line">
         <div className="mx-auto max-w-[1240px] px-5 py-20 md:px-8">
-          <h2 className="display text-[40px] md:text-[56px]">What ResolveX includes</h2>
+          <h2 className="display text-[40px] md:text-[56px]"><SetType text="What ResolveX includes" /></h2>
           <p className="mt-3 max-w-2xl text-[15px] text-muted">We only list what ResolveX does. For what other tools include, see each comparison — we describe them from their own public pages.</p>
           <ul className="mt-8 border-t border-ink">
             {MATRIX.map(([label, yes]) => (

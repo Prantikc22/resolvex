@@ -170,7 +170,7 @@ export function RealPain() {
       <div className="mx-auto max-w-[1240px] px-5 py-28 md:px-8">
         <p className="label">The real problem</p>
         <h2 className="display mt-4 max-w-5xl text-[44px] md:text-[80px]">
-          <SetType text="The parts of work nobody should still do by hand." />
+          <SetType text="The parts of work nobody should still do by hand." accent="by hand." />
         </h2>
         <ul className="mt-14 border-t border-ink">
           {PAINS.map(([pain, fix, href], i) => (
@@ -272,7 +272,7 @@ export function Meetings() {
         <div>
           <p className="label">Meetings</p>
           <h2 className="display mt-4 text-[44px] md:text-[72px]">
-            <SetType text="Works with every call. No bot in the room." />
+            <SetType text="Works with every call. No bot in the room." accent="No bot in the room." />
           </h2>
           <Reveal delay={0.2}>
             <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-ink-2">
@@ -335,7 +335,7 @@ export function YourAI() {
         <div className="order-1 lg:order-2">
           <p className="label">Bring your own AI</p>
           <h2 className="display mt-4 text-[44px] md:text-[72px]">
-            <SetType text="Your memory, inside the AI you already use." />
+            <SetType text="Your memory, inside the AI you already use." accent="inside the AI you already use." />
           </h2>
           <Reveal delay={0.2}>
             <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-ink-2">
@@ -369,7 +369,7 @@ export function OneApp() {
           <div>
             <p className="label">One app instead of four</p>
             <h2 className="display mt-4 max-w-3xl text-[44px] md:text-[72px]">
-              <SetType text="Everything shares one memory." />
+              <SetType text="Everything shares one memory." accent="one memory." />
             </h2>
           </div>
           <p className="max-w-md text-[16px] leading-relaxed text-ink-2">
@@ -407,7 +407,7 @@ export function Roles({ roles }: { roles: { slug: string; name: string; descript
       <div className="mx-auto max-w-[1240px] px-5 py-28 md:px-8">
         <p className="label !text-[#8592ab]">Built for people who live in conversations</p>
         <h2 className="display mt-4 max-w-4xl text-[44px] md:text-[72px]">
-          <SetType text="Made for how you actually work." />
+          <SetType text="Made for how you actually work." accent="actually work." />
         </h2>
         <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-night-line bg-night-line md:grid-cols-2 lg:grid-cols-3">
           {roles.map((role, i) => (

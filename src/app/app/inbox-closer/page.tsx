@@ -95,7 +95,7 @@ function InboxCloserInner() {
           <div>
             <p className="flex items-center gap-2 text-[13px] font-medium text-[#9aa7bd]"><InboxCloserIcon className="size-7" /> Inbox Closer</p>
             <h1 className="mt-2 text-[34px] font-semibold leading-[1.05] tracking-[-0.04em] md:text-[46px]">
-              Close every loop in your inbox.
+              Close every loop <span className="accent">in your inbox.</span>
             </h1>
             <p className="mt-2 max-w-xl text-[15px] text-[#c4cede]">Every reply you owe, and everyone who owes you one. Drafted in your voice, sent only when you say so.</p>
           </div>

@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { categories, dictationApps, type AppCategory } from "@/lib/landing/apps";
 import { languages } from "@/lib/landing/languages";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
+import { SetType } from "@/components/marketing/Reveal";
 
 export const metadata: Metadata = pageMetadata({
   title: "Voice dictation in every Mac app",
@@ -21,7 +22,7 @@ export default function DictationHub() {
       <JsonLd data={[breadcrumbLd([["Dictation", "/dictation"]])]} />
       <section className="mx-auto max-w-[1240px] px-5 pt-20 pb-14 md:px-8">
         <p className="label">Dictation</p>
-        <h1 className="display mt-5 max-w-4xl text-[46px] md:text-[84px]">If you can type there, you can talk there.</h1>
+        <h1 className="display mt-5 max-w-4xl text-[46px] md:text-[84px]"><SetType text="If you can type there, you can talk there." now /></h1>
         <p className="mt-6 max-w-2xl text-[19px] leading-relaxed text-ink-2">ResolveX works in any app on your Mac with a text field. Here are guides for the ones people use most.</p>
         <StartCta />
       </section>

@@ -6,6 +6,7 @@ import { FinalCta } from "@/components/marketing/Sections";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getLanguage, languages } from "@/lib/landing/languages";
 import { breadcrumbLd, faqLd, pageMetadata } from "@/lib/seo";
+import { SetType } from "@/components/marketing/Reveal";
 
 type Props = { params: Promise<{ lang: string }> };
 export const dynamicParams = false;
@@ -38,7 +39,7 @@ export default async function LanguagePage({ params }: Props) {
       <JsonLd data={[faqLd(faq), breadcrumbLd([["Languages", "/dictation"], [l.name, `/languages/${l.slug}`]])]} />
       <section className="mx-auto max-w-[1240px] px-5 pt-20 pb-14 md:px-8">
         <p className="label">Languages · {l.native}</p>
-        <h1 className="display mt-5 max-w-4xl text-[46px] md:text-[84px]">Speak {l.name}. Get it written.</h1>
+        <h1 className="display mt-5 max-w-4xl text-[46px] md:text-[84px]"><SetType text={`Speak ${l.name}. Get it written.`} now /></h1>
         <p className="mt-6 max-w-2xl text-[19px] leading-relaxed text-ink-2">
           Dictate in {l.name} into any app on your Mac, record {l.name} meetings without a bot, and ask your memory questions — answers come back in the language you asked in.
         </p>

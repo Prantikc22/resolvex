@@ -5,6 +5,7 @@ import { FinalCta } from "@/components/marketing/Sections";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { guides } from "@/lib/landing/guides";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
+import { SetType } from "@/components/marketing/Reveal";
 
 export const metadata: Metadata = pageMetadata({
   title: "Guides: meeting notes, dictation and follow-ups",
@@ -19,7 +20,7 @@ export default function GuidesHub() {
       <JsonLd data={[breadcrumbLd([["Guides", "/guides"]])]} />
       <section className="mx-auto max-w-[1240px] px-5 pt-20 pb-12 md:px-8">
         <p className="label">Guides</p>
-        <h1 className="display mt-5 max-w-4xl text-[46px] md:text-[84px]">Straight answers to work questions.</h1>
+        <h1 className="display mt-5 max-w-4xl text-[46px] md:text-[84px]"><SetType text="Straight answers to work questions." now /></h1>
         <p className="mt-6 max-w-2xl text-[19px] leading-relaxed text-ink-2">Each guide answers the question first, gives steps that work with any tool, and says plainly where ResolveX fits — and where it doesn&apos;t.</p>
       </section>
       <section className="mx-auto max-w-[1240px] px-5 pb-24 md:px-8">

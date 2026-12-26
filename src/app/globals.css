@@ -193,6 +193,16 @@ body {
 }
 
 /* Premium surfaces: a soft lit edge on dark sections, no candy gradients. */
+@keyframes set-now { from { transform: translateY(105%); } }
+.set-now { animation: set-now 1s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+@media (prefers-reduced-motion: reduce) { .set-now { animation: none; } }
+
+/* The one phrase in a heading that carries the point. Lighter on dark, deeper on the painted sky. */
+.accent { color: var(--color-signal); }
+.text-paper .accent, .text-white .accent { color: #7db4ff; }
+.painted-day .accent { color: #0b3aa8; }
+.painted-night .accent { color: #ffc65c; }
+
 .surface-forest {
   /* Brand showcase: deep navy with a luminous blue horizon, like the brand art. */
   background:

@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useInView } from "motion/react";
 import { Pause, Play } from "lucide-react";
 import { DEMO_CHAPTERS } from "@/lib/demo-video";
 import { cn } from "@/lib/utils";
+import { SetType } from "@/components/marketing/Reveal";
 
 /**
  * The real product, recorded end to end. Plays muted when in view; chapter
@@ -41,9 +42,7 @@ export function DemoVideo() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="label !text-[#9aa7bd]">The real product, recorded</p>
-            <h2 className="display mt-4 max-w-3xl text-[40px] md:text-[60px]">
-              Watch it work. No mockups.
-            </h2>
+            <h2 className="display mt-4 max-w-3xl text-[40px] md:text-[60px]"><SetType text="Watch it work. No mockups." accent="No mockups." /></h2>
           </div>
           <p className="max-w-sm text-[15px] leading-relaxed text-[#9aa7bd]">
             A real recording of the app: one call, the notes, a question, and the follow-up.

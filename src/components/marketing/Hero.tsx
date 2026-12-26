@@ -10,6 +10,7 @@ import { DownloadButton } from "@/components/marketing/DownloadButton";
 import { VoiceField } from "@/components/marketing/VoiceField";
 import { ANDROID_APP_URL, IOS_APP_URL } from "@/lib/storeLinks";
 import { cn } from "@/lib/utils";
+import { SetType } from "@/components/marketing/Reveal";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -21,9 +22,7 @@ export function Hero() {
     <section className="relative overflow-hidden">
       <VoiceField className="pointer-events-none absolute inset-x-0 top-0 h-[620px] w-full" />
       <div className="relative mx-auto max-w-[1240px] px-5 pt-12 text-center md:px-8 md:pt-16">
-        <motion.h1 {...rise(0)} className="display mx-auto text-[52px] leading-[0.98] text-balance sm:text-[80px] lg:text-[100px]">
-          Your second brain for work.
-        </motion.h1>
+        <h1 className="display mx-auto text-[52px] leading-[0.98] text-balance sm:text-[80px] lg:text-[100px]"><SetType text="Your second brain for work." accent="second brain" now /></h1>
         <motion.p {...rise(0.12)} className="mx-auto mt-6 max-w-[680px] text-[19px] leading-relaxed text-balance text-ink-2 md:text-[22px]">
           ResolveX types what you say, remembers your meetings, and finds the emails you forgot to answer.
         </motion.p>

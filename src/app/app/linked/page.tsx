@@ -62,7 +62,7 @@ function CopyBlock({ code, label }: { code: string; label?: string }) {
 export default function LinkedPage() {
   return (
     <div>
-      <PageHeader eyebrow="Linked" title={<>Your memory, in every tool you use.</>}>
+      <PageHeader eyebrow="Linked" title={<>Your memory, <span className="accent">in every tool you use.</span></>}>
         <p className="mt-2 max-w-2xl text-[15px] text-ink-2">Let Claude, Cursor and other AI apps search your meetings, notes and inbox loops. Send what ResolveX captures to Zapier, Make, n8n or your own server.</p>
       </PageHeader>
       <div className="space-y-10">

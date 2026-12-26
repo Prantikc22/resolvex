@@ -31,7 +31,7 @@ export default function OpenSourcePage() {
       <section className="mx-auto max-w-[1240px] px-5 pt-16 pb-20 md:px-8 md:pt-24">
         <p className="label">Open source · AGPL-3.0</p>
         <h1 className="display mt-6 max-w-5xl text-[52px] md:text-[92px]">
-          <SetType text="All of ResolveX. Yours to run." />
+          <SetType text="All of ResolveX. Yours to run." accent="Yours to run." now />
         </h1>
         <Reveal delay={0.3}>
           <p className="mt-8 max-w-2xl text-[18px] leading-relaxed text-ink-2 md:text-[20px]">Every line that runs getresolvex.com is on GitHub: dictation, meeting memory, follow-ups, Inbox Closer, Booked and Linked, plus the desktop and iPhone apps. Read it, audit it, change it, host it yourself.</p>
@@ -83,7 +83,7 @@ docker compose up -d --build`}</pre>
         <div className="mx-auto grid max-w-[1240px] gap-10 px-5 py-20 md:grid-cols-[1fr_1.2fr] md:px-8">
           <div>
             <p className="label">Just the inbox</p>
-            <h2 className="display mt-4 text-[36px] md:text-[52px]">Inbox Closer Community</h2>
+            <h2 className="display mt-4 text-[36px] md:text-[52px]"><SetType text="Inbox Closer Community" /></h2>
           </div>
           <div>
             <p className="text-[17px] leading-relaxed text-ink-2">A small standalone app that finds every reply you owe and everyone who owes you one, over IMAP, and saves the reply to your Drafts. Works with Gmail, Outlook.com, Fastmail and any IMAP mailbox, with OpenRouter, OpenAI or a local model. No database to set up.</p>
@@ -95,7 +95,7 @@ docker compose up -d --build`}</pre>
       <section className="border-t border-line">
         <div className="mx-auto max-w-[900px] px-5 py-24 md:px-8">
           <p className="label">Questions</p>
-          <h2 className="display mt-4 text-[36px] md:text-[52px]">Open source, answered.</h2>
+          <h2 className="display mt-4 text-[36px] md:text-[52px]"><SetType text="Open source, answered." /></h2>
           <div className="mt-10"><FaqList items={FAQ} /></div>
         </div>
       </section>
