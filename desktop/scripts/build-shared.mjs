@@ -8,7 +8,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const lib = resolve(root, "../src/lib/text");
 await build({
   stdin: {
-    contents: `export * from "./cleanup"; export * from "./smart-paste"; export { classify } from "./intent"; export { createCoachTrigger, livePieceSeconds } from "./live-pieces";`,
+    contents: `export * from "./cleanup"; export * from "./smart-paste"; export { classify } from "./intent"; export { createCoachTrigger, livePieceSeconds } from "./live-pieces"; export { createWorkerPool } from "./worker-pool";`,
     resolveDir: lib,
     loader: "ts",
   },

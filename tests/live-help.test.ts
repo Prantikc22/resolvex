@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createCoachTrigger, PauseCutter } from "../src/lib/text/live-pieces";
+import { createWorkerPool } from "../src/lib/text/worker-pool";
 import { latestQuestion } from "../src/lib/text/live";
 
 const RATE = 16_000;
@@ -43,6 +44,29 @@ test("the cut falls inside the pause, so the next word keeps its start", () => {
   assert.ok(c.carrySeconds >= 0.3 && c.carrySeconds <= 0.5, String(c.carrySeconds));
   c.reset();
   assert.equal(c.carrySeconds, 0);
+});
+test("a wait before speaking doesn't count as a long stretch of talking", () => {
+  assert.deepEqual(cuts([[14, 0.001], [2, 0.08], [0.5, 0.001], [3, 0.08]]), []);
+});
+test("a new upload starts right away while an earlier one is still busy", async () => {
+  const jobs: string[] = [];
+  const log: string[] = [];
+  const pool = createWorkerPool(2, async () => {
+    for (let job = jobs.shift(); job; job = jobs.shift()) {
+      log.push(`start ${job}`);
+      await new Promise((r) => setTimeout(r, job === "slow" ? 60 : 5));
+      log.push(`end ${job}`);
+    }
+  });
+  jobs.push("slow");
+  pool.wake();
+  await new Promise((r) => setTimeout(r, 10));
+  for (const j of ["question", "third"]) {
+    jobs.push(j);
+    pool.wake();
+  }
+  await pool.idle();
+  assert.deepEqual(log, ["start slow", "start question", "end question", "start third", "end third", "end slow"]);
 });
 test("digital silence is marked droppable, faint sound is not", () => {
   const c = new PauseCutter({ minSeconds: 4, maxSeconds: 45 });

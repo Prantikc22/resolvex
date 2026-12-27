@@ -5,9 +5,9 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { app } = require("electron");
 const { getSettings, getToken } = require("./store");
+const { createWorkerPool } = require("./shared/text");
 
 const dir = () => path.join(app.getPath("userData"), "pending-pieces");
-let running = false;
 let listener = () => {};
 let savedListener = () => {};
 
@@ -60,34 +60,40 @@ async function uploadOne(file) {
   return { ok: false, status: response.status, error: body.error };
 }
 
-async function drain() {
-  if (running) return;
-  running = true;
+/** Pieces being sent, plus those already stored (so a stale listing can't send one again). */
+const taken = new Set();
+
+// A few at once, so a question never waits behind the sentence before it.
+const pool = createWorkerPool(3, async () => {
   let backoff = 1000;
-  try {
-    for (;;) {
-      const files = pending();
-      listener({ pending: files.length });
-      if (!files.length) break;
-      let result;
-      try {
-        // What other people said goes first: live help answers their questions.
-        result = await uploadOne(files.find((f) => f.endsWith("-system.json")) ?? files[0]);
-      } catch {
-        result = { ok: false, status: 0, error: "Offline — saved on this Mac, will upload when you're back online." };
-      }
-      if (result.ok) {
-        backoff = 1000;
-        continue;
-      }
-      listener({ pending: files.length, error: result.error });
-      if (result.status === 402 || result.status === 401) break; // needs user action
-      await new Promise((r) => setTimeout(r, backoff));
-      backoff = Math.min(backoff * 2, 60_000);
+  for (;;) {
+    listener({ pending: pending().length });
+    const files = pending().filter((f) => !taken.has(f));
+    if (!files.length) break;
+    // What other people said goes first: live help answers their questions.
+    const file = files.find((f) => f.endsWith("-system.json")) ?? files[0];
+    taken.add(file);
+    let result;
+    try {
+      result = await uploadOne(file);
+    } catch {
+      result = { ok: false, status: 0, error: "Offline — saved on this Mac, will upload when you're back online." };
     }
-  } finally {
-    running = false;
+    if (result.ok) {
+      backoff = 1000;
+      continue;
+    }
+    taken.delete(file);
+    listener({ pending: pending().length, error: result.error });
+    if (result.status === 402 || result.status === 401) break; // needs user action
+    await new Promise((r) => setTimeout(r, backoff));
+    backoff = Math.min(backoff * 2, 60_000);
   }
+});
+
+/** Starts sending whatever is waiting. Offline, it keeps retrying in the background. */
+function drain() {
+  pool.wake();
 }
 
 function pendingFor(captureId) {

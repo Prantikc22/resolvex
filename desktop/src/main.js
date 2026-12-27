@@ -583,9 +583,9 @@ async function stopCapture({ open = true } = {}) {
   }
   state.meeting = null;
   broadcastMeeting({ finishing: true });
-  await queue.drain();
+  queue.drain();
   const deadline = Date.now() + 120_000;
-  while (queue.pendingFor(m.captureId) > 0 && Date.now() < deadline) await new Promise((r) => setTimeout(r, 1500));
+  while (queue.pendingFor(m.captureId) > 0 && Date.now() < deadline) await new Promise((r) => setTimeout(r, 300));
   if (queue.pendingFor(m.captureId) > 0) {
     broadcastMeeting();
     return { error: "Some audio is still uploading. It's saved on this Mac and will finish automatically; then open the meeting and press Process." };
@@ -890,7 +890,7 @@ if (!app.requestSingleInstanceLock()) {
     startReminderPolling();
     startMeetingDetection();
     void refreshMe();
-    void queue.drain();
+    queue.drain();
     if (process.env.RESOLVEX_SMOKE) {
       setTimeout(async () => {
         const status = { signedIn: signedIn(), permissions: platform.permissions(), asr: asr.capability(), shortcuts: globalShortcut.isRegistered(getSettings().smartPasteShortcut), windows: BrowserWindow.getAllWindows().length };

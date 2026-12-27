@@ -95,21 +95,17 @@ export const POST = route<{ id: string }>(async (request, ctx, { id }) => {
     throw new HttpError(400, "Send audio or transcribed segments.", "invalid_input");
   }
 
-  // Re-read right before writing to merge with any piece saved meanwhile.
-  const { data: fresh } = await ctx.db.from("captures").select("segments,metadata,content,duration_seconds").eq("id", id).single();
-  const freshMeta = (fresh?.metadata ?? {}) as Record<string, unknown> & { received?: string[] };
-  const merged = [...((fresh?.segments ?? []) as Segment[]), ...newSegments].sort((a, b) => (a.start_ms ?? 0) - (b.start_ms ?? 0));
+  // Pieces are transcribed side by side; the database merges them one at a time.
   const retainDays = ctx.preferences.retain_audio_days ?? 0;
-  const { error } = await ctx.db
-    .from("captures")
-    .update({
-      segments: merged,
-      content: merged.map((s) => s.text).join(" "),
-      language: language ?? undefined,
-      metadata: { ...freshMeta, received: [...(freshMeta.received ?? []), pieceKey], engine: audio instanceof File ? "cloud" : "local" },
-      ...(retainDays > 0 ? { audio_expires_at: new Date(Date.now() + retainDays * 86_400_000).toISOString() } : {}),
-    })
-    .eq("id", id);
+  const { error } = await ctx.db.rpc("append_capture_segments", {
+    target_capture: id,
+    target_workspace: ctx.workspaceId,
+    piece_key: pieceKey,
+    new_segments: newSegments,
+    piece_engine: audio instanceof File ? "cloud" : "local",
+    piece_language: language ?? null,
+    audio_expiry: retainDays > 0 ? new Date(Date.now() + retainDays * 86_400_000).toISOString() : null,
+  });
   if (error) throw error;
   return json({ ok: true, segments: newSegments, seconds });
 });

@@ -115,7 +115,7 @@ final class Recorder {
         elapsed = Date().timeIntervalSince(startedAt)
         lock.lock()
         let held = Double(buffer.count) / rate
-        let paused = cutsAtPauses && held >= 4 && voiced >= 0.3 && quiet >= (held >= 15 ? 0.35 : 0.7)
+        let paused = cutsAtPauses && held >= 4 && voiced >= 0.3 && quiet >= (voiced >= 12 ? 0.35 : 0.7)
         let ready = held >= pieceSeconds || paused
         lock.unlock()
         if ready { shipPiece(atPause: true) }

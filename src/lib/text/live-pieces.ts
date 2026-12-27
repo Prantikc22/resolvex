@@ -31,8 +31,8 @@ export class PauseCutter {
 
     if (this.seconds >= this.options.maxSeconds) return true;
     if (this.seconds < this.options.minSeconds || this.voiced < 0.3) return false;
-    // After a long stretch of talking, a breath is enough.
-    return this.quiet >= (this.seconds >= 15 ? 0.35 : 0.7);
+    // After a long stretch of talking (not waiting), a breath is enough.
+    return this.quiet >= (this.voiced >= 12 ? 0.35 : 0.7);
   }
 
   /** Nothing but digital silence: there is nothing to transcribe or bill. */
