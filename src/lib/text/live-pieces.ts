@@ -8,7 +8,8 @@ export class PauseCutter {
   private voiced = 0;
   private quiet = 0;
   private floor = 0.003;
-  private loudest = 0;
+  private lead = 0;
+  private heard = false;
 
   constructor(private options: { minSeconds: number; maxSeconds: number }) {}
 
@@ -20,9 +21,11 @@ export class PauseCutter {
     const rms = Math.sqrt(sum / frame.length);
     const dt = frame.length / sampleRate;
     this.seconds += dt;
-    this.loudest = Math.max(this.loudest, rms);
     // Follow the room's background noise: down quickly, up slowly.
     this.floor += (rms - this.floor) * (rms < this.floor ? 0.2 : Math.min(1, dt * 0.02));
+    // Anything above the room itself counts as heard, even faint or distant speech.
+    if (rms > Math.max(0.002, this.floor * 1.5)) this.heard = true;
+    if (!this.heard) this.lead += dt;
     const speechLevel = Math.min(0.02, Math.max(0.006, this.floor * 3));
     if (rms > speechLevel) {
       this.voiced += dt;
@@ -31,13 +34,18 @@ export class PauseCutter {
 
     if (this.seconds >= this.options.maxSeconds) return true;
     if (this.seconds < this.options.minSeconds || this.voiced < 0.3) return false;
-    // After a long stretch of talking (not waiting), a breath is enough.
-    return this.quiet >= (this.voiced >= 12 ? 0.35 : 0.7);
+    // After a few seconds of talking (not waiting), a breath is enough.
+    return this.quiet >= (this.voiced >= 6 ? 0.35 : 0.7);
   }
 
-  /** Nothing but digital silence: there is nothing to transcribe or bill. */
+  /** Nothing but the empty room: there is nothing to transcribe or bill. */
   get silent() {
-    return this.loudest < 0.0005;
+    return !this.heard;
+  }
+
+  /** Seconds of empty room at the start that needn't be sent, minus a safety margin. */
+  get leadSeconds() {
+    return Math.max(0, this.lead - 0.4);
   }
 
   /**
@@ -52,7 +60,8 @@ export class PauseCutter {
     this.seconds = 0;
     this.voiced = 0;
     this.quiet = 0;
-    this.loudest = 0;
+    this.lead = 0;
+    this.heard = false;
   }
 }
 

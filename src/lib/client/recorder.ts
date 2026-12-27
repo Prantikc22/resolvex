@@ -87,18 +87,19 @@ export class Recorder {
     node.connect(sink).connect(ctx.destination);
   }
 
-  private takeFrom(channel: Channel, carrySeconds = 0) {
+  private takeFrom(channel: Channel, carrySeconds = 0, leadSeconds = 0) {
     const all = concat(channel.buffer);
     const samples = all.slice(0, all.length - Math.round(carrySeconds * TARGET_RATE));
-    const offsetMs = Math.round((channel.taken / TARGET_RATE) * 1000);
+    const lead = Math.min(samples.length, Math.round(leadSeconds * TARGET_RATE));
+    const offsetMs = Math.round(((channel.taken + lead) / TARGET_RATE) * 1000);
     channel.buffer = samples.length < all.length ? [all.slice(samples.length)] : [];
     channel.taken += samples.length;
-    return { samples, offsetMs };
+    return { samples: lead ? samples.slice(lead) : samples, offsetMs };
   }
 
   private emit(channel: Channel, atPause = false) {
     const silent = channel.cutter.silent;
-    const piece = this.takeFrom(channel, atPause ? channel.cutter.carrySeconds : 0);
+    const piece = this.takeFrom(channel, atPause ? channel.cutter.carrySeconds : 0, channel.cutter.leadSeconds);
     channel.cutter.reset();
     if (!silent && piece.samples.length) this.onPiece?.({ ...piece, channel: this.channels.length > 1 ? channel.name : "mixed" });
   }

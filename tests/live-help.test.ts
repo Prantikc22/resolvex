@@ -27,7 +27,7 @@ test("a piece is sent under a second after someone stops talking", () => {
   assert.ok(first >= 6.6 && first <= 6.9, `cut at ${first}`);
 });
 test("short breaths don't cut a sentence, but do after a long stretch", () => {
-  assert.deepEqual(cuts([[5, 0.08], [0.4, 0.001], [3, 0.08]]), []);
+  assert.deepEqual(cuts([[5, 0.08], [0.4, 0.001], [0.9, 0.08]]), []);
   assert.equal(cuts([[16, 0.08], [0.5, 0.001], [3, 0.08]]).length, 1);
 });
 test("silence alone is not sent early, and constant noise still falls back to 45s", () => {
@@ -68,12 +68,15 @@ test("a new upload starts right away while an earlier one is still busy", async 
   await pool.idle();
   assert.deepEqual(log, ["start slow", "start question", "end question", "start third", "end third", "end slow"]);
 });
-test("digital silence is marked droppable, faint sound is not", () => {
+test("an empty room is dropped and trimmed, faint speech is kept", () => {
   const c = new PauseCutter({ minSeconds: 4, maxSeconds: 45 });
-  c.push(frame(0), RATE);
+  for (let i = 0; i < 100; i += 1) c.push(frame(0.001), RATE);
   assert.equal(c.silent, true);
-  c.push(frame(0.002), RATE);
+  c.push(frame(0.004), RATE);
   assert.equal(c.silent, false);
+  assert.ok(Math.abs(c.leadSeconds - 9.6) < 0.01, String(c.leadSeconds));
+  c.reset();
+  assert.equal(c.leadSeconds, 0);
 });
 test("small talk and your own questions never trigger help", () => {
   const ask = (text: string, speaker: string | null = "Others") => latestQuestion([{ start_ms: 0, speaker, text }]);

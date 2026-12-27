@@ -52,12 +52,13 @@ function takeChannel(name, atPause = false) {
   if (!channel) return null;
   const all = flatten(channel.chunks);
   const samples = all.slice(0, all.length - (atPause ? Math.round(channel.cutter.carrySeconds * RATE) : 0));
+  const lead = live ? Math.min(samples.length, Math.round(channel.cutter.leadSeconds * RATE)) : 0;
   const silent = live && channel.cutter.silent;
-  const offsetMs = Math.round((channel.taken / RATE) * 1000);
+  const offsetMs = Math.round(((channel.taken + lead) / RATE) * 1000);
   channel.chunks = samples.length < all.length ? [all.slice(samples.length)] : [];
   channel.taken += samples.length;
   channel.cutter.reset();
-  return samples.length && !silent ? { channel: name, samples, offsetMs } : null;
+  return samples.length && !silent ? { channel: name, samples: lead ? samples.slice(lead) : samples, offsetMs } : null;
 }
 
 const newChannel = (minSeconds) => ({ chunks: [], taken: 0, cutter: new RXLive.PauseCutter({ minSeconds, maxSeconds: RXLive.MAX_PIECE_SECONDS }) });
