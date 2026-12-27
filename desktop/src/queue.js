@@ -9,9 +9,15 @@ const { getSettings, getToken } = require("./store");
 const dir = () => path.join(app.getPath("userData"), "pending-pieces");
 let running = false;
 let listener = () => {};
+let savedListener = () => {};
 
 function onChange(fn) {
   listener = fn;
+}
+
+/** Called as soon as the server has transcribed and stored a piece. */
+function onSaved(fn) {
+  savedListener = fn;
 }
 
 function pending() {
@@ -47,6 +53,7 @@ async function uploadOne(file) {
   if (response.ok || response.status === 404) {
     fs.rmSync(path.join(dir(), file), { force: true });
     if (meta.wavFile) fs.rmSync(path.join(dir(), meta.wavFile), { force: true });
+    if (response.ok) savedListener({ captureId: meta.captureId, channel: meta.channel });
     return { ok: true };
   }
   const body = await response.json().catch(() => ({}));
@@ -64,7 +71,8 @@ async function drain() {
       if (!files.length) break;
       let result;
       try {
-        result = await uploadOne(files[0]);
+        // What other people said goes first: live help answers their questions.
+        result = await uploadOne(files.find((f) => f.endsWith("-system.json")) ?? files[0]);
       } catch {
         result = { ok: false, status: 0, error: "Offline — saved on this Mac, will upload when you're back online." };
       }
@@ -86,4 +94,4 @@ function pendingFor(captureId) {
   return pending().filter((f) => f.includes(captureId)).length;
 }
 
-module.exports = { enqueue, drain, onChange, pendingFor, pending };
+module.exports = { enqueue, drain, onChange, onSaved, pendingFor, pending };

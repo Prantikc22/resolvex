@@ -23,7 +23,7 @@
   .sources { margin-top: 8px; font-size: 11.5px; color: var(--muted); }
   .row { display: flex; gap: 6px; margin-top: 8px; }
   .empty { margin: auto; text-align: center; color: var(--muted); font-size: 13px; max-width: 360px; line-height: 1.5; }
-  .empty .serif { font-size: 22px; font-style: italic; color: var(--ink); display: block; margin-bottom: 6px; }
+  .empty .lead { font-size: 20px; font-weight: 650; letter-spacing: -.03em; color: var(--ink); display: block; margin-bottom: 6px; }
   footer { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line-2); background: var(--card); }
   footer textarea { flex: 1; resize: none; height: 40px; max-height: 120px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--paper); outline: none; font-size: 13.5px; }
   footer textarea:focus { border-color: var(--ink); }
@@ -42,7 +42,7 @@
     <div class="ctx" id="ctx"></div>
     <div class="ctx" id="quick"></div>
     <div class="thread" id="thread">
-      <div class="empty" id="empty"><span class="serif">What do you need?</span>Ask about the selected text, share your screen, or ask your memory. Nothing is captured until you choose.</div>
+      <div class="empty" id="empty"><span class="lead">What do you need?</span>Ask about the selected text, share your screen, or ask your memory. Nothing is captured until you choose.</div>
     </div>
     <footer>
       <textarea id="input" placeholder="Explain this… · Reply to this using last week's notes… · Summarise…"></textarea>

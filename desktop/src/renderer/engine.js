@@ -3,16 +3,21 @@
 const RATE = 16000;
 let ctx = null;
 let streams = [];
-let channels = { mic: [], system: [] };
-let taken = 0;
+let channels = {}; // name → { chunks, taken, cutter }
+let live = false; // long recordings send pieces as they go
 let total = 0;
 let levelTimer = 0;
 
 function collector(source, name) {
-  const node = ctx.createScriptProcessor(4096, 1, 1);
+  const channel = channels[name];
+  const node = ctx.createScriptProcessor(2048, 1, 1);
   node.onaudioprocess = (e) => {
     const data = new Float32Array(e.inputBuffer.getChannelData(0));
-    channels[name].push(data);
+    channel.chunks.push(data);
+    if (live && channel.cutter.push(data, RATE)) {
+      const piece = takeChannel(name, true);
+      if (piece) window.rx.enginePiece(piece);
+    }
     if (name === "mic") {
       total += data.length;
       const now = performance.now();
@@ -41,10 +46,26 @@ function flatten(list) {
   return out;
 }
 
-async function start({ mode, system }) {
+/** What a channel has heard since its last piece; null when it was pure silence. */
+function takeChannel(name, atPause = false) {
+  const channel = channels[name];
+  if (!channel) return null;
+  const all = flatten(channel.chunks);
+  const samples = all.slice(0, all.length - (atPause ? Math.round(channel.cutter.carrySeconds * RATE) : 0));
+  const silent = live && channel.cutter.silent;
+  const offsetMs = Math.round((channel.taken / RATE) * 1000);
+  channel.chunks = samples.length < all.length ? [all.slice(samples.length)] : [];
+  channel.taken += samples.length;
+  channel.cutter.reset();
+  return samples.length && !silent ? { channel: name, samples, offsetMs } : null;
+}
+
+const newChannel = (minSeconds) => ({ chunks: [], taken: 0, cutter: new RXLive.PauseCutter({ minSeconds, maxSeconds: RXLive.MAX_PIECE_SECONDS }) });
+
+async function start({ mode, system, minSeconds = RXLive.MAX_PIECE_SECONDS }) {
   await stopAll();
-  channels = { mic: [], system: [] };
-  taken = 0;
+  channels = { mic: newChannel(minSeconds) };
+  live = mode === "meeting";
   total = 0;
   let mic;
   try {
@@ -62,6 +83,7 @@ async function start({ mode, system }) {
       display.getVideoTracks().forEach((t) => t.stop());
       if (display.getAudioTracks().length) {
         streams.push(display);
+        channels.system = newChannel(minSeconds);
         collector(ctx.createMediaStreamSource(display), "system");
         gotSystem = true;
       }
@@ -70,15 +92,6 @@ async function start({ mode, system }) {
     }
   }
   return { system: gotSystem };
-}
-
-function take() {
-  const offsetMs = Math.round((taken / RATE) * 1000);
-  const mic = flatten(channels.mic);
-  const system = flatten(channels.system);
-  channels = { mic: [], system: [] };
-  taken += mic.length;
-  return { mic, system, offsetMs };
 }
 
 async function stopAll() {
@@ -94,12 +107,12 @@ window.rx.onEngineCommand(async ({ id, command, ...payload }) => {
       const result = await start(payload);
       window.rx.engineReply({ id, ...result });
     } else if (command === "take") {
-      const { mic, system, offsetMs } = take();
-      window.rx.engineReply({ id, mic, system, offsetMs });
+      window.rx.engineReply({ id, pieces: ["system", "mic"].map((c) => takeChannel(c)).filter(Boolean) });
     } else if (command === "stop") {
-      const { mic, system, offsetMs } = take();
+      const pieces = ["system", "mic"].map((c) => takeChannel(c)).filter(Boolean);
       await stopAll();
-      window.rx.engineReply({ id, samples: mic, mic, system, offsetMs, seconds: total / RATE });
+      const mic = pieces.find((p) => p.channel === "mic");
+      window.rx.engineReply({ id, samples: mic?.samples ?? new Float32Array(), pieces, seconds: total / RATE });
     }
   } catch (error) {
     window.rx.engineReply({ id, error: error.message, code: error.code });

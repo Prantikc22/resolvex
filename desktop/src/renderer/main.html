@@ -10,12 +10,11 @@
   aside { border-right: 1px solid var(--line); padding: 44px 12px 16px; display: flex; flex-direction: column; gap: 2px; -webkit-app-region: drag; }
   aside button { -webkit-app-region: no-drag; text-align: left; padding: 8px 10px; border-radius: 10px; font-size: 13.5px; color: var(--ink-2); }
   aside button.on { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
-  .brand { display: flex; align-items: center; gap: 8px; padding: 0 10px 18px; font-weight: 600; letter-spacing: -.02em; }
-  .brand { font-size: 20px; letter-spacing: -.05em; gap: 6px; }
+  .brand { display: flex; align-items: center; gap: 6px; padding: 0 10px 18px; font: 600 21px/1 var(--brand); letter-spacing: -.035em; }
   .brand svg { width: 30px; height: 30px; }
   main { overflow-y: auto; padding: 40px 40px 32px; }
   h1 { font-size: 28px; font-weight: 650; letter-spacing: -.035em; }
-  h1 em { font-family: var(--serif); font-weight: 400; }
+  h1 em { font-style: normal; color: var(--signal); }
   h2 { font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
   .sub { color: var(--muted); font-size: 13.5px; margin-top: 6px; line-height: 1.5; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin-top: 16px; }
@@ -38,7 +37,7 @@
 </head>
 <body>
   <aside>
-    <div class="brand"><svg viewBox="0 0 48 48"><defs><linearGradient id="gd" x1="9" y1="7" x2="40" y2="42" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#cfe4ff"/><stop offset="0.42" stop-color="#4f93ff"/><stop offset="1" stop-color="#0a4fd8"/></linearGradient><mask id="md"><rect width="48" height="48" fill="white"/><path d="M24 13.2 Q25.5 22.5 34.8 24 Q25.5 25.5 24 34.8 Q22.5 25.5 13.2 24 Q22.5 22.5 24 13.2 Z" fill="black"/></mask><clipPath id="cd"><path d="M32.13 10.21 L37.79 15.87 C42.28 20.36 42.28 27.64 37.79 32.13 L32.13 37.79 C27.64 42.28 20.36 42.28 15.87 37.79 L10.21 32.13 C5.72 27.64 5.72 20.36 10.21 15.87 L15.87 10.21 C20.36 5.72 27.64 5.72 32.13 10.21 Z"/></clipPath></defs><g mask="url(#md)" clip-path="url(#cd)"><path d="M32.13 10.21 L37.79 15.87 C42.28 20.36 42.28 27.64 37.79 32.13 L32.13 37.79 C27.64 42.28 20.36 42.28 15.87 37.79 L10.21 32.13 C5.72 27.64 5.72 20.36 10.21 15.87 L15.87 10.21 C20.36 5.72 27.64 5.72 32.13 10.21 Z" fill="url(#gd)"/><path d="M24 13.2 Q25.5 22.5 34.8 24 L48 24 L48 0 L24 0 Z" fill="#06307f" opacity="0.16"/><path d="M34.8 24 Q25.5 25.5 24 34.8 L24 48 L48 48 L48 24 Z" fill="#ffffff" opacity="0.18"/><path d="M24 34.8 Q22.5 25.5 13.2 24 L0 24 L0 48 L24 48 Z" fill="#06307f" opacity="0.16"/><path d="M13.2 24 Q22.5 22.5 24 13.2 L24 0 L0 0 L0 24 Z" fill="#ffffff" opacity="0.18"/></g></svg>resolve<span style="color:#1d6bff">x</span></div>
+    <div class="brand"><svg viewBox="0 0 48 48"><defs><linearGradient id="gd" x1="9" y1="7" x2="40" y2="42" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#cfe4ff"/><stop offset="0.42" stop-color="#4f93ff"/><stop offset="1" stop-color="#0a4fd8"/></linearGradient><mask id="md"><rect width="48" height="48" fill="white"/><path d="M24 13.2 Q25.5 22.5 34.8 24 Q25.5 25.5 24 34.8 Q22.5 25.5 13.2 24 Q22.5 22.5 24 13.2 Z" fill="black"/></mask><clipPath id="cd"><path d="M32.13 10.21 L37.79 15.87 C42.28 20.36 42.28 27.64 37.79 32.13 L32.13 37.79 C27.64 42.28 20.36 42.28 15.87 37.79 L10.21 32.13 C5.72 27.64 5.72 20.36 10.21 15.87 L15.87 10.21 C20.36 5.72 27.64 5.72 32.13 10.21 Z"/></clipPath></defs><g mask="url(#md)" clip-path="url(#cd)"><path d="M32.13 10.21 L37.79 15.87 C42.28 20.36 42.28 27.64 37.79 32.13 L32.13 37.79 C27.64 42.28 20.36 42.28 15.87 37.79 L10.21 32.13 C5.72 27.64 5.72 20.36 10.21 15.87 L15.87 10.21 C20.36 5.72 27.64 5.72 32.13 10.21 Z" fill="url(#gd)"/><path d="M24 13.2 Q25.5 22.5 34.8 24 L48 24 L48 0 L24 0 Z" fill="#06307f" opacity="0.16"/><path d="M34.8 24 Q25.5 25.5 24 34.8 L24 48 L48 48 L48 24 Z" fill="#ffffff" opacity="0.18"/><path d="M24 34.8 Q22.5 25.5 13.2 24 L0 24 L0 48 L24 48 Z" fill="#06307f" opacity="0.16"/><path d="M13.2 24 Q22.5 22.5 24 13.2 L24 0 L0 0 L0 24 Z" fill="#ffffff" opacity="0.18"/></g></svg><span>resolve<span style="color:#1d6bff">x</span></span></div>
     <button data-tab="home" class="on">Home</button>
     <button data-tab="meeting">Record meeting</button>
     <button data-tab="settings">Settings</button>
@@ -107,7 +106,7 @@
         <p class="timer" id="meetTimer">0:00</p>
         <p class="note" id="meetChannels"></p>
         <button class="btn btn-ink" id="meetStop" style="margin-top:12px">■ Stop & save</button>
-        <p class="note">Saved every 90 seconds. If your connection drops, audio waits on this Mac and uploads later.</p>
+        <p class="note">Saved as people talk. If your connection drops, audio waits on this Mac and uploads later.</p>
       </div>
     </section>
 
@@ -134,7 +133,7 @@
       <div class="card">
         <h2>App</h2>
         <div class="row"><span>Offer to record when a Zoom, Meet, Teams or Webex call starts</span><input type="checkbox" id="sDetect"></div>
-        <div class="row"><span>Private overlay <span class="note">— hide ResolveX panels from screen sharing and recordings (like presenter notes). Works with most apps; not guaranteed on every macOS version.</span></span><input type="checkbox" id="sPrivate"></div>
+        <div class="row"><span>Private overlay <span class="note">— hide ResolveX panels from screen sharing and recordings (like presenter notes). Works with most apps; do a test share first.</span></span><input type="checkbox" id="sPrivate"></div>
         <div class="row"><span>Live suggestions during recorded calls <span class="note">— when someone asks you a question, a small card suggests what to say</span></span><input type="checkbox" id="sCoach"></div>
         <div class="row"><span>Sounds</span><input type="checkbox" id="sSounds"></div>
         <div class="row"><span>Open at login</span><input type="checkbox" id="sLogin"></div>

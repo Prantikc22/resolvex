@@ -112,7 +112,7 @@ window.rx.onAssistant((payload) => {
   conversationId = null;
   screenshot = null;
   $("app").textContent = payload.app || "your screen";
-  $("thread").innerHTML = '<div class="empty" id="empty"><span class="serif">What do you need?</span>Ask about the selected text, share your screen, or ask your memory. Nothing is captured until you choose.</div>';
+  $("thread").innerHTML = '<div class="empty" id="empty"><span class="lead">What do you need?</span>Ask about the selected text, share your screen, or ask your memory. Nothing is captured until you choose.</div>';
   chips();
   $("input").focus();
 });

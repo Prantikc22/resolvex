@@ -1,6 +1,7 @@
 "use client";
 
 import { concat, downsample, level as rms, TARGET_RATE } from "@/lib/client/wav";
+import { MAX_PIECE_SECONDS, PauseCutter } from "@/lib/text/live-pieces";
 
 export type RecorderError = "permission_denied" | "no_device" | "unsupported" | "in_use" | "unknown";
 
@@ -19,29 +20,27 @@ export function describeRecorderError(code: RecorderError) {
   }
 }
 
+export type RecordedPiece = { channel: "mic" | "system" | "mixed"; samples: Float32Array; offsetMs: number };
+type Channel = { name: "mic" | "system"; buffer: Float32Array[]; total: number; taken: number; cutter: PauseCutter };
+
 /**
- * Captures microphone (and optionally tab/system) audio as 16 kHz mono
- * samples. Emits a level for meters and lets callers take the samples
- * gathered since the last take, which is how long recordings are chunked.
+ * Captures microphone (and optionally tab) audio as 16 kHz mono samples.
+ * Short recordings are taken whole with stop(); long ones set onPiece and get
+ * each channel in pieces, cut where the speaker pauses.
  */
 export class Recorder {
   private ctx: AudioContext | null = null;
   private streams: MediaStream[] = [];
-  private node: ScriptProcessorNode | null = null;
-  private buffer: Float32Array[] = [];
-  private total = 0;
-  private taken = 0;
+  private nodes: ScriptProcessorNode[] = [];
+  private channels: Channel[] = [];
   onLevel?: (value: number) => void;
+  onPiece?: (piece: RecordedPiece) => void;
 
   get seconds() {
-    return this.total / TARGET_RATE;
+    return (this.channels[0]?.total ?? 0) / TARGET_RATE;
   }
 
-  get takenSeconds() {
-    return this.taken / TARGET_RATE;
-  }
-
-  async start(options: { includeTabAudio?: boolean } = {}) {
+  async start(options: { includeTabAudio?: boolean; minPieceSeconds?: number } = {}) {
     if (!navigator.mediaDevices?.getUserMedia) throw Object.assign(new Error("unsupported"), { code: "unsupported" as RecorderError });
     let mic: MediaStream;
     try {
@@ -54,8 +53,8 @@ export class Recorder {
     this.streams.push(mic);
     const ctx = new AudioContext();
     this.ctx = ctx;
-    const merger = ctx.createGain();
-    ctx.createMediaStreamSource(mic).connect(merger);
+    const minSeconds = options.minPieceSeconds ?? MAX_PIECE_SECONDS;
+    this.collect(ctx, mic, "mic", minSeconds);
 
     if (options.includeTabAudio && navigator.mediaDevices.getDisplayMedia) {
       // Browser meetings: the user picks the tab and ticks "share tab audio".
@@ -63,40 +62,61 @@ export class Recorder {
       display.getVideoTracks().forEach((t) => t.stop());
       if (display.getAudioTracks().length) {
         this.streams.push(display);
-        ctx.createMediaStreamSource(display).connect(merger);
+        // Kept apart from the microphone, so we know who said what.
+        this.collect(ctx, display, "system", minSeconds);
       }
     }
+  }
 
+  private collect(ctx: AudioContext, stream: MediaStream, name: Channel["name"], minSeconds: number) {
+    const channel: Channel = { name, buffer: [], total: 0, taken: 0, cutter: new PauseCutter({ minSeconds, maxSeconds: MAX_PIECE_SECONDS }) };
+    this.channels.push(channel);
     const node = ctx.createScriptProcessor(4096, 1, 1);
-    this.node = node;
+    this.nodes.push(node);
     node.onaudioprocess = (event) => {
       const input = event.inputBuffer.getChannelData(0);
       const samples = downsample(new Float32Array(input), ctx.sampleRate);
-      this.buffer.push(samples);
-      this.total += samples.length;
-      this.onLevel?.(rms(input));
+      channel.buffer.push(samples);
+      channel.total += samples.length;
+      if (name === "mic") this.onLevel?.(rms(input));
+      if (this.onPiece && channel.cutter.push(samples, TARGET_RATE)) this.emit(channel, true);
     };
-    merger.connect(node);
+    ctx.createMediaStreamSource(stream).connect(node);
     const sink = ctx.createGain();
     sink.gain.value = 0;
     node.connect(sink).connect(ctx.destination);
   }
 
-  /** Samples since the previous take (and the offset where they begin). */
-  take() {
-    const samples = concat(this.buffer);
-    const offsetMs = Math.round((this.taken / TARGET_RATE) * 1000);
-    this.buffer = [];
-    this.taken += samples.length;
+  private takeFrom(channel: Channel, carrySeconds = 0) {
+    const all = concat(channel.buffer);
+    const samples = all.slice(0, all.length - Math.round(carrySeconds * TARGET_RATE));
+    const offsetMs = Math.round((channel.taken / TARGET_RATE) * 1000);
+    channel.buffer = samples.length < all.length ? [all.slice(samples.length)] : [];
+    channel.taken += samples.length;
     return { samples, offsetMs };
   }
 
+  private emit(channel: Channel, atPause = false) {
+    const silent = channel.cutter.silent;
+    const piece = this.takeFrom(channel, atPause ? channel.cutter.carrySeconds : 0);
+    channel.cutter.reset();
+    if (!silent && piece.samples.length) this.onPiece?.({ ...piece, channel: this.channels.length > 1 ? channel.name : "mixed" });
+  }
+
+  /** Sends whatever has been heard so far, without waiting for a pause. */
+  flush() {
+    this.channels.forEach((c) => this.emit(c));
+  }
+
+  /** Stops, sending the last pieces to onPiece, or returning all samples when it isn't set. */
   async stop() {
-    this.node?.disconnect();
+    this.nodes.forEach((n) => n.disconnect());
+    this.nodes = [];
     this.streams.forEach((s) => s.getTracks().forEach((t) => t.stop()));
     this.streams = [];
     await this.ctx?.close().catch(() => undefined);
     this.ctx = null;
-    return this.take();
+    if (this.onPiece) this.flush();
+    return this.channels[0] ? this.takeFrom(this.channels[0]) : { samples: new Float32Array(), offsetMs: 0 };
   }
 }

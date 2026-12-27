@@ -2,7 +2,8 @@ import AVFoundation
 import Foundation
 import Observation
 
-/// Records 16 kHz mono audio and ships it in 45-second pieces. Pieces are
+/// Records 16 kHz mono audio and ships it in pieces: at every pause
+/// during a meeting (so live help is current), every 45 seconds otherwise. Pieces are
 /// written to disk before upload and deleted only after the server confirms,
 /// so a dropped connection, a locked phone or a crash never loses a meeting.
 @Observable
@@ -28,6 +29,10 @@ final class Recorder {
     private let rate: Double = 16_000
     private let pieceSeconds: Double = 45
     private let lock = NSLock()
+    private var cutsAtPauses = false
+    private var voiced: Double = 0
+    private var quiet: Double = 0
+    private var noiseFloor: Float = 0.003
     let queue = UploadQueue()
 
     func start(kind: String, title: String, consent: Bool) async {
@@ -55,6 +60,10 @@ final class Recorder {
             let target = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: rate, channels: 1, interleaved: false)!
             converter = AVAudioConverter(from: inputFormat, to: target)
             buffer = []
+            cutsAtPauses = kind == "meeting"
+            voiced = 0
+            quiet = 0
+            noiseFloor = 0.003
             takenSamples = 0
             pieceIndex = 0
             transcript = []
@@ -65,7 +74,7 @@ final class Recorder {
             try engine.start()
             startedAt = Date()
             state = .recording
-            timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in self?.tick() }
+            timer = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in self?.tick() }
             startPolling()
         } catch let error as APIError {
             state = .failed(error.message)
@@ -92,7 +101,11 @@ final class Recorder {
         var sum: Float = 0
         for s in samples { sum += s * s }
         let rms = sqrt(sum / Float(max(1, samples.count)))
+        let seconds = Double(samples.count) / rate
         lock.lock()
+        // Same rule as the web and desktop recorders (src/lib/text/live-pieces.ts).
+        noiseFloor += (rms - noiseFloor) * (rms < noiseFloor ? 0.2 : min(1, Float(seconds) * 0.02))
+        if rms > min(0.02, max(0.006, noiseFloor * 3)) { voiced += seconds; quiet = 0 } else { quiet += seconds }
         buffer.append(contentsOf: samples)
         lock.unlock()
         DispatchQueue.main.async { self.level = min(1, rms * 6) }
@@ -101,17 +114,23 @@ final class Recorder {
     private func tick() {
         elapsed = Date().timeIntervalSince(startedAt)
         lock.lock()
-        let ready = Double(buffer.count) / rate >= pieceSeconds
+        let held = Double(buffer.count) / rate
+        let paused = cutsAtPauses && held >= 4 && voiced >= 0.3 && quiet >= (held >= 15 ? 0.35 : 0.7)
+        let ready = held >= pieceSeconds || paused
         lock.unlock()
-        if ready { shipPiece() }
+        if ready { shipPiece(atPause: true) }
         pendingUploads = queue.pendingCount
     }
 
-    private func shipPiece() {
+    private func shipPiece(atPause: Bool = false) {
         guard let captureId else { return }
         lock.lock()
-        let samples = buffer
-        buffer = []
+        // Cut in the middle of the pause so the next word is never clipped.
+        let carry = atPause ? min(buffer.count, Int(min(quiet / 2, 0.5) * rate)) : 0
+        let samples = Array(buffer.dropLast(carry))
+        buffer = Array(buffer.suffix(carry))
+        voiced = 0
+        quiet = 0
         lock.unlock()
         guard samples.count > Int(rate * 0.5) else { return }
         let offsetMs = Int(Double(takenSamples) / rate * 1000)
@@ -124,7 +143,7 @@ final class Recorder {
         pollTask?.cancel()
         pollTask = Task { [weak self] in
             while !Task.isCancelled {
-                try? await Task.sleep(for: .seconds(8))
+                try? await Task.sleep(for: .seconds(4))
                 guard let self, let id = self.captureId, self.state == .recording else { continue }
                 if let detail: CaptureDetail = try? await API.shared.request("/api/captures/\(id)") {
                     await MainActor.run { self.transcript = detail.capture.segments }

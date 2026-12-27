@@ -55,6 +55,17 @@ export function onQueueChange(fn: (state: { pending: number; error: string | nul
   return () => listeners.delete(fn);
 }
 
+type Saved = { captureId: string; channel: Piece["channel"]; segments: { start_ms?: number | null; speaker?: string | null; text: string }[]; onDevice: boolean };
+const savedListeners = new Set<(piece: Saved) => void>();
+
+/** Called as soon as the server has transcribed and stored a piece. */
+export function onPieceSaved(fn: (piece: Saved) => void) {
+  savedListeners.add(fn);
+  return () => {
+    savedListeners.delete(fn);
+  };
+}
+
 async function notify(error: string | null = null) {
   const count = (await pending()).length;
   listeners.forEach((l) => l({ pending: count, error }));
@@ -67,7 +78,8 @@ export function drain(): Promise<void> {
     for (;;) {
       const pieces = (await pending()).sort((a, b) => a.createdAt - b.createdAt);
       if (!pieces.length) break;
-      const piece = pieces[0];
+      // What other people said goes first: live help answers their questions.
+      const piece = pieces.find((p) => p.channel === "system") ?? pieces[0];
       const form = new FormData();
       form.set("index", String(piece.index));
       form.set("offsetMs", String(piece.offsetMs));
@@ -79,6 +91,10 @@ export function drain(): Promise<void> {
         if (response.ok || response.status === 404) {
           await tx("readwrite", (s) => s.delete(piece.key));
           backoff = 1000;
+          if (response.ok) {
+            const saved = (await response.json().catch(() => ({}))) as { segments?: Saved["segments"] };
+            savedListeners.forEach((l) => l({ captureId: piece.captureId, channel: piece.channel, segments: saved.segments ?? [], onDevice: Boolean(piece.segments) }));
+          }
           await notify();
           continue;
         }

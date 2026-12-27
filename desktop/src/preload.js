@@ -47,5 +47,6 @@ contextBridge.exposeInMainWorld("rx", {
   // audio engine
   onEngineCommand: on("engine:command"),
   engineReply: (data) => ipcRenderer.send("engine:reply", data),
+  enginePiece: (piece) => ipcRenderer.send("engine:piece", piece),
   engineLevel: (level) => ipcRenderer.send("engine:level", level),
 });

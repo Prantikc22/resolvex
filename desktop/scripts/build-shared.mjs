@@ -8,7 +8,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const lib = resolve(root, "../src/lib/text");
 await build({
   stdin: {
-    contents: `export * from "./cleanup"; export * from "./smart-paste"; export { classify } from "./intent";`,
+    contents: `export * from "./cleanup"; export * from "./smart-paste"; export { classify } from "./intent"; export { createCoachTrigger, livePieceSeconds } from "./live-pieces";`,
     resolveDir: lib,
     loader: "ts",
   },
@@ -21,5 +21,15 @@ await build({
   logLevel: "warning",
   alias: { "@/lib/text/dates": resolve(lib, "dates.ts") },
   nodePaths: [resolve(root, "../node_modules")],
+});
+// The audio engine runs in a sandboxed window, so it gets a plain script.
+await build({
+  entryPoints: [resolve(lib, "live-pieces.ts")],
+  bundle: true,
+  format: "iife",
+  globalName: "RXLive",
+  target: "es2022",
+  outfile: resolve(root, "src/shared/live-pieces.js"),
+  logLevel: "warning",
 });
 console.log("shared text engine → src/shared/text.js");

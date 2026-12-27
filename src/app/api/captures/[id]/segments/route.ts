@@ -1,3 +1,4 @@
+import { after } from "next/server";
 import { z } from "zod";
 import { HttpError, json } from "@/lib/server/http";
 import { route } from "@/lib/server/context";
@@ -27,7 +28,8 @@ function wavSeconds(bytes: Uint8Array) {
 }
 
 /**
- * Receives one ~90 second piece of a recording. Pieces are idempotent by
+ * Receives one piece of a recording: a few seconds while live help is on, up
+ * to 45 otherwise. Pieces are idempotent by
  * index, so a client that lost its connection simply re-sends; nothing is
  * transcribed or billed twice, and nothing already received is lost.
  */
@@ -54,10 +56,12 @@ export const POST = route<{ id: string }>(async (request, ctx, { id }) => {
   if (audio instanceof File) {
     if (audio.size > MAX_BYTES) throw new HttpError(413, "Audio piece too large.", "too_large");
     const bytes = new Uint8Array(await audio.arrayBuffer());
-    seconds = Math.max(1, Math.ceil(wavSeconds(bytes) ?? 0));
-    await consume(ctx, "voice_seconds", seconds, capture.kind);
+    seconds = Math.max(1, Math.round(wavSeconds(bytes) ?? 0));
+    const [{ data: vocab }] = await Promise.all([
+      ctx.db.from("vocabulary").select("term").eq("user_id", ctx.userId).limit(200),
+      consume(ctx, "voice_seconds", seconds, capture.kind),
+    ]);
     try {
-      const { data: vocab } = await ctx.db.from("vocabulary").select("term").eq("user_id", ctx.userId).limit(200);
       const result = await transcribeSegment({
         audioBase64: Buffer.from(bytes).toString("base64"),
         format: "wav",
@@ -67,8 +71,11 @@ export const POST = route<{ id: string }>(async (request, ctx, { id }) => {
         speakerHint,
       });
       newSegments = result.segments;
+      // Voice letters restart with every piece, so one lone voice in a short
+      // piece says nothing about who it is: better no name than a wrong one.
+      if (!speakerHint && seconds < 20 && new Set(newSegments.map((s) => s.speaker)).size === 1) newSegments = newSegments.map((s) => ({ ...s, speaker: null }));
       language = result.language;
-      await recordCost(ctx, { feature: "segment_transcription", model: result.model, inputTokens: result.inputTokens, outputTokens: result.outputTokens, costUsd: result.costUsd ?? undefined });
+      after(() => recordCost(ctx, { feature: "segment_transcription", model: result.model, inputTokens: result.inputTokens, outputTokens: result.outputTokens, costUsd: result.costUsd ?? undefined }));
     } catch (error) {
       await refund(ctx, "voice_seconds", seconds);
       throw error;

@@ -15,7 +15,6 @@ const text = require("./shared/text");
 const meetingDetector = require("./meetings");
 
 const RENDERER = path.join(__dirname, "renderer");
-const PIECE_SECONDS = 45; // short pieces keep live meeting help fresh
 const state = {
   dictation: "idle", // idle | listening | working
   dictationApp: null,
@@ -31,7 +30,7 @@ let assistantWin = null;
 let hudTimer = null;
 let coachWin = null;
 let coachTimer = null;
-let coachPoll = null;
+let coach = null;
 let lastQuestion = null;
 
 // ---------------------------------------------------------------------------
@@ -471,7 +470,7 @@ ipcMain.handle("assistant:ask", async (_e, { message, conversationId, selection,
     // Push the latest audio first so "what should I say?" sees the last few seconds.
     if (meetingCaptureId && state.meeting?.captureId === meetingCaptureId) {
       await shipPieces(false).catch(() => undefined);
-      await queue.drain();
+      for (let i = 0; i < 40 && queue.pendingFor(meetingCaptureId) > 0; i += 1) await new Promise((r) => setTimeout(r, 200));
     }
     return await request("/api/assistant", {
       method: "POST",
@@ -504,31 +503,41 @@ function broadcastMeeting(extra = {}) {
   rebuildTrayMenu();
 }
 
-async function shipPieces(final = false) {
+/** Transcribes on device (or hands audio to the uploader), one piece at a time and in order. */
+function shipPiece({ channel, samples: raw, offsetMs }) {
   const m = state.meeting;
-  if (!m) return;
-  const { mic, system, offsetMs } = await engine(final ? "stop" : "take");
-  const channels = [["mic", toFloat32(mic)], ["system", toFloat32(system)]];
-  const settings = getSettings();
-  const useLocal = settings.engine === "local" && asr.capability().supported;
-  const index = m.index++;
-  for (const [channel, samples] of channels) {
-    if (samples.length < 16000 * 0.5) continue;
-    const ch = m.system ? channel : "mixed";
-    if (useLocal) {
+  if (!m) return Promise.resolve();
+  const samples = toFloat32(raw);
+  if (samples.length < 16000 * 0.5) return m.shipping;
+  m.shipping = m.shipping.then(async () => {
+    const settings = getSettings();
+    const index = m.index++;
+    const piece = { captureId: m.captureId, index, offsetMs, channel: m.system ? channel : "mixed" };
+    m.pieces += 1;
+    if (settings.engine === "local" && asr.capability().supported) {
       try {
         const out = await asr.transcribe(samples, { timestamps: true, language: settings.language });
         const segments = (out.chunks ?? [{ timestamp: [0], text: out.text }]).filter((c) => c.text.trim()).map((c) => ({ start_ms: offsetMs + Math.round((c.timestamp?.[0] ?? 0) * 1000), text: c.text.trim() }));
-        queue.enqueue({ captureId: m.captureId, index, offsetMs, channel: ch, segments });
-        m.pieces += 1;
-        continue;
+        queue.enqueue({ ...piece, segments });
+        return;
       } catch (error) {
         console.warn("[meeting] local transcription failed, sending audio", error.message);
       }
     }
-    queue.enqueue({ captureId: m.captureId, index, offsetMs, channel: ch, wav: encodeWav(samples) });
-    m.pieces += 1;
-  }
+    queue.enqueue({ ...piece, wav: encodeWav(samples) });
+  }).catch((error) => console.warn("[meeting]", error.message));
+  return m.shipping;
+}
+// The audio engine sends a piece whenever someone pauses.
+ipcMain.on("engine:piece", (_e, piece) => void shipPiece(piece));
+
+/** Sends everything heard so far, without waiting for a pause. */
+async function shipPieces(final = false) {
+  const m = state.meeting;
+  if (!m) return;
+  const { pieces } = await engine(final ? "stop" : "take");
+  for (const piece of pieces) void shipPiece(piece);
+  await m.shipping;
 }
 
 /** Starts a recording that is saved to the user's memory — a meeting or a quick voice note.
@@ -541,15 +550,16 @@ async function startCapture({ kind = "meeting", title, consent, includeSystem })
     const { capture } = await request("/api/captures", { method: "POST", json: { kind, title: title || undefined, live: true, ...(kind === "meeting" ? { consent: true } : {}), clientId: `desk-${Date.now()}` } });
     let system = false;
     try {
-      const started = await engine("start", { mode: "meeting", system: includeSystem });
+      const s = getSettings();
+      const liveHelp = kind === "meeting" && s.liveCoach !== false;
+      const started = await engine("start", { mode: "meeting", system: includeSystem, ...(liveHelp ? { minSeconds: text.livePieceSeconds(s.engine === "local") } : {}) });
       system = Boolean(started.system);
     } catch (error) {
       await request(`/api/captures/${capture.id}`, { method: "DELETE" }).catch(() => undefined);
       return { error: error.message };
     }
-    state.meeting = { kind, captureId: capture.id, title: title || (kind === "meeting" ? "Meeting" : "Voice note"), startedAt: Date.now(), index: 0, pieces: 0, system };
+    state.meeting = { kind, captureId: capture.id, title: title || (kind === "meeting" ? "Meeting" : "Voice note"), startedAt: Date.now(), index: 0, pieces: 0, system, shipping: Promise.resolve() };
     if (kind === "meeting") startCoach(capture.id);
-    state.meeting.timer = setInterval(() => void shipPieces(false).catch((err) => console.warn("[meeting]", err.message)), PIECE_SECONDS * 1000);
     broadcastMeeting();
     if (includeSystem && !system) new Notification({ title: "Recording your microphone only", body: "Meeting audio from other apps needs Screen & System Audio Recording permission. Others won't be transcribed." }).show();
     return { ok: true, system };
@@ -562,8 +572,8 @@ async function startCapture({ kind = "meeting", title, consent, includeSystem })
 async function stopCapture({ open = true } = {}) {
   const m = state.meeting;
   if (!m) return { error: "Nothing is recording." };
-  clearInterval(m.timer);
-  clearInterval(coachPoll);
+  coach?.stop();
+  coach = null;
   coachWin?.hide();
   broadcastMeeting({ finishing: true });
   try {
@@ -796,9 +806,14 @@ function showCoach(data) {
   }
   const { x, y, width } = screen.getPrimaryDisplay().workArea;
   coachWin.setPosition(x + width - 380, y + 16);
-  const send = () => coachWin.webContents.send("coach:show", data);
-  if (coachWin.webContents.isLoading()) coachWin.webContents.once("did-finish-load", send);
-  else send();
+  const send = async () => {
+    coachWin.webContents.send("coach:show", data);
+    // Fit the window to the card, so long suggestions are never cut off.
+    const height = await coachWin.webContents.executeJavaScript('new Promise((r) => setTimeout(() => r(document.getElementById("card").offsetHeight + 20), 30))').catch(() => 300);
+    if (coachWin && !coachWin.isDestroyed()) coachWin.setSize(360, Math.max(160, Math.min(560, Math.round(height))));
+  };
+  if (coachWin.webContents.isLoading()) coachWin.webContents.once("did-finish-load", () => void send());
+  else void send();
   coachWin.showInactive();
   clearTimeout(coachTimer);
   coachTimer = setTimeout(() => {
@@ -808,22 +823,21 @@ function showCoach(data) {
 }
 
 function startCoach(captureId) {
-  clearInterval(coachPoll);
+  coach?.stop();
   lastQuestion = null;
-  if (getSettings().liveCoach === false) return;
-  coachPoll = setInterval(async () => {
-    if (!state.meeting || state.meeting.captureId !== captureId) return clearInterval(coachPoll);
-    try {
-      const res = await request(`/api/captures/${captureId}/live`, { method: "POST", json: { lastQuestion } });
-      if (res.question && res.suggestions?.length) {
-        lastQuestion = res.question;
-        showCoach(res);
-      }
-    } catch {
-      /* stay quiet during calls */
-    }
-  }, 15_000);
+  coach = text.createCoachTrigger(async () => {
+    if (state.meeting?.captureId !== captureId || getSettings().liveCoach === false) return false;
+    const res = await request(`/api/captures/${captureId}/live`, { method: "POST", json: { lastQuestion } });
+    if (!res.question || !res.suggestions?.length || state.meeting?.captureId !== captureId) return false;
+    lastQuestion = res.question;
+    showCoach(res);
+    return true;
+  });
 }
+// Look for a question the moment other people's words are transcribed.
+queue.onSaved(({ captureId, channel }) => {
+  if (channel !== "mic" && state.meeting?.captureId === captureId) coach?.poke();
+});
 
 function startReminderPolling() {
   setInterval(async () => {

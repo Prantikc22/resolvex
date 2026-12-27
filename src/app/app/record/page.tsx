@@ -9,17 +9,18 @@ import { useMe } from "@/components/app/AppShell";
 import { Waveform } from "@/components/marketing/demos/Waveform";
 import { Button, Card, ErrorNote, Input, Tabs } from "@/components/ui";
 import { api, ApiError } from "@/lib/client/api";
-import { describeRecorderError, Recorder, type RecorderError } from "@/lib/client/recorder";
-import { drain, enqueue, pending } from "@/lib/client/upload-queue";
+import { describeRecorderError, Recorder, type RecordedPiece, type RecorderError } from "@/lib/client/recorder";
+import { drain, enqueue, onPieceSaved, pending } from "@/lib/client/upload-queue";
 import { decodeToMono16k, encodeWav, TARGET_RATE } from "@/lib/client/wav";
 import { localCapabilityCached, onModelProgress, transcribeLocalSegments, warmUpLocal } from "@/lib/client/local-asr";
 import { useClientValue } from "@/lib/client/use-client-value";
+import { createCoachTrigger, livePieceSeconds, MAX_PIECE_SECONDS } from "@/lib/text/live-pieces";
 import { formatTimestamp } from "@/lib/text/chunk";
 import { cn } from "@/lib/utils";
 
 type Mode = "meeting" | "voice_note" | "upload";
 type Engine = "cloud" | "local";
-const PIECE_SECONDS = 45;
+const PIECE_SECONDS = MAX_PIECE_SECONDS;
 
 function RecordInner() {
   const params = useSearchParams();
@@ -47,6 +48,7 @@ function RecordInner() {
   const captureId = useRef<string | null>(null);
   const pieceIndex = useRef(0);
   const timer = useRef<number | null>(null);
+  const shipping = useRef<Promise<void>>(Promise.resolve());
   const wakeLock = useRef<{ release: () => Promise<void> } | null>(null);
 
   useEffect(() => {
@@ -89,21 +91,31 @@ function RecordInner() {
     return () => window.clearInterval(id);
   }, [state]);
 
+  // Words appear the moment a piece is transcribed; the poll above only catches up.
+  useEffect(
+    () =>
+      onPieceSaved((piece) => {
+        if (piece.captureId !== captureId.current || piece.onDevice || !piece.segments.length) return;
+        setTranscript((t) => [...t, ...piece.segments].sort((a, b) => (a.start_ms ?? 0) - (b.start_ms ?? 0)));
+      }),
+    [],
+  );
+
   const shipPiece = useCallback(
-    async (samples: Float32Array, offsetMs: number) => {
+    async (samples: Float32Array, offsetMs: number, channel: RecordedPiece["channel"] = "mixed") => {
       if (!captureId.current || samples.length < TARGET_RATE * 0.5) return;
       const index = pieceIndex.current++;
       if (engine === "local") {
         try {
           const segments = await transcribeLocalSegments(samples, offsetMs);
           setTranscript((t) => [...t, ...segments]);
-          await enqueue({ captureId: captureId.current, index, offsetMs, channel: "mixed", segments: JSON.stringify(segments) });
+          await enqueue({ captureId: captureId.current, index, offsetMs, channel, segments: JSON.stringify(segments) });
           return;
         } catch {
           toast("On-device recognition failed for a section — sending it to the cloud instead.");
         }
       }
-      await enqueue({ captureId: captureId.current, index, offsetMs, channel: "mixed", audio: encodeWav(samples) });
+      await enqueue({ captureId: captureId.current, index, offsetMs, channel, audio: encodeWav(samples) });
     },
     [engine],
   );
@@ -119,7 +131,13 @@ function RecordInner() {
       if (engine === "local") await warmUpLocal();
       const rec = new Recorder();
       rec.onLevel = (v) => setLevel(v);
-      await rec.start({ includeTabAudio: mode === "meeting" && tabAudio });
+      // One at a time and in order; pieces wait here until the capture exists.
+      let begin: () => void = () => undefined;
+      shipping.current = new Promise<void>((resolve) => (begin = resolve));
+      rec.onPiece = (piece) => {
+        shipping.current = shipping.current.then(() => shipPiece(piece.samples, piece.offsetMs, piece.channel)).catch((err) => console.warn("[record]", (err as Error).message));
+      };
+      await rec.start({ includeTabAudio: mode === "meeting" && tabAudio, minPieceSeconds: mode === "meeting" ? livePieceSeconds(engine === "local") : undefined });
       recorder.current = rec;
       const { capture } = await api<{ capture: { id: string } }>("/api/captures", {
         method: "POST",
@@ -130,6 +148,7 @@ function RecordInner() {
       pieceIndex.current = 0;
       setTranscript([]);
       setElapsed(0);
+      begin();
       setState("recording");
       try {
         wakeLock.current = await (navigator as Navigator & { wakeLock?: { request: (t: string) => Promise<{ release: () => Promise<void> }> } }).wakeLock?.request("screen") ?? null;
@@ -138,14 +157,11 @@ function RecordInner() {
       }
       timer.current = window.setInterval(() => {
         setElapsed(Math.floor(rec.seconds));
-        if (rec.seconds - rec.takenSeconds >= PIECE_SECONDS) {
-          const { samples, offsetMs } = rec.take();
-          void shipPiece(samples, offsetMs);
-        }
       }, 1000);
     } catch (err) {
       const code = (err as { code?: RecorderError }).code;
       setError(code ? describeRecorderError(code) : (err as Error).message);
+      if (recorder.current) recorder.current.onPiece = undefined;
       await recorder.current?.stop();
       recorder.current = null;
       setState("idle");
@@ -164,9 +180,9 @@ function RecordInner() {
     await wakeLock.current?.release().catch(() => undefined);
     const rec = recorder.current;
     const duration = Math.round(rec.seconds);
-    const last = await rec.stop();
+    await rec.stop();
     recorder.current = null;
-    await shipPiece(last.samples, last.offsetMs);
+    await shipping.current;
     const id = captureId.current;
     setUploadProgress("Uploading the last section…");
     await drain();
@@ -187,6 +203,12 @@ function RecordInner() {
     } finally {
       setUploadProgress(null);
     }
+  };
+
+  /** Sends the last few seconds now, so a question asked right away includes them. */
+  const catchUp = async () => {
+    recorder.current?.flush();
+    await Promise.race([shipping.current.then(() => drain()), new Promise((r) => setTimeout(r, 8000))]);
   };
 
   const upload = async (file: File) => {
@@ -307,7 +329,7 @@ function RecordInner() {
               </div>
               <p className="display mt-6 text-[72px] tabular-nums">{formatTimestamp(elapsed * 1000) || "0:00"}</p>
               <Waveform active={recording} level={level} bars={36} className="mt-4 h-12 w-72 text-ink" />
-              <p className="mt-4 text-[13px] text-muted">{engine === "local" ? "Transcribing on this device" : "Transcribing in the cloud"} · saved every {PIECE_SECONDS}s</p>
+              <p className="mt-4 text-[13px] text-muted">{engine === "local" ? "Transcribing on this device" : "Transcribing in the cloud"} · {mode === "meeting" ? "saved at every pause" : `saved every ${PIECE_SECONDS}s`}</p>
               {uploadProgress && <p className="mt-2 text-[13px] text-amber">{uploadProgress}</p>}
               {recording && (
                 <Button size="lg" className="mt-8" onClick={stop}>
@@ -326,7 +348,7 @@ function RecordInner() {
           <div className="mt-3 max-h-[460px] space-y-3 overflow-y-auto rounded-2xl border border-line bg-card p-5 quiet-scroll">
             <AnimatePresence initial={false}>
               {transcript.length === 0 && (
-                <p className="text-[14px] text-muted">{recording ? `The first section appears after about ${PIECE_SECONDS} seconds.` : "Start recording to see the transcript build up here."}</p>
+                <p className="text-[14px] text-muted">{recording ? (mode === "meeting" ? "Words appear a few seconds after someone stops talking." : `The first section appears after about ${PIECE_SECONDS} seconds.`) : "Start recording to see the transcript build up here."}</p>
               )}
               {transcript.map((s, i) => (
                 <motion.p key={`${s.start_ms}-${i}`} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="text-[14px] leading-relaxed">
@@ -337,7 +359,7 @@ function RecordInner() {
               ))}
             </AnimatePresence>
           </div>
-          {recording && liveId && <LiveHelp captureId={liveId} />}
+          {recording && liveId && <LiveHelp captureId={liveId} catchUp={catchUp} />}
         </div>
       </div>
       {error && (
@@ -354,7 +376,7 @@ const QUICK = ["What should I say?", "Summarise so far", "What questions should 
 type Coach = { question: string; suggestions: string[]; facts?: { text: string; source: string }[] };
 
 /** In-meeting help: automatic suggestions when someone asks you something, plus quick asks. */
-function LiveHelp({ captureId }: { captureId: string }) {
+function LiveHelp({ captureId, catchUp }: { captureId: string; catchUp: () => Promise<void> }) {
   const [busy, setBusy] = useState<string | null>(null);
   const [answer, setAnswer] = useState<{ q: string; text: string } | null>(null);
   const [auto, setAuto] = useState(true);
@@ -363,23 +385,26 @@ function LiveHelp({ captureId }: { captureId: string }) {
 
   useEffect(() => {
     if (!auto) return;
-    const id = window.setInterval(async () => {
-      try {
-        const res = await api<Coach & { question: string | null }>(`/api/captures/${captureId}/live`, { method: "POST", json: { lastQuestion: lastQuestion.current } });
-        if (res.question && res.suggestions.length) {
-          lastQuestion.current = res.question;
-          setCoach(res);
-        }
-      } catch {
-        /* limits or offline: stay quiet during a call */
-      }
-    }, 12_000);
-    return () => window.clearInterval(id);
+    const trigger = createCoachTrigger(async () => {
+      const res = await api<Coach & { question: string | null }>(`/api/captures/${captureId}/live`, { method: "POST", json: { lastQuestion: lastQuestion.current } });
+      if (!res.question || !res.suggestions.length) return false;
+      lastQuestion.current = res.question;
+      setCoach(res);
+      return true;
+    });
+    const off = onPieceSaved((piece) => {
+      if (piece.captureId === captureId && piece.channel !== "mic") trigger.poke();
+    });
+    return () => {
+      off();
+      trigger.stop();
+    };
   }, [auto, captureId]);
 
   const ask = async (q: string) => {
     setBusy(q);
     try {
+      await catchUp();
       const res = await api<{ message: { content: string } }>("/api/assistant", { method: "POST", json: { message: q, meetingCaptureId: captureId } });
       setAnswer({ q, text: res.message.content });
     } catch (err) {

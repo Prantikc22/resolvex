@@ -28,4 +28,4 @@ Not yet verified end-to-end / not done:
 ## Pricing and live help
 - Yearly and Founding Lifetime checkouts are implemented but untested against real Dodo (no API key yet). Run `npm run dodo:setup` and a test-mode purchase of each before launch.
 - The seat cap is a soft limit: two buyers racing for the very last seat could both succeed (worst case a few seats over 500).
-- Live meeting help depends on transcription pieces arriving (45s pieces on web/iPhone), so in cloud mode a suggestion can trail the question by up to about a minute. Speaker separation is best-effort, so a question you asked yourself may occasionally be picked up.
+- Live meeting help sends audio at every pause (at least 4s of audio, 8s on-device), so a suggestion needs the speaker to stop for about 0.7s and then a transcription and an AI call. In a room with constant loud noise no pause is heard and pieces fall back to 45s. Speaker separation is best-effort, so a question you asked yourself may occasionally be picked up.

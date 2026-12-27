@@ -1,3 +1,4 @@
+@font-face { font-family: "Outfit"; src: url("fonts/Outfit.woff2") format("woff2"); font-weight: 100 900; }
 :root {
   --paper: #ffffff; --paper-2: #f3f6fb; --card: #ffffff; --ink: #0b1220; --ink-2: #334155;
   --muted: #64748b; --faint: #94a3b8; --line: #e2e8f0; --line-2: #eef2f7;
@@ -6,7 +7,7 @@
   --night: #0a1020; --night-2: #121a2e; --night-line: #1f2a44;
   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
   --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
-  --serif: "New York", "Iowan Old Style", Georgia, serif;
+  --brand: "Outfit", var(--sans);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -14,7 +15,6 @@ html, body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing
 button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
 input, textarea, select { font: inherit; color: inherit; }
 .mono { font-variant-numeric: tabular-nums; font-weight: 500; }
-.serif { font-family: var(--serif); }
 .label { font-size: 12.5px; font-weight: 500; color: var(--muted); }
 .btn { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 500; transition: transform .15s var(--ease), background .2s; white-space: nowrap; }
 .btn:active { transform: scale(.97); }
